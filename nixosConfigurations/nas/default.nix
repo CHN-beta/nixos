@@ -99,7 +99,6 @@
         };
         vaultwarden = { };
         freshrss = { };
-        # send = { };
         httpapi = { };
         podman = { };
         peertube = { };

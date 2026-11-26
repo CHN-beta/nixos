@@ -5,7 +5,6 @@
     (lib.mkIf (config.nixos.model.hostname == "vps10") (
       [
         "peertube"
-        "send"
         "freshrss"
         "webdav"
         "synapse"

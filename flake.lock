@@ -298,22 +298,6 @@
         "type": "github"
       }
     },
-    "cppcoro": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1609835084,
-        "narHash": "sha256-luBkf1x5kqXaVbQM01yWRmA5QvrQNZkFVCjRctJdnXc=",
-        "owner": "Garcia6l20",
-        "repo": "cppcoro",
-        "rev": "e1d53e620b0eee828915ada179cd7ca8e66ca855",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Garcia6l20",
-        "repo": "cppcoro",
-        "type": "github"
-      }
-    },
     "crane": {
       "locked": {
         "lastModified": 1789760033,
@@ -908,21 +892,6 @@
         "type": "github"
       }
     },
-    "nix-flatpak": {
-      "locked": {
-        "lastModified": 1780670980,
-        "narHash": "sha256-wB9Bq2phLI85eYUVinIqY+cAcok/1b3xYY2L0dy7n1I=",
-        "owner": "gmodena",
-        "repo": "nix-flatpak",
-        "rev": "770055e3a6a484f88e36302da5b2a910f6a4528b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "gmodena",
-        "repo": "nix-flatpak",
-        "type": "github"
-      }
-    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -1392,24 +1361,6 @@
         "type": "github"
       }
     },
-    "reflectcpp": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1780868249,
-        "narHash": "sha256-SBzp91rJ4vfCzt4I13kheWKoGgJnaZ2H4BBYE50XymQ=",
-        "ref": "refs/heads/main",
-        "rev": "e4de84d6f58059388778cfe325f6d4f081ade6db",
-        "revCount": 807,
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/getml/reflect-cpp"
-      },
-      "original": {
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/getml/reflect-cpp"
-      }
-    },
     "root": {
       "inputs": {
         "aidesk": "aidesk",
@@ -1424,7 +1375,6 @@
         "cliproxyapi": "cliproxyapi",
         "cliproxyapi-management": "cliproxyapi-management",
         "concurrencpp": "concurrencpp",
-        "cppcoro": "cppcoro",
         "date": "date",
         "ddml": "ddml",
         "dms-plugin-registry": "dms-plugin-registry",
@@ -1446,7 +1396,6 @@
         "mumax": "mumax",
         "nameof": "nameof",
         "niks3": "niks3",
-        "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database",
         "nix4vscode": "nix4vscode",
         "nixpkgs": "nixpkgs_2",
@@ -1464,16 +1413,13 @@
         "pydefect": "pydefect",
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
-        "reflectcpp": "reflectcpp",
         "rycee": "rycee",
         "sops-nix": "sops-nix",
-        "sqlgen": "sqlgen",
         "sqlite-orm": "sqlite-orm",
         "sticker": "sticker",
         "stickerpicker": "stickerpicker",
         "tgbot-cpp": "tgbot-cpp",
         "ufo": "ufo",
-        "ugreen": "ugreen",
         "uv2nix": "uv2nix",
         "v-sim": "v-sim",
         "vaspberry": "vaspberry",
@@ -1536,24 +1482,6 @@
         "owner": "Mic92",
         "repo": "sops-nix",
         "type": "github"
-      }
-    },
-    "sqlgen": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1773162120,
-        "narHash": "sha256-/E4Cgv7SL/I/UBsLWbqLQFoiJoSWJ2gGrtJ+BzoTW68=",
-        "ref": "refs/heads/main",
-        "rev": "7e5e6d11bf31ec44bbc027b9c199917e2827225c",
-        "revCount": 233,
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/getml/sqlgen"
-      },
-      "original": {
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/getml/sqlgen"
       }
     },
     "sqlite-orm": {
@@ -1803,22 +1731,6 @@
       "original": {
         "owner": "CHN-beta",
         "repo": "ufo",
-        "type": "github"
-      }
-    },
-    "ugreen": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1780832545,
-        "narHash": "sha256-gNEjk2wN9GmeWtVQnVDvWtYxjmbKe3N0tTbwoIy3MYk=",
-        "owner": "miskcoo",
-        "repo": "ugreen_leds_controller",
-        "rev": "d6c3b3d7c74a68851e6cf71433aa9a7c313cda22",
-        "type": "github"
-      },
-      "original": {
-        "owner": "miskcoo",
-        "repo": "ugreen_leds_controller",
         "type": "github"
       }
     },

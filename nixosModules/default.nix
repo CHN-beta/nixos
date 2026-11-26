@@ -6,7 +6,6 @@
       self.inputs.sops-nix.nixosModules.sops
       self.inputs.nix-index-database.nixosModules.nix-index
       self.inputs.impermanence.nixosModules.impermanence
-      self.inputs.nix-flatpak.nixosModules.nix-flatpak
       self.inputs.catppuccin.nixosModules.catppuccin
       self.inputs.nixvirt.nixosModules.default
       self.inputs.dms-plugin-registry.modules.default

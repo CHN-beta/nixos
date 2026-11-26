@@ -43,10 +43,7 @@
     // (builtins.listToAttrs (
       builtins.map (n: lib.nameValuePair n simpleSubmodule) [
         "vasp"
-        "mathematica"
         "lumerical"
-        "flatpak"
-        "android-studio"
       ]
     ));
   config = lib.mkMerge [
@@ -63,21 +60,9 @@
       ];
       nixos.packages.pythonPackages = [ (ps: with ps; [ py4vasp ]) ];
     })
-    (lib.mkIf (config.nixos.packages.mathematica != null) {
-      environment.systemPackages = [ pkgs.mathematica ];
-    })
     (lib.mkIf (config.nixos.packages.lumerical != null) {
       environment.systemPackages = [ pkgs.localPkgs.lumerical.lumerical.cmd ];
       nixos.services.lumericalLicenseManager = { };
-    })
-    (lib.mkIf (config.nixos.packages.flatpak != null) {
-      services.flatpak = {
-        enable = true;
-        uninstallUnmanaged = true;
-      };
-    })
-    (lib.mkIf (config.nixos.packages.android-studio != null) {
-      environment.systemPackages = [ pkgs.androidStudioPackages.stable.full ];
     })
   ];
 }

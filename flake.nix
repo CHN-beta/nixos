@@ -23,7 +23,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     impermanence.url = "github:CHN-beta/impermanence";
-    nix-flatpak.url = "github:gmodena/nix-flatpak";
     catppuccin = {
       url = "github:catppuccin/nix/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -87,10 +86,6 @@
     };
     concurrencpp = {
       url = "github:David-Haim/concurrencpp";
-      flake = false;
-    };
-    cppcoro = {
-      url = "github:Garcia6l20/cppcoro";
       flake = false;
     };
     date = {
@@ -182,24 +177,12 @@
       url = "github:bendichter/brokenaxes";
       flake = false;
     };
-    sqlgen = {
-      url = "git+https://github.com/getml/sqlgen?submodules=1";
-      flake = false;
-    };
-    reflectcpp = {
-      url = "git+https://github.com/getml/reflect-cpp?submodules=1";
-      flake = false;
-    };
     ufo = {
       url = "github:CHN-beta/ufo";
       flake = false;
     };
     gitea-robots-txt = {
       url = "https://gitea.com/robots.txt";
-      flake = false;
-    };
-    ugreen = {
-      url = "github:miskcoo/ugreen_leds_controller";
       flake = false;
     };
     asmroner = {

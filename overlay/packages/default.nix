@@ -14,18 +14,8 @@ rec {
   nameof = pkgs.callPackage ./nameof.nix { src = self.inputs.nameof; };
   pslist = pkgs.callPackage ./pslist.nix { src = self.src.pslist; };
   tgbot-cpp = pkgs.callPackage ./tgbot-cpp.nix { src = self.inputs.tgbot-cpp; };
-  cppcoro = pkgs.callPackage ./cppcoro { src = self.inputs.cppcoro; };
   date = pkgs.callPackage ./date.nix { src = self.inputs.date; };
   vasp = {
-    gnu = pkgs.callPackage ./vasp/gnu {
-      inherit (pkgs.llvmPackages) openmp;
-      src = self.src.vasp.vasp;
-      hdf5 = pkgs.hdf5.override {
-        mpiSupport = true;
-        fortranSupport = true;
-        cppSupport = false;
-      };
-    };
     nvidia = pkgs.callPackage ./vasp/nvidia {
       inherit (nvhpcPackages) stdenv hdf5 mpi;
       src = self.src.vasp;
@@ -79,7 +69,6 @@ rec {
   vaspberry = pkgs.callPackage ./vaspberry.nix { src = self.inputs.vaspberry; };
   nvhpcPackages = pkgs.lib.makeScope pkgs.newScope (final: {
     stdenv = pkgs.callPackage ./nvhpc/stdenv.nix { src = self.src.nvhpc; };
-    fmt = (pkgs.fmt.override { inherit (final) stdenv; }).overrideAttrs { doCheck = false; };
     hdf5 =
       (pkgs.hdf5-fortran.override {
         inherit (final) stdenv;
@@ -94,24 +83,6 @@ rec {
       src = self.src.nvhpc.mpi;
     };
   });
-  gccFull = pkgs.symlinkJoin {
-    name = "gcc";
-    paths = with pkgs; [
-      # wrapped binaries
-      gcc
-      gfortran
-      glibc
-      glibc.dev
-      binutils
-      iconv
-      # not wrapped binaries
-      gcc.cc
-      gcc.cc.lib
-      gfortran.cc
-      gfortran.cc.lib
-      binutils.bintools
-    ];
-  };
   stickerpicker = pkgs.python3Packages.callPackage ./stickerpicker.nix {
     src = self.inputs.stickerpicker;
   };
@@ -121,21 +92,8 @@ rec {
     buildProxy = pkgs.mkBuildproxy self.src.blog-buildproxy;
   };
   vm = pkgs.callPackage ./vm { inherit biu; };
-  oneapiPackages = pkgs.lib.makeScope pkgs.newScope (final: {
-    stdenv = pkgs.callPackage ./oneapi/stdenv.nix {
-      src = self.src.oneapi;
-      inherit gccFull;
-    };
-    fmt = (pkgs.fmt.override { inherit (final) stdenv; }).overrideAttrs {
-      doCheck = false;
-      env.VERBOSE = "1";
-    };
-  });
   lumerical = {
     lumerical = pkgs.callPackage ./lumerical/lumerical.nix { src = self.src.lumerical.lumerical; };
-    licenseManager = pkgs.callPackage ./lumerical/licenseManager.nix {
-      inherit (self.src.lumerical.licenseManager) src crack;
-    };
     license = pkgs.callPackage ./lumerical/license.nix {
       src = self.src.lumerical.licenseManager.license;
     };
@@ -148,11 +106,6 @@ rec {
     buildProxy = pkgs.mkBuildproxy self.src.pybinding-buildproxy;
   };
   missgram = pkgs.callPackage ./missgram { };
-  sqlgen = pkgs.callPackage ./sqlgen.nix {
-    src = self.inputs.sqlgen;
-    inherit reflectcpp;
-  };
-  reflectcpp = pkgs.callPackage ./reflectcpp.nix { src = self.inputs.reflectcpp; };
   lsf = pkgs.callPackage ./lsf.nix { src = self.src.lsf; };
   asmroner = pkgs.callPackage ./asmroner.nix { src = self.inputs.asmroner; };
   pythonOverlay = python3Packages: {
@@ -222,7 +175,6 @@ rec {
       pyproject-build-systems
       ;
   };
-  omp-desktop = pkgs.callPackage ./omp-desktop.nix { };
   matlab = pkgs.callPackage ./matlab.nix { src = self.src.matlab; };
   ddml = pkgs.callPackage self.inputs.ddml {
     inherit self;

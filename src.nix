@@ -57,18 +57,6 @@ in
       message = "Source not found.";
     };
     licenseManager = {
-      crack = pkgs.requireFile {
-        name = "crack";
-        sha256 = "1a1k3nlaidi0kk2xxamb4pm46iiz6k3sxynhd65y8riylrkck3md";
-        hashMode = "recursive";
-        message = "Source file not found.";
-      };
-      src = pkgs.requireFile {
-        name = "licenseManager";
-        sha256 = "1h93r0bb37279dzghi3k2axf0b8g0mgacw0lcww5j3sx0sqjbg4l";
-        hashMode = "recursive";
-        message = "Source file not found.";
-      };
       image = "6803f9562b941c23db81a2eae5914561f96fa748536199a010fe6f24922b2878";
       imageFile = pkgs.requireFile {
         name = "lumericalLicenseManager.tar";
@@ -119,26 +107,6 @@ in
     };
   };
   mathematica = pkgs.mathematica.src;
-  oneapi = {
-    src = pkgs.fetchurl {
-      url =
-        "https://registrationcenter-download.intel.com/akdlm/IRC_NAS/2cf9c083-82b5-4a8f-a515-c599b09dcefc/"
-        + "intel-oneapi-hpc-toolkit-2025.1.1.40_offline.sh";
-      sha256 = "1qjy9dsnskwqsk66fm99b3cch1wp3rl9dx7y884p3x5kwiqdma2x";
-    };
-    version = "2025.1";
-    fullVersion = "2025.1.1.40";
-    components = [
-      "intel.oneapi.lin.dpcpp-cpp-common,v=2025.1.1+10"
-      "intel.oneapi.lin.dpcpp-cpp-common.runtime,v=2025.1.1+10"
-      "intel.oneapi.lin.ifort-compiler,v=2025.1.1+10"
-      "intel.oneapi.lin.compilers-common.runtime,v=2025.1.1+10"
-      "intel.oneapi.lin.mpi.runtime,v=2021.15.0+493"
-      "intel.oneapi.lin.umf,v=0.10.0+355"
-      "intel.oneapi.lin.tbb.runtime,v=2022.1.0+425"
-      "intel.oneapi.lin.compilers-common,v=2025.1.1+10"
-    ];
-  };
   # 本地基于 ubunturesolute 构建的 0.0.17 镜像（尚未推送 registry）。
   # 若在其它机器上重建，需先用 nix-store --add-fixed 导入同名 tar，或推送镜像后同步 imageDigest。
   wechat = pkgs.dockerTools.pullImage {
