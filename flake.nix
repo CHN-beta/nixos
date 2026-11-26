@@ -145,10 +145,6 @@
       url = "github:fnc12/sqlite_orm";
       flake = false;
     };
-    nc4nix = {
-      url = "github:helsinki-systems/nc4nix";
-      flake = false;
-    };
     hextra = {
       url = "github:imfing/hextra";
       flake = false;

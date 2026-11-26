@@ -98,7 +98,6 @@
           };
         };
         vaultwarden = { };
-        nextcloud = { };
         freshrss = { };
         # send = { };
         httpapi = { };

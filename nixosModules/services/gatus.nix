@@ -112,7 +112,6 @@
                 "matrix"
                 "vaultwarden"
                 "photo"
-                "nextcloud"
                 "xserver2"
               ]
             )

@@ -58,7 +58,6 @@ let
       "grafana"
       "vaultwarden"
       "photo"
-      "nextcloud"
       "ha"
       "frigate"
       "wechat"

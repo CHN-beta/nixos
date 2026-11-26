@@ -1073,22 +1073,6 @@
         "type": "github"
       }
     },
-    "nc4nix": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1780851860,
-        "narHash": "sha256-hgFt4lsIksURvWFIgvTgjvoWL3K2zFINww6lobfgYDo=",
-        "owner": "helsinki-systems",
-        "repo": "nc4nix",
-        "rev": "2c9fa5da7033b9e6c5473f9f7e983ae7f1268dbc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "helsinki-systems",
-        "repo": "nc4nix",
-        "type": "github"
-      }
-    },
     "niks3": {
       "inputs": {
         "nixpkgs": [
@@ -1890,7 +1874,6 @@
         "modern-web-guidance": "modern-web-guidance",
         "mumax": "mumax",
         "nameof": "nameof",
-        "nc4nix": "nc4nix",
         "niks3": "niks3",
         "nix-bun": "nix-bun",
         "nix-flatpak": "nix-flatpak",
