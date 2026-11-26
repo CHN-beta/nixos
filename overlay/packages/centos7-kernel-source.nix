@@ -1,13 +1,8 @@
-{ stdenvNoCC, fetchurl, cpio, rpm }:
+{ stdenvNoCC, src, cpio, rpm }:
 
-stdenvNoCC.mkDerivation rec {
-  name = "linux-3.10.0-1127.el7.tar.xz";
-  version = "3.10.0-1127.el7";
-
-  src = fetchurl {
-    url = "https://vault.centos.org/7.8.2003/os/Source/SPackages/kernel-${version}.src.rpm";
-    hash = "sha256-CkK+11rUTN2+vfcQBIm4+Yywr5mD/XlFFDZi/TRte+c=";
-  };
+stdenvNoCC.mkDerivation {
+  name = "linux-${src.version}.tar.xz";
+  inherit (src) version src;
 
   nativeBuildInputs = [ cpio rpm ];
 

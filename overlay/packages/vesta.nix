@@ -1,7 +1,6 @@
 {
   lib,
   stdenv,
-  fetchurl,
   autoPatchelfHook,
   wrapGAppsHook3,
   makeWrapper,

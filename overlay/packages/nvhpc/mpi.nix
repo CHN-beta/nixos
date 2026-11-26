@@ -1,6 +1,5 @@
 # pick from nixpkgs 24e16d8b21f698cbe372be67b645a1919bfd0d20
 {
-  requireFile,
   stdenv,
   lib,
   src,

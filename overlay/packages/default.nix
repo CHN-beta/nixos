@@ -118,7 +118,7 @@ rec {
   info = pkgs.callPackage ./info { inherit biu; };
   blog = pkgs.callPackage self.inputs.blog {
     inherit (self.inputs) hextra;
-    buildProxy = pkgs.mkBuildproxy ./blog-buildproxy.nix;
+    buildProxy = pkgs.mkBuildproxy self.src.blog-buildproxy;
   };
   vm = pkgs.callPackage ./vm { inherit biu; };
   oneapiPackages = pkgs.lib.makeScope pkgs.newScope (final: {
@@ -145,7 +145,7 @@ rec {
   xinli = pkgs.callPackage ./xinli { inherit biu; };
   pybinding = pkgs.pkgs2411.python310Packages.callPackage ./pybinding {
     src = self.inputs.pybinding;
-    buildProxy = pkgs.mkBuildproxy ./pybinding/proxy.nix;
+    buildProxy = pkgs.mkBuildproxy self.src.pybinding-buildproxy;
   };
   missgram = pkgs.callPackage ./missgram { };
   sqlgen = pkgs.callPackage ./sqlgen.nix {
@@ -186,6 +186,7 @@ rec {
   };
   minibox = pkgs.callPackage ./minibox { };
   centos7-kernel-source = pkgs.callPackage ./centos7-kernel-source.nix {
+    src = self.src.centos7-kernel-source;
     cpio = pkgs.pkgs2411.cpio;
     rpm = pkgs.pkgs2411.rpm;
   };

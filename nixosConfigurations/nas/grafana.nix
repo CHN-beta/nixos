@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  self,
   ...
 }:
 {
@@ -62,24 +63,9 @@
               name = "dashboards";
               options.path = pkgs.runCommand "grafana-dashboards" { } ''
                 mkdir -p $out
-                cp ${
-                  pkgs.fetchurl {
-                    url = "https://grafana.com/api/dashboards/1860/revisions/37/download";
-                    sha256 = "0qza4j8lywrj08bqbww52dgh2p2b9rkhq5p313g72i57lrlkacfl";
-                  }
-                } $out/node-exporter.json
-                cp ${
-                  pkgs.fetchurl {
-                    url = "https://grafana.com/api/dashboards/20043/revisions/1/download";
-                    sha256 = "1r3rs5v36y80w3mmw083713y51ayvzwhvac4l2jqc787r6s0nwlg";
-                  }
-                } $out/nginx-vts.json
-                cp ${
-                  pkgs.fetchurl {
-                    url = "https://grafana.com/api/dashboards/11545/revisions/2/download";
-                    sha256 = "0im7qy4piqwwjyww8h7gf4qmaba5ikzv5rd3gx8dqfi2786bppmc";
-                  }
-                } $out/v2ray-exporter.json
+                cp ${self.src.grafanaDashboards.node-exporter} $out/node-exporter.json
+                cp ${self.src.grafanaDashboards.nginx-vts} $out/nginx-vts.json
+                cp ${self.src.grafanaDashboards.v2ray-exporter} $out/v2ray-exporter.json
                 sed -i 's/"\''${DS_PROMETHEUS}"/"Prometheus"/g' $out/v2ray-exporter.json
               '';
             }

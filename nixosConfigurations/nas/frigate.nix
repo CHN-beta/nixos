@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, self, ... }:
 {
   services.frigate = {
     enable = true;
@@ -66,15 +66,8 @@
         height = 320;
         input_tensor = "nchw";
         input_dtype = "float";
-        path = "${pkgs.requireFile {
-          name = "yolov9-t-320.onnx";
-          sha256 = "1ak6nz5w9kbxksyiz2hkrrkzh9vgjpjakj925akwxqscz19g3m2n";
-          message = "Model missing from nix store. Add it using: nix-prefetch-url file:///tmp/opencode/yolov9-t-320.onnx";
-        }}";
-        labelmap_path = "${pkgs.fetchurl {
-          url = "https://raw.githubusercontent.com/blakeblackshear/frigate/master/labelmap.txt";
-          sha256 = "02dc5zjfvcwmp8zj13spyzvkgn1li8b1qjllkx4lqd1m9wgvx138";
-        }}";
+        path = "${self.src.frigate.model}";
+        labelmap_path = "${self.src.frigate.labelmap}";
       };
       database.path = "/nix/ssd/var/lib/frigate/frigate.db";
       auth.session_length = 86400;

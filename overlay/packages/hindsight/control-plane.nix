@@ -1,18 +1,13 @@
 {
   lib,
   stdenvNoCC,
-  fetchurl,
+  src,
   makeWrapper,
   nodejs,
 }:
-stdenvNoCC.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation {
   pname = "hindsight-control-plane";
-  version = "1.1.0";
-
-  src = fetchurl {
-    url = "https://registry.npmjs.org/@vectorize-io/hindsight-control-plane/-/hindsight-control-plane-${finalAttrs.version}.tgz";
-    hash = "sha256-jvFwxSTnzvYhCuFeoP79CcvU9+yJWaFtGzDu8QllKnA=";
-  };
+  inherit (src) version src;
 
   nativeBuildInputs = [ makeWrapper ];
 
@@ -39,4 +34,4 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     mainProgram = "hindsight-control-plane";
     platforms = [ "x86_64-linux" ];
   };
-})
+}

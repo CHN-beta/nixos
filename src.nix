@@ -342,15 +342,24 @@ in
       hash = "sha256-pDx8mxGkwVF+W/lRUZYOFiHRty96STNksB44bPGqodM=";
     };
   };
-  hindsight = pkgs.fetchgit {
-    url = "https://github.com/vectorize-io/hindsight";
-    rev = "a5a619b5ca59c5c39e0f96be6f7a31fabd136bd5";
-    sparseCheckout = [
-      "pyproject.toml"
-      "uv.lock"
-      "hindsight-api-slim"
-    ];
-    hash = "sha256-cACiatI+nNJhIJ6O5nii/XMUPWXMBM7zrUxVuczKu/k=";
+  hindsight = {
+    api = pkgs.fetchgit {
+      url = "https://github.com/vectorize-io/hindsight";
+      rev = "a5a619b5ca59c5c39e0f96be6f7a31fabd136bd5";
+      sparseCheckout = [
+        "pyproject.toml"
+        "uv.lock"
+        "hindsight-api-slim"
+      ];
+      hash = "sha256-cACiatI+nNJhIJ6O5nii/XMUPWXMBM7zrUxVuczKu/k=";
+    };
+    control-plane = rec {
+      version = "1.1.0";
+      src = pkgs.fetchurl {
+        url = "https://registry.npmjs.org/@vectorize-io/hindsight-control-plane/-/hindsight-control-plane-${version}.tgz";
+        hash = "sha256-jvFwxSTnzvYhCuFeoP79CcvU9+yJWaFtGzDu8QllKnA=";
+      };
+    };
   };
   matlab = {
     iso = pkgs.requireFile {
@@ -384,4 +393,173 @@ in
     fileInstallationKey =
       "63733-59078-50866-02827-32355-07987-57979-17850-05492-24096-05227-42839-55624-20610-22640-51189";
   };
+  frigate = {
+    model = pkgs.requireFile {
+      name = "yolov9-t-320.onnx";
+      sha256 = "1ak6nz5w9kbxksyiz2hkrrkzh9vgjpjakj925akwxqscz19g3m2n";
+      message = "Model missing from nix store. Add it using: nix-prefetch-url file:///tmp/opencode/yolov9-t-320.onnx";
+    };
+    labelmap = pkgs.fetchurl {
+      url = "https://raw.githubusercontent.com/blakeblackshear/frigate/master/labelmap.txt";
+      sha256 = "02dc5zjfvcwmp8zj13spyzvkgn1li8b1qjllkx4lqd1m9wgvx138";
+    };
+  };
+  grafanaDashboards = {
+    node-exporter = pkgs.fetchurl {
+      url = "https://grafana.com/api/dashboards/1860/revisions/37/download";
+      sha256 = "0qza4j8lywrj08bqbww52dgh2p2b9rkhq5p313g72i57lrlkacfl";
+    };
+    nginx-vts = pkgs.fetchurl {
+      url = "https://grafana.com/api/dashboards/20043/revisions/1/download";
+      sha256 = "1r3rs5v36y80w3mmw083713y51ayvzwhvac4l2jqc787r6s0nwlg";
+    };
+    v2ray-exporter = pkgs.fetchurl {
+      url = "https://grafana.com/api/dashboards/11545/revisions/2/download";
+      sha256 = "0im7qy4piqwwjyww8h7gf4qmaba5ikzv5rd3gx8dqfi2786bppmc";
+    };
+  };
+  centos7-kernel-source = rec {
+    version = "3.10.0-1127.el7";
+    src = pkgs.fetchurl {
+      url = "https://vault.centos.org/7.8.2003/os/Source/SPackages/kernel-${version}.src.rpm";
+      hash = "sha256-CkK+11rUTN2+vfcQBIm4+Yywr5mD/XlFFDZi/TRte+c=";
+    };
+  };
+  blog-buildproxy = [
+    {
+      url = "https://cdn.jsdelivr.net/npm/flexsearch@0.8.143/dist/flexsearch.bundle.min.js";
+      file = pkgs.fetchurl {
+        url = "https://cdn.jsdelivr.net/npm/flexsearch@0.8.143/dist/flexsearch.bundle.min.js";
+        hash = "sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=";
+      };
+      status_code = 200;
+      headers = {
+        "content-type" = "application/javascript; charset=utf-8";
+        "content-length" = "15422";
+      };
+    }
+    {
+      url = "https://cdn.jsdelivr.net/npm/mermaid@latest/dist/mermaid.min.js";
+      file = pkgs.fetchurl {
+        url = "https://cdn.jsdelivr.net/npm/mermaid@latest/dist/mermaid.min.js";
+        hash = "sha256-cBN+d7snO7LvlyuG6LBADMqL5TyyW/xFkRoYbcmGZd4=";
+      };
+      status_code = 200;
+      headers = {
+        "content-type" = "application/javascript; charset=utf-8";
+        "content-length" = "914605";
+      };
+    }
+  ];
+  pybinding-buildproxy = [
+    {
+      url = "https://gitlab.com/libeigen/eigen/-/archive/3.3.3/eigen-3.3.3.tar.gz";
+      file = pkgs.fetchurl {
+        url = "https://gitlab.com/libeigen/eigen/-/archive/3.3.3/eigen-3.3.3.tar.gz";
+        hash = "sha256-/XJpQ5C9joFYYgVxfSz4I+cY9YS3eaFV23R9HmhIGi4=";
+      };
+      status_code = 200;
+      headers = {
+        "content-type" = "application/octet-stream";
+        "content-disposition" = "attachment; filename=eigen-3.3.3.tar.gz";
+      };
+    }
+    {
+      url = "https://raw.githubusercontent.com/mapbox/variant/v1.1.4/include/mapbox/variant.hpp";
+      file = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/mapbox/variant/v1.1.4/include/mapbox/variant.hpp";
+        hash = "sha256-TsAoFQ3nrnXwS8cxg2RLiu6U7CxZGYHmIm7mHemTgSA=";
+      };
+      status_code = 200;
+      headers = {
+        "content-type" = "text/plain; charset=utf-8";
+        "content-length" = "31575";
+      };
+    }
+    {
+      url = "https://raw.githubusercontent.com/mapbox/variant/v1.1.4/include/mapbox/recursive_wrapper.hpp";
+      file = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/mapbox/variant/v1.1.4/include/mapbox/recursive_wrapper.hpp";
+        hash = "sha256-Su1xw27Ctf7TM8isDU8SGXiKg9rM9LvxEh8bUiaGnR0=";
+      };
+      status_code = 200;
+      headers = {
+        "content-type" = "text/plain; charset=utf-8";
+        "content-length" = "2632";
+      };
+    }
+    {
+      url = "https://raw.githubusercontent.com/mapbox/variant/v1.1.4/include/mapbox/variant_visitor.hpp";
+      file = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/mapbox/variant/v1.1.4/include/mapbox/variant_visitor.hpp";
+        hash = "sha256-JiPsMvUm0V8P/cXxM3BMHrCAk+cU2JGzWAoK5T2e9DI=";
+      };
+      status_code = 200;
+      headers = {
+        "content-type" = "text/plain; charset=utf-8";
+        "content-length" = "743";
+      };
+    }
+    {
+      url = "https://github.com/p12tic/libsimdpp/archive//v2.0-rc2.tar.gz";
+      file = pkgs.fetchurl {
+        url = "https://github.com/p12tic/libsimdpp/archive//v2.0-rc2.tar.gz";
+        hash = "sha256-dLYHn29FfiMm8HGclKiB/XN4Xu71mpKGjGmTWcuXndg=";
+      };
+      status_code = 200;
+      headers = {
+        "content-disposition" = "attachment; filename=libsimdpp-2.0-rc2.tar.gz";
+        "content-type" = "application/x-gzip";
+        "content-length" = "287439";
+      };
+    }
+    {
+      url = "https://raw.githubusercontent.com/fmtlib/fmt/3.0.2/fmt/format.h";
+      file = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/fmtlib/fmt/3.0.2/fmt/format.h";
+        hash = "sha256-7v0pfyt2c2KDtMhot68W9nt13pN+j2OswuuKeB/ZnBs=";
+      };
+      status_code = 200;
+      headers = {
+        "content-type" = "text/plain; charset=utf-8";
+        "content-length" = "119800";
+      };
+    }
+    {
+      url = "https://raw.githubusercontent.com/fmtlib/fmt/3.0.2/fmt/format.cc";
+      file = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/fmtlib/fmt/3.0.2/fmt/format.cc";
+        hash = "sha256-cwjmLJljDJ/iQbF5dD6PHnvUSGYfx1Elfq1kebFVzE0=";
+      };
+      status_code = 200;
+      headers = {
+        "content-type" = "text/plain; charset=utf-8";
+        "content-length" = "28777";
+      };
+    }
+    {
+      url = "https://raw.githubusercontent.com/fmtlib/fmt/3.0.2/fmt/ostream.h";
+      file = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/fmtlib/fmt/3.0.2/fmt/ostream.h";
+        hash = "sha256-is8VgEdM7FovPR6X3MuRGoPfd+Gm7vtHT+3r6rZasII=";
+      };
+      status_code = 200;
+      headers = {
+        "content-type" = "text/plain; charset=utf-8";
+        "content-length" = "2830";
+      };
+    }
+    {
+      url = "https://raw.githubusercontent.com/fmtlib/fmt/3.0.2/fmt/ostream.cc";
+      file = pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/fmtlib/fmt/3.0.2/fmt/ostream.cc";
+        hash = "sha256-NKg67BJHmwd5YAIkOqjNEDjvqSspLFHN2+23W5XImSQ=";
+      };
+      status_code = 200;
+      headers = {
+        "content-type" = "text/plain; charset=utf-8";
+        "content-length" = "1073";
+      };
+    }
+  ];
 }

@@ -87,15 +87,16 @@ let
       # manually import buildProxy
       (final: prev: {
         mkBuildproxy =
-          proxy-content-file:
+          proxy-content:
           final.callPackage "${self.inputs.buildproxy}/nix-buildproxy/buildproxy.nix" {
             self = self.inputs.buildproxy;
-            content = final.mkBuildproxyContent proxy-content-file;
+            content = final.mkBuildproxyContent proxy-content;
           };
         mkBuildproxyContent =
-          proxy-content-file:
+          proxy-content:
           final.callPackage "${self.inputs.buildproxy}/nix-buildproxy/build-content.nix" {
-            proxy_content = import proxy-content-file;
+            proxy_content =
+              if builtins.isList proxy-content then _: proxy-content else import proxy-content;
           };
       })
       self.inputs.nix4vscode.overlays.default
