@@ -143,7 +143,6 @@
     environment.systemPackages = with pkgs; [
       localPkgs.matlab
       xvfb-run
-      mathematica
     ];
     services.udev.extraHwdb = ''
       # 交换键盘按键
