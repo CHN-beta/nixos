@@ -293,6 +293,9 @@ let
         cp2k = prev.cp2k.overrideAttrs (prev: {
           patches = prev.patches or [ ] ++ [ ./cp2k.patch ];
         });
+        bees = prev.bees.overrideAttrs (prev: {
+          patches = prev.patches or [ ] ++ [ ./bees.patch ];
+        });
         # prevent rebuild on aarch64
         # TODO: remove in next release
         cryptsetup =

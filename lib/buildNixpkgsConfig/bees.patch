@@ -1,0 +1,17 @@
+diff --git a/src/bees-roots.cc b/src/bees-roots.cc
+--- a/src/bees-roots.cc
++++ b/src/bees-roots.cc
+@@ -639,13 +639,6 @@ map<uint64_t, BeesScanModeExtent::MagicCrawl> BeesScanModeExtent::s_magic_crawl_
+ 			.m_max_size = 512 * 1024,
+ 		},
+ 	},
+-	{
+-		BTRFS_FIRST_FREE_OBJECTID - 1,
+-		(BeesScanModeExtent::MagicCrawl) {
+-			.m_min_size = 0,
+-			.m_max_size = 128 * 1024,
+-		},
+-	},
+ };
+ 
+ BeesScanModeExtent::BeesScanModeExtent(const shared_ptr<BeesRoots>& roots, const shared_ptr<BeesContext>& ctx) :
