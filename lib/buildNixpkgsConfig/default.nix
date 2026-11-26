@@ -105,7 +105,6 @@ let
       self.inputs.bun2nix.overlays.default
       self.inputs.omp.overlays.default
       (final: prev: {
-        nur-linyinfeng = (self.inputs.nur-linyinfeng.overlays.default final prev).linyinfeng;
         firefox-addons = (import "${self.inputs.rycee}" { inherit (prev) pkgs; }).firefox-addons;
         dwproton = final.callPackage self.inputs.dwproton { };
         inherit lib;
@@ -122,7 +121,6 @@ let
             # old version of nixpkgs does not recognize znver5, use znver4 instead
             lib.optionalAttrs (lib.versionOlder version "25.05") { znver5 = "znver4"; };
           source = {
-            pkgs2305 = "nixpkgs-2305";
             pkgs2311 = "nixpkgs-2311";
             pkgs2411 = {
               source = "nixpkgs-2411";
@@ -145,7 +143,6 @@ let
                 )
               ];
             };
-            pkgs2511 = "nixpkgs-2511";
             pkgsUnstable = "nixpkgs-unstable";
           };
           packages =

@@ -4,10 +4,8 @@
   inputs = {
     nixpkgs.url = "github:CHN-beta/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-2511.url = "github:CHN-beta/nixpkgs/nixos-25.11";
     nixpkgs-2411.url = "github:CHN-beta/nixpkgs/nixos-24.11";
     nixpkgs-2311.url = "github:CHN-beta/nixpkgs/nixos-23.11";
-    nixpkgs-2305.url = "github:CHN-beta/nixpkgs/nixos-23.05";
     home-manager = {
       url = "github:CHN-beta/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,10 +23,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     impermanence.url = "github:CHN-beta/impermanence";
-    nur-linyinfeng = {
-      url = "github:linyinfeng/nur-packages";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     catppuccin = {
       url = "github:catppuccin/nix/release-26.05";
@@ -62,15 +56,9 @@
       url = "github:Mic92/niks3/v1.6.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    llm-agents.url = "github:numtide/llm-agents.nix";
-    pi.url = "github:lukasl-dev/pi.nix";
     omp.url = "github:CHN-beta/oh-my-pi";
     bun2nix = {
       url = "github:nix-community/bun2nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nix-bun = {
-      url = "github:ryoppippi/nix-bun";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     pyproject-nix = {
@@ -202,10 +190,6 @@
       url = "git+https://github.com/getml/reflect-cpp?submodules=1";
       flake = false;
     };
-    linux-asus = {
-      url = "github:CHN-beta/linux-g14/6.18";
-      flake = false;
-    };
     ufo = {
       url = "github:CHN-beta/ufo";
       flake = false;
@@ -244,10 +228,6 @@
     };
     mcp-server-qdrant = {
       url = "github:CHN-beta/mcp-server-qdrant";
-      flake = false;
-    };
-    pi-catppuccin = {
-      url = "github:otahontas/pi-coding-agent-catppuccin";
       flake = false;
     };
     cliproxyapi = {

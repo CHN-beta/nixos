@@ -19,12 +19,6 @@ in
     cudaVersion = "12.9";
   };
   iso = {
-    nixos = pkgs.fetchurl {
-      url =
-        "https://releases.nixos.org/nixos/24.11/nixos-24.11.714826.04ef94c4c158/"
-        + "nixos-minimal-24.11.714826.04ef94c4c158-x86_64-linux.iso";
-      sha256 = "12zkmlmvvp6g3syb347q4ffhdavfs3hz2qxvvlgrim6k0kzz436k";
-    };
     netboot = pkgs.fetchurl {
       url = "https://boot.netboot.xyz/ipxe/netboot.xyz.iso";
       sha256 = "0h7shj8gm3kzh7d7bcwygkp3fz5mac957accqhr9dhpjaj9dsmlr";
@@ -286,10 +280,6 @@ in
       hash = "sha256-5j9Wj8cl6s8ZOew0LLiy3kOD9PgcvzQQWoSn3+rHuUk=";
     };
   };
-  tailscaleOfficialDerp = pkgs.fetchurl {
-    url = "https://controlplane.tailscale.com/derpmap/default";
-    sha256 = "0hgs6aq9fcbz2pb6380jzcb0ikx6h4122n5icx2zqbflb2j2in4l";
-  };
   dockerhub-mcp = rec {
     pname = "dockerhub-mcp";
     version = "1.0.0";
@@ -332,14 +322,6 @@ in
         "tokenizer_config.json"
       ];
       hash = "sha256-5NQXk8zd9Cf0SC5fPnAlmOQawB3O7+y7FxQfrnHDvaY=";
-    };
-    embed = pkgs.fetchurl {
-      url = "https://huggingface.co/ggml-org/bge-m3-Q8_0-GGUF/resolve/main/bge-m3-q8_0.gguf";
-      hash = "sha256-qkc9UfRRoi8Pzzm6MzDBS+04o4VxKxETRA9p30BHoXM=";
-    };
-    rerank = pkgs.fetchurl {
-      url = "https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF/resolve/main/bge-reranker-v2-m3-Q8_0.gguf";
-      hash = "sha256-pDx8mxGkwVF+W/lRUZYOFiHRty96STNksB44bPGqodM=";
     };
   };
   hindsight = {
