@@ -141,8 +141,8 @@
       extraRules = ''
         # 禁止鼠标等在睡眠时唤醒
         ACTION=="add", ATTR{power/wakeup}="disabled"
-        # CPU降压（延迟3秒执行以避开插拔电源瞬态）
-        SUBSYSTEM=="power_supply", KERNEL=="BAT0", ACTION=="*", RUN+="${pkgs.systemd}/bin/systemd-run --no-block --timer-property=AccuracySec=100ms --on-active=3s ${pkgs.ryzenadj}/bin/ryzenadj --set-coall=0x0fffc0"
+        # CPU降压（通过固定 systemd service 延迟3秒执行，防止并发调用 ryzen_smu 卡死）
+        SUBSYSTEM=="power_supply", KERNEL=="BAT0", ACTION=="add|change", RUN+="${pkgs.systemd}/bin/systemctl start --no-block ryzenadj-undervolt.service"
       '';
       extraHwdb = ''
         # 交换键盘按键
@@ -150,6 +150,15 @@
          KEYBOARD_KEY_70039=leftmeta
          KEYBOARD_KEY_700e3=capslock
       '';
+    };
+    systemd.services.ryzenadj-undervolt = {
+      description = "Apply CPU undervolt via ryzenadj";
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStartPre = "${pkgs.coreutils}/bin/sleep 3";
+        ExecStart = "${pkgs.ryzenadj}/bin/ryzenadj --set-coall=0x0fffc0";
+        TimeoutStartSec = "15s";
+      };
     };
     boot.kernelParams = [
       # 禁用蓝牙自动休眠以防 MT7925 死机
