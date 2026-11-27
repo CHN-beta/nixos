@@ -156,7 +156,7 @@
       serviceConfig = {
         Type = "oneshot";
         ExecStartPre = "${pkgs.coreutils}/bin/sleep 3";
-        ExecStart = "${pkgs.ryzenadj}/bin/ryzenadj --set-coall=0x0fffc0";
+        ExecStart = "${pkgs.ryzenadj}/bin/ryzenadj --set-coall=0x0fffd8";
         TimeoutStartSec = "15s";
       };
     };
