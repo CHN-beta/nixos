@@ -82,7 +82,6 @@
         };
         postgresql.mountFrom = "ssd";
         mariadb.mountFrom = "ssd";
-        rsshub = { };
         misskey.instances = {
           misskey.hostname = "xn--s8w913fdga.chn.moe";
           misskey-old = {
@@ -101,7 +100,6 @@
         freshrss = { };
         httpapi = { };
         podman = { };
-        peertube = { };
         nginx.applications.webdav.instances."webdav.chn.moe" = { };
         nfs = {
           exports = {

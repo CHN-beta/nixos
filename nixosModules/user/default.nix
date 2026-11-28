@@ -66,7 +66,6 @@
         mirism = 2003;
         httpapi = 2004;
         httpua = 2005;
-        rsshub = 2006;
         v2ray = 2007;
         fz-new-order = 2008;
         synapse-synapse = 2009;
@@ -75,7 +74,6 @@
         speedtest = 2012;
         tailscale = 2013;
         missgram = 2014;
-        hongbao = 2015;
         minibox = 2016;
         hermes = 2017;
         garage = 2018;

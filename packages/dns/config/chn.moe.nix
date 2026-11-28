@@ -32,20 +32,15 @@ let
       "aidesk"
       # to pc
       "铜锣湾实验室"
-      # temporary
-      "hongbao2026"
       # to nas
       "api.aidesk"
       "auth"
     ];
-    # temporary
-    "remove-me.vps6" = [ "zzzhongbao2026" ];
     "tinc0.srv1-node0" = [ "tinc0.srv1" ];
     "tinc0.srv2-node0" = [ "tinc0.srv2" ];
     srv1-node0 = [ "srv1" ];
     srv2-node0 = [
       "srv2"
-      "jupyterhub"
     ];
     "pc.ts" = [
       "ollama"
@@ -54,17 +49,14 @@ let
     "nas.ts" = [
       "ssh.git"
       "nixcache"
-      "rsshub"
       "grafana"
       "vaultwarden"
       "photo"
       "ha"
-      "frigate"
       "wechat"
       "hindsight"
       "qdrant"
       "bgem3"
-      "miniflux"
       "internal.cliproxyapi"
       "s3"
       "ddml"
@@ -73,7 +65,6 @@ let
       "initrd.vps10"
       "xserver2.vps10"
       # to nas
-      "peertube"
       "send"
       "freshrss"
       "webdav"

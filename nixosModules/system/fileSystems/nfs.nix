@@ -28,10 +28,6 @@
                 type = types.bool;
                 default = !submoduleInputs.config.mountBeforeSwitch;
               };
-              fscache = mkOption {
-                type = types.bool;
-                default = false;
-              };
               actimeo = mkOption {
                 type = types.ints.unsigned;
                 default = 1;
@@ -86,12 +82,6 @@
                   "x-systemd.requires=network-online.target"
                   "x-systemd.after=network-online.target"
                   "x-systemd.after=tailscaled.service"
-                ])
-                (lib.optionals (v.fscache or false) [
-                  "fsc"
-                  "nosharecache"
-                  "x-systemd.wants=cachefilesd.service"
-                  "x-systemd.after=cachefilesd.service"
                 ])
                 (lib.optionals (v.readOnly or false) [ "ro" ])
                 (v.extraOptions or [ ])

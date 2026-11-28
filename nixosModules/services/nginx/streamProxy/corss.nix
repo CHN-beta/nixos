@@ -4,7 +4,6 @@
     # vps10 -> nas
     (lib.mkIf (config.nixos.model.hostname == "vps10") (
       [
-        "peertube"
         "freshrss"
         "webdav"
         "synapse"

@@ -116,13 +116,6 @@ in
     finalImageName = "nickrunning/wechat-selkies";
     finalImageTag = "0.0.17";
   };
-  rsshub = pkgs.dockerTools.pullImage {
-    imageName = "diygod/rsshub";
-    imageDigest = "sha256:67fab5d669cf7060046ec8940f148e27b4adc425e8659a6076050516af32bc69";
-    hash = "sha256-VSQ/5dZy2OsFnu5VryeHY4OT+RmNHV44G9iBDEwZOpA=";
-    finalImageName = "rsshub";
-    finalImageTag = "latest";
-  };
   atat = pkgs.fetchurl {
     url = "https://axelvandewalle.github.io/www-avdw/atat/atat3_50.tar.gz";
     sha256 = "14sblzqsi5bxfhsjbq256bc2gfd7zrxyf5za0iaw77b592ppjg3m";
@@ -342,17 +335,6 @@ in
     };
     fileInstallationKey =
       "63733-59078-50866-02827-32355-07987-57979-17850-05492-24096-05227-42839-55624-20610-22640-51189";
-  };
-  frigate = {
-    model = pkgs.requireFile {
-      name = "yolov9-t-320.onnx";
-      sha256 = "1ak6nz5w9kbxksyiz2hkrrkzh9vgjpjakj925akwxqscz19g3m2n";
-      message = "Model missing from nix store. Add it using: nix-prefetch-url file:///tmp/opencode/yolov9-t-320.onnx";
-    };
-    labelmap = pkgs.fetchurl {
-      url = "https://raw.githubusercontent.com/blakeblackshear/frigate/master/labelmap.txt";
-      sha256 = "02dc5zjfvcwmp8zj13spyzvkgn1li8b1qjllkx4lqd1m9wgvx138";
-    };
   };
   grafanaDashboards = {
     node-exporter = pkgs.fetchurl {
