@@ -39,6 +39,9 @@
           "dm_writecache"
           # fullcone nat
           "nft_fullcone"
+        ]
+        ++ lib.optionals (config.nixos.model.variant == "desktop") [
+          "ntsync"
         ];
         # modprobe --show-depends
         initrd = {
