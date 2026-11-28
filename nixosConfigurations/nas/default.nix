@@ -59,8 +59,7 @@
         initrd.sshd = { };
         nixpkgs = {
           march = "znver4";
-          # TODO: switch to cuda on next rebuild
-          rocm.targets = [ "gfx1103" ];
+          cuda.capabilities = [ "8.9" ];
         };
         kernel = {
           patches = [ "btrfs" ];
