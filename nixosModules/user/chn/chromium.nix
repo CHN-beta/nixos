@@ -13,7 +13,6 @@
           { id = "ihnfpdchjnmlehnoeffgcbakfmdjcckn"; } # Pixiv Fanbox Downloader
           { id = "dkndmhgdcmjdmkdonmbgjpijejdcilfh"; } # Powerful Pixiv Downloader
           { id = "padekgcemlokbadohgkifijomclgjgif"; } # Proxy SwitchyOmega
-          { id = "kefjpfngnndepjbopdmoebkipbgkggaa"; } # RSSHub Radar
           { id = "abpdnfjocnmdomablahdcfnoggeeiedb"; } # Save All Resources
           { id = "nbokbjkabcmbfdlbddjidfmibcpneigj"; } # SmoothScroll
           { id = "onepmapfbjohnegdmfhndpefjkppbjkm"; } # SuperCopy 超级复制

@@ -262,7 +262,6 @@
                         i-dont-care-about-cookies
                         metamask
                         pakkujs
-                        rsshub-radar
                         rsspreview
                         tablissng
                         tree-style-tab
