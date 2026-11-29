@@ -56,13 +56,7 @@
         };
       };
       hardware = {
-        gpu = {
-          type = [
-            "amd"
-            "nvidia"
-          ];
-          nvidia.persistence = false;
-        };
+        gpu.type = [ "amd" ];
         asus = {
           rearGlow.enable = true;
         };
