@@ -124,7 +124,7 @@
           ];
         kernelParams = lib.mkMerge [
           [ "delayacct" ]
-          (lib.mkIf (builtins.elem "btrfs" kernel.patches) [ "btrfs.read_policy=queue" ])
+          (lib.mkIf (builtins.elem "btrfs" kernel.patches) [ "btrfs.read_policy=queue-adaptive" ])
         ];
         kernelPackages =
           lib.mkIf (kernel.variant != null)
