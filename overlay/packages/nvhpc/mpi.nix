@@ -21,7 +21,7 @@
       ++ [
         "--enable-mca-dso"
         "--enable-dlopen"
-        "--with-cuda=${stdenv.cc.cc}/Linux_x86_64/${stdenv.cc.cc.version}/cuda/${stdenv.cc.cc.passthru.src.cudaVersion}"
+        "--with-cuda=${stdenv.cc.cc.cudaRoot}"
         "--with-slurm"
       ];
     passthru = prev.passthru // {
