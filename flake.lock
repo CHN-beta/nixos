@@ -66,26 +66,6 @@
         "type": "github"
       }
     },
-    "bscpkgs": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1768551655,
-        "narHash": "sha256-gRGsB9TTjpqNsJTflHNki97QfFPzsjjxf7BwC3/2xsw=",
-        "owner": "CHN-beta",
-        "repo": "bscpkgs",
-        "rev": "01f5d2a13bf73ce4171b643458e267bb3e343067",
-        "type": "github"
-      },
-      "original": {
-        "owner": "CHN-beta",
-        "repo": "bscpkgs",
-        "type": "github"
-      }
-    },
     "buildproxy": {
       "inputs": {
         "nixpkgs": [
@@ -969,6 +949,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-2605": {
+      "locked": {
+        "lastModified": 1795070687,
+        "narHash": "sha256-BtdSpEtNGj4auAZcNxR4Heq4E2YGNAiJFa56XmMrokI=",
+        "owner": "CHN-beta",
+        "repo": "nixpkgs",
+        "rev": "ac4720beb9b6269482978b69422214473410c7d1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CHN-beta",
+        "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-darwin-x64": {
       "locked": {
         "lastModified": 1786527240,
@@ -1308,7 +1304,6 @@
         "asmroner": "asmroner",
         "blog": "blog",
         "brokenaxes": "brokenaxes",
-        "bscpkgs": "bscpkgs",
         "buildproxy": "buildproxy",
         "bun2nix": "bun2nix",
         "catppuccin": "catppuccin",
@@ -1342,6 +1337,7 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-2311": "nixpkgs-2311",
         "nixpkgs-2411": "nixpkgs-2411",
+        "nixpkgs-2605": "nixpkgs-2605",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvirt": "nixvirt",
         "nu-scripts": "nu-scripts",

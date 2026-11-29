@@ -68,11 +68,7 @@ let
     // rocmConfig
     // genericConfig
     // (lib.optionalAttrs (nixpkgsConfig.march != null) {
-      oneapiArch =
-        let
-          match.znver5 = "znver4";
-        in
-        match.${nixpkgsConfig.march} or nixpkgsConfig.march;
+      oneapiArch = nixpkgsConfig.march;
       nvhpcArch = nixpkgsConfig.march;
     });
   overlays = {
@@ -99,7 +95,6 @@ let
           };
       })
       self.inputs.nix4vscode.overlays.default
-      self.inputs.bscpkgs.overlays.default
       self.inputs.chinese-fonts.overlays.default
       self.inputs.bun2nix.overlays.default
       self.inputs.omp.overlays.default
@@ -142,6 +137,7 @@ let
                 )
               ];
             };
+            pkgs2605 = "nixpkgs-2605";
             pkgsUnstable = "nixpkgs-unstable";
           };
           packages =

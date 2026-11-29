@@ -22,16 +22,14 @@ rec {
     };
     intel = pkgs.callPackage ./vasp/intel {
       src = self.src.vasp;
-      inherit (pkgs.intelPackages_2023) stdenv;
-      mpi = pkgs.openmpi.override {
-        inherit (pkgs.intelPackages_2023) stdenv;
-        enableSubstitute = false;
-      };
-      hdf5 = pkgs.hdf5.override {
-        inherit (pkgs.intelPackages_2023) stdenv;
-        cppSupport = false;
-        fortranSupport = true;
-      };
+      # Wannier90 4.x dropped the legacy libwannier (wannier_setup_/wannier_run_) API required by VASP 6.4.3.
+      wannier90 = pkgs.pkgs2605.wannier90;
+      inherit (oneapiPackages)
+        stdenv
+        mpi
+        hdf5
+        mkl
+        ;
     };
     vtst = pkgs.callPackage ./vasp/vtst.nix { src = self.src.vasp.vtst.script; };
   };
@@ -81,6 +79,31 @@ rec {
     mpi = pkgs.callPackage ./nvhpc/mpi.nix {
       inherit (final) stdenv;
       src = self.src.nvhpc.mpi;
+    };
+  });
+  oneapiPackages = pkgs.lib.makeScope pkgs.newScope (final: {
+    toolkit = pkgs.intel-oneapi-toolkit.override {
+      components = [
+        "intel.oneapi.lin.dpcpp-cpp-compiler"
+        "intel.oneapi.lin.ifort-compiler"
+        "intel.oneapi.lin.mkl.devel"
+      ];
+    };
+    stdenv = pkgs.callPackage ./oneapi/stdenv.nix {
+      inherit (final) toolkit;
+    };
+    mkl = pkgs.runCommand "intel-oneapi-mkl-${final.toolkit.version}" { } ''
+      ln -s ${final.toolkit}/mkl/latest $out
+    '';
+    mpi = pkgs.openmpi.override {
+      inherit (final) stdenv;
+      gfortran = null;
+      enableSubstitute = false;
+    };
+    hdf5 = pkgs.hdf5.override {
+      inherit (final) stdenv;
+      cppSupport = false;
+      fortranSupport = true;
     };
   });
   stickerpicker = pkgs.python3Packages.callPackage ./stickerpicker.nix {

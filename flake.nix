@@ -4,6 +4,7 @@
   inputs = {
     nixpkgs.url = "github:CHN-beta/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-2605.url = "github:CHN-beta/nixpkgs/nixos-26.05";
     nixpkgs-2411.url = "github:CHN-beta/nixpkgs/nixos-24.11";
     nixpkgs-2311.url = "github:CHN-beta/nixpkgs/nixos-23.11";
     # TODO: switch to release-26.11 once branched
@@ -27,10 +28,6 @@
     # TODO: switch to release-26.11 once branched
     catppuccin = {
       url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    bscpkgs = {
-      url = "github:CHN-beta/bscpkgs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvirt = {
