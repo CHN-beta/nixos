@@ -59,7 +59,7 @@
             mcpFile =
               {
                 dockerhub.command = lib.getExe pkgs.localPkgs.dockerhub-mcp;
-                openalex.command = lib.getExe pkgs.python3Packages.alex-mcp;
+                openalex.command = lib.getExe pkgs.localPkgs.alex-mcp;
                 mineru.command = lib.getExe pkgs.python3Packages.mineru-mcp;
                 nixos.command = lib.getExe pkgs.mcp-nixos;
                 qdrant = {

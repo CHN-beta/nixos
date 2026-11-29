@@ -136,7 +136,6 @@ rec {
     flagembedding = python3Packages.callPackage ./flagembedding.nix { };
     mineru-mcp = python3Packages.callPackage ./mineru-mcp.nix { };
     pyalex = python3Packages.callPackage ./pyalex.nix { };
-    alex-mcp = python3Packages.callPackage ./alex-mcp.nix { };
     py4vasp = python3Packages.callPackage ./py4vasp.nix { src = self.inputs.py4vasp; };
     phono3py = python3Packages.callPackage ./phono3py { src = self.src.phono3py; };
     brokenaxes = python3Packages.callPackage ./brokenaxes.nix { src = self.inputs.brokenaxes; };
@@ -174,6 +173,7 @@ rec {
   vikunja-mcp = pkgs.callPackage ./vikunja-mcp.nix { src = self.src.vikunja-mcp; };
   translate-mcp = pkgs.callPackage ./translate-mcp.nix { };
   matrix-mcp = pkgs.pkgsUnstable.callPackage ./matrix-mcp.nix { };
+  alex-mcp = pkgs.callPackage ./alex-mcp.nix { };
   aidesk = {
     frontend = pkgs.callPackage "${self.inputs.aidesk}/frontend" { };
     backend = pkgs.callPackage "${self.inputs.aidesk}/backend" { };

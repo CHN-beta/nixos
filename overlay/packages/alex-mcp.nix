@@ -1,17 +1,13 @@
 {
   fetchFromGitHub,
-  buildPythonPackage,
-  setuptools,
-  wheel,
-  fastmcp,
-  httpx,
-  pydantic,
-  rich,
-  pyalex,
-  aiohttp,
+  python3Packages,
 }:
 
-buildPythonPackage rec {
+let
+  # fastmcp 3.x in nixpkgs 26.11 is broken with mcp >= 2; remove once nixpkgs updates to fastmcp 4.x
+  pythonPackages = python3Packages.overrideScope (final: prev: { mcp = final.mcp_1; });
+in
+pythonPackages.buildPythonApplication rec {
   pname = "alex-mcp";
   version = "4.8.2";
   pyproject = true;
@@ -23,12 +19,12 @@ buildPythonPackage rec {
     sha256 = "0j14l12arsasd31964pshpkgxzknbssrcyz4b1cgx7a6h8jl1jdf";
   };
 
-  build-system = [
+  build-system = with pythonPackages; [
     setuptools
     wheel
   ];
 
-  dependencies = [
+  dependencies = with pythonPackages; [
     fastmcp
     httpx
     pydantic
