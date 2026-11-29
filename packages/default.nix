@@ -21,7 +21,7 @@ rec {
       getDrv =
         x:
         if lib.isDerivation x then
-          [ x ]
+          lib.optional (!(x.meta.broken or false)) x
         else if builtins.isAttrs x then
           builtins.concatMap getDrv (builtins.attrValues x)
         else if builtins.isList x then

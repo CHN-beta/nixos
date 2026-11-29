@@ -5,23 +5,30 @@ in
 {
   nvhpc = {
     src = pkgs.fetchurl {
-      url = "https://developer.download.nvidia.com/hpc-sdk/25.7/nvhpc_2025_257_Linux_x86_64_cuda_12.9.tar.gz";
-      sha256 = "08rrn2cgx6d4pc0ir6qj5hf0m5zvrj5gph9advg1f47pn3r8ws2c";
+      url = "https://developer.download.nvidia.com/hpc-sdk/26.11/nvhpc_2026_2611_Linux_x86_64_cuda_13.4.tar.gz";
+      sha256 = "192xl76xabiwy00ni6n9bgnwxiv9pfgzd7cyq1qjg2j17d0cxsg8";
     };
-    mpi = pkgs.requireFile {
-      name = "openmpi-gitclone.tar.gz";
-      # download from https://content.mellanox.com/hpc/hpc-x/v2.23/hpcx-v2.23-gcc-doca_ofed-ubuntu24.04-cuda12-x86_64.tbz
-      # nix-prefetch-url file://$(pwd)/openmpi-gitclone.tar.gz
-      sha256 = "1lx5gld4ay9p327hdlqsi72911cfm6s5v3yabjlmwr7sb27y8151";
-      message = "Source file not found.";
-    };
-    version = "25.7";
-    cudaVersion = "12.9";
+    # TODO: 26.11 更新完成后改用 pkgs.openmpi.override（方案 A）替代手动 requireFile
+    mpi =
+      (pkgs.requireFile {
+        name = "openmpi-gitclone.tar.gz";
+        # download from https://content.mellanox.com/hpc/hpc-x/v2.23/hpcx-v2.23-gcc-doca_ofed-ubuntu24.04-cuda12-x86_64.tbz
+        # nix-prefetch-url file://$(pwd)/openmpi-gitclone.tar.gz
+        sha256 = "1lx5gld4ay9p327hdlqsi72911cfm6s5v3yabjlmwr7sb27y8151";
+        message = "Source file not found.";
+      }).overrideAttrs
+        (prev: {
+          meta = (prev.meta or { }) // {
+            broken = true;
+          };
+        });
+    version = "26.11";
+    cudaVersion = "13.4";
   };
   iso = {
     netboot = pkgs.fetchurl {
       url = "https://boot.netboot.xyz/ipxe/netboot.xyz.iso";
-      sha256 = "0h7shj8gm3kzh7d7bcwygkp3fz5mac957accqhr9dhpjaj9dsmlr";
+      sha256 = "1826bzajlmz4nw2pp0fl8wvhd4vcgqw6jyspn8869pdzpnf90kpv";
     };
   };
   vasp = {
@@ -38,7 +45,7 @@ in
       };
       script = pkgs.fetchzip {
         url = "http://theory.cm.utexas.edu/code/vtstscripts.tgz";
-        sha256 = "0wz9sw72w5gydvavm6sbcfssvvdiw8gh8hs0d0p0b23839dw4w6j";
+        sha256 = "0yd564yqbj4xnb8dlq746h91bi99cyvk00vz203isy50fdhj89m8";
       };
     };
   };
@@ -70,7 +77,7 @@ in
       };
       sifImageFile = pkgs.requireFile {
         name = "lumericalLicenseManager.sif";
-        sha256 = "i0HGLiRWoKuQYYx44GBkDBbyUvFLbfFShi/hx7KBSuU=";
+        sha256 = "RZQYos2B5MfA6rkCJWsfCys1wn6dBE8mQ4P3JYmfE8M=";
         message = "Source file not found.";
       };
     };
@@ -117,8 +124,8 @@ in
     finalImageTag = "0.0.17";
   };
   atat = pkgs.fetchurl {
-    url = "https://axelvandewalle.github.io/www-avdw/atat/atat3_50.tar.gz";
-    sha256 = "14sblzqsi5bxfhsjbq256bc2gfd7zrxyf5za0iaw77b592ppjg3m";
+    url = "https://axelvandewalle.github.io/www-avdw/atat/atat3_52.tar.gz";
+    sha256 = "05km1ksh0bpjji5aindaxgsp4yf9w3s043kqvyb01cvmhc3zndl5";
   };
   atomkit = pkgs.fetchurl {
     url = "mirror://sourceforge/atomkit/Binaries/atomkit.0.9.0.linux.x64.tar.gz";
@@ -154,27 +161,27 @@ in
   pyrho = pkgs.fetchFromGitHub {
     owner = "materialsproject";
     repo = "pyrho";
-    tag = "v0.5.1";
-    hash = "sha256-O4IZusn9/tDhX5NgRs+CpfQ17MYS535fXi8mPHfh9kc=";
+    tag = "v0.5.2";
+    hash = "sha256-NPY6D4O0wk3PmSPTNfTZw9/ZC3c2ybAizJIGvweJXtY=";
   };
   mp-api = pkgs.fetchFromGitHub {
     owner = "materialsproject";
     repo = "api";
-    tag = "v0.46.0";
-    hash = "sha256-vBYiMn+QOHhPbQldpzyswE1F539zVztBEPgfSBjvlEg=";
+    tag = "v0.47.2";
+    hash = "sha256-ZJNtTZ8aYK2viLjck1LLKHfrc7RL/rrbRJDEcBSX3vU=";
   };
   emmet = pkgs.fetchFromGitHub {
     owner = "materialsproject";
     repo = "emmet";
-    tag = "v0.86.4";
-    hash = "sha256-96f4Vws4jg+zuUO4xHYl07B+3p4WqNbeoNj5/ej9qB8=";
+    tag = "v0.88.3";
+    hash = "sha256-T4JUB6M7GUL0ps4/7569F7X4G2sjaQlYwT5JqbRad7Q=";
   };
   pymatgen-io-validation = rec {
-    version = "0.1.2";
+    version = "0.1.4";
     src = pkgs.fetchPypi {
       pname = "pymatgen_io_validation";
       inherit version;
-      hash = "sha256-dmMoeKsiaTVgktq1uuCMj0JBjD4V1GEPTrME8BAufyQ=";
+      hash = "sha256-s/Kd6awwqNEq+6jZuIgqa7uqIRdak2RK+0xVowOxc2k=";
     };
   };
   pubchempy = rec {
@@ -194,11 +201,11 @@ in
     };
   };
   cmcrameri = rec {
-    version = "1.9";
+    version = "1.10";
     src = pkgs.fetchPypi {
       pname = "cmcrameri";
       inherit version;
-      hash = "sha256-Vvr5t/U+sD/tRQE3vsfcJcGFSSnXuEG5x1YW/Cw1dkA=";
+      hash = "sha256-OKd2NZBAZ0y0AoaV+vASHQzK20Du4MmDTrSUdnSWK34=";
     };
   };
   doped = rec {
@@ -226,19 +233,19 @@ in
     };
   };
   pymatgen-analysis-defects = rec {
-    version = "2026.3.20";
+    version = "2026.10.24";
     src = pkgs.fetchPypi {
       pname = "pymatgen_analysis_defects";
       inherit version;
-      hash = "sha256-rc9GR1F0G9p7OYHnx+ZDEz83399WR8AIEtTCLg8uIho=";
+      hash = "sha256-D78WygKokDIsNI6L0vdLCZ3m38zq71HgmUGg3bQ2daE=";
     };
   };
   phono3py = rec {
-    version = "3.31.1";
+    version = "4.11.0";
     src = pkgs.fetchPypi {
       pname = "phono3py";
       inherit version;
-      hash = "sha256-5j9Wj8cl6s8ZOew0LLiy3kOD9PgcvzQQWoSn3+rHuUk=";
+      hash = "sha256-6ZZNvd/xfHOd8ltKuhg2dgXTr6rcxZPXv+dmwGJQTds=";
     };
   };
   dockerhub-mcp = rec {
@@ -247,8 +254,8 @@ in
     src = pkgs.fetchFromGitHub {
       owner = "docker";
       repo = "hub-mcp";
-      rev = "ad806e2cab0489a296aec0f32f3d3eea807d65c2";
-      hash = "sha256-2Nhb2gAZa6P8HT9jL5DdEgnK/APUNETrXZmpwC69W1U=";
+      rev = "68f4c79223f3ac2a5b6732de58ce7ba22aa8f1a8";
+      hash = "sha256-wkPuRKmJoT3tyh7ECInwpnkf0vM/9ecN1Ax6aczqyuY=";
     };
     npmDeps = pkgs.fetchNpmDeps {
       name = "${pname}-${version}-npm-deps";
@@ -262,8 +269,8 @@ in
     src = pkgs.fetchFromGitHub {
       owner = "0xK3vin";
       repo = "vikunja-mcp";
-      rev = "f6ed3c0313b76b52342edf45bb95d41173b07631";
-      hash = "sha256-IklLMEmLglpIAbHmXdSrmXsl3cyipIhHjua2VP+tRu4=";
+      rev = "d641511fd0ed9f31bd85318100f6cd3833202a8a";
+      hash = "sha256-hbIEk0+NwiCyM3qOR5rbpgAZJSPk98rPmItjWrQnchA=";
     };
     npmDepsHash = "sha256-EAIHe/z86fnFkUa4gu4UoywxZQlu+KFDrbrcon/GNMo=";
   };
@@ -288,19 +295,19 @@ in
   hindsight = {
     api = pkgs.fetchgit {
       url = "https://github.com/vectorize-io/hindsight";
-      rev = "a5a619b5ca59c5c39e0f96be6f7a31fabd136bd5";
+      rev = "c828c7e41527d0c4916cac0ba2b56334fed4a79d";
       sparseCheckout = [
         "pyproject.toml"
         "uv.lock"
         "hindsight-api-slim"
       ];
-      hash = "sha256-cACiatI+nNJhIJ6O5nii/XMUPWXMBM7zrUxVuczKu/k=";
+      hash = "sha256-ZkphPhr9wBvdC4Z9E6+iv3XuiD4qKwAgoBQmZ9x2pIo=";
     };
     control-plane = rec {
-      version = "1.1.0";
+      version = "1.3.0";
       src = pkgs.fetchurl {
         url = "https://registry.npmjs.org/@vectorize-io/hindsight-control-plane/-/hindsight-control-plane-${version}.tgz";
-        hash = "sha256-jvFwxSTnzvYhCuFeoP79CcvU9+yJWaFtGzDu8QllKnA=";
+        hash = "sha256-PatoZxQJ+J+nc2TukoWII1479zWEGIeMZdHY5ywcc/Q=";
       };
     };
   };
@@ -338,16 +345,16 @@ in
   };
   grafanaDashboards = {
     node-exporter = pkgs.fetchurl {
-      url = "https://grafana.com/api/dashboards/1860/revisions/37/download";
-      sha256 = "0qza4j8lywrj08bqbww52dgh2p2b9rkhq5p313g72i57lrlkacfl";
+      url = "https://grafana.com/api/dashboards/1860/revisions/46/download";
+      sha256 = "18yfc6cji2yfbcc8xsbqdxxsxmg3qf5n9aadz40wkm1mqmfxr3g5";
     };
     nginx-vts = pkgs.fetchurl {
       url = "https://grafana.com/api/dashboards/20043/revisions/1/download";
       sha256 = "1r3rs5v36y80w3mmw083713y51ayvzwhvac4l2jqc787r6s0nwlg";
     };
     v2ray-exporter = pkgs.fetchurl {
-      url = "https://grafana.com/api/dashboards/11545/revisions/2/download";
-      sha256 = "0im7qy4piqwwjyww8h7gf4qmaba5ikzv5rd3gx8dqfi2786bppmc";
+      url = "https://grafana.com/api/dashboards/11545/revisions/3/download";
+      sha256 = "10q9i9vyx9c0z045b626jyfijy09khmv9015msrxvqwjc5fpy1rj";
     };
   };
   centos7-kernel-source = rec {
