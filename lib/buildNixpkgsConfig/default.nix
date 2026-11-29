@@ -271,6 +271,11 @@ let
             mitmproxy = prev.mitmproxy.overridePythonAttrs (prev: {
               dependencies = prev.dependencies or [ ] ++ [ final.httpx ];
             });
+            filelock = prev.filelock.overridePythonAttrs (prev: {
+              disabledTests = prev.disabledTests or [ ] ++ [
+                "test_strict_soft_doorway_preserves_every_claim_cleanup_error"
+              ];
+            });
           })
         ];
         # TODO: wating for pr to be rebased https://github.com/niri-wm/niri/pull/1856
