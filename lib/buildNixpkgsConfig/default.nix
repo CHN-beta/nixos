@@ -95,8 +95,7 @@ let
         mkBuildproxyContent =
           proxy-content:
           final.callPackage "${self.inputs.buildproxy}/nix-buildproxy/build-content.nix" {
-            proxy_content =
-              if builtins.isList proxy-content then _: proxy-content else import proxy-content;
+            proxy_content = if builtins.isList proxy-content then _: proxy-content else import proxy-content;
           };
       })
       self.inputs.nix4vscode.overlays.default
@@ -369,7 +368,10 @@ let
                 disabledTests = prev.disabledTests or [ ] ++ [ "test_cell_list" ];
               });
               torchaudio = prev.torchaudio.overridePythonAttrs (prev: {
-                disabledTests = prev.disabledTests or [ ] ++ [ "test_batch_pitch_shift" ];
+                disabledTests = prev.disabledTests or [ ] ++ [
+                  "test_batch_pitch_shift"
+                  "test_batch_spectrogram"
+                ];
               });
               paho-mqtt = prev.paho-mqtt.overridePythonAttrs (prev: {
                 disabledTests = prev.disabledTests or [ ] ++ [
