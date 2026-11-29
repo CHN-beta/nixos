@@ -218,9 +218,9 @@ let
         btop = prev.btop.overrideAttrs (prev: {
           patches = prev.patches or [ ] ++ [ ./btop.patch ];
         });
-        virtualbox = prev.virtualbox.overrideAttrs (prev: {
-          patches = prev.patches or [ ] ++ [ ./virtualbox.patch ];
-        });
+        # virtualbox = prev.virtualbox.overrideAttrs (prev: {
+        #   patches = prev.patches or [ ] ++ [ ./virtualbox.patch ];
+        # });
         prrte = prev.prrte.overrideAttrs (prev: {
           configureFlags = prev.configureFlags or [ ] ++ [ "--with-lsf" ];
           buildInputs = prev.buildInputs or [ ] ++ [
@@ -228,35 +228,35 @@ let
             final.libnsl
           ];
         });
-        cpptrace = prev.cpptrace.overrideAttrs (prev: {
-          doCheck = !final.stdenv.hostPlatform.isStatic;
-        });
-        range-v3 = prev.range-v3.overrideAttrs (prev: {
-          doCheck = final.stdenv.hostPlatform.isLinux && !final.stdenv.hostPlatform.isAarch64;
-          cmakeFlags =
-            prev.cmakeFlags or [ ]
-            ++ final.lib.optionals (!final.stdenv.hostPlatform.isLinux) [ "-DRANGE_V3_TESTS=OFF" ];
-        });
-        magic-enum = prev.magic-enum.overrideAttrs (prev: {
-          cmakeFlags =
-            prev.cmakeFlags or [ ]
-            ++ final.lib.optionals (!final.stdenv.hostPlatform.isLinux) [ "-DMAGIC_ENUM_OPT_BUILD_TESTS=OFF" ];
-        });
-        httplib = prev.httplib.overrideAttrs (prev: {
-          patches = prev.patches or [ ] ++ [ ./httplib.patch ];
-        });
-        libmaddy-markdown = prev.libmaddy-markdown.overrideAttrs (prev: {
-          patches = prev.patches or [ ] ++ [ ./maddy.patch ];
-        });
+        # cpptrace = prev.cpptrace.overrideAttrs (prev: {
+        #   doCheck = !final.stdenv.hostPlatform.isStatic;
+        # });
+        # range-v3 = prev.range-v3.overrideAttrs (prev: {
+        #   doCheck = final.stdenv.hostPlatform.isLinux && !final.stdenv.hostPlatform.isAarch64;
+        #   cmakeFlags =
+        #     prev.cmakeFlags or [ ]
+        #     ++ final.lib.optionals (!final.stdenv.hostPlatform.isLinux) [ "-DRANGE_V3_TESTS=OFF" ];
+        # });
+        # magic-enum = prev.magic-enum.overrideAttrs (prev: {
+        #   cmakeFlags =
+        #     prev.cmakeFlags or [ ]
+        #     ++ final.lib.optionals (!final.stdenv.hostPlatform.isLinux) [ "-DMAGIC_ENUM_OPT_BUILD_TESTS=OFF" ];
+        # });
+        # httplib = prev.httplib.overrideAttrs (prev: {
+        #   patches = prev.patches or [ ] ++ [ ./httplib.patch ];
+        # });
+        # libmaddy-markdown = prev.libmaddy-markdown.overrideAttrs (prev: {
+        #   patches = prev.patches or [ ] ++ [ ./maddy.patch ];
+        # });
         pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
           (final: prev: {
-            # test failed after update monty
-            sumo = prev.sumo.overridePythonAttrs (prev: {
-              disabledTestPaths = prev.disabledTestPaths or [ ] ++ [
-                "tests/tests_io/test_questaal.py"
-                "tests/tests_io/test_castep.py"
-              ];
-            });
+            # # test failed after update monty
+            # sumo = prev.sumo.overridePythonAttrs (prev: {
+            #   disabledTestPaths = prev.disabledTestPaths or [ ] ++ [
+            #     "tests/tests_io/test_questaal.py"
+            #     "tests/tests_io/test_castep.py"
+            #   ];
+            # });
             # make buildProxy works
             mitmproxy = prev.mitmproxy.overridePythonAttrs (prev: {
               dependencies = prev.dependencies or [ ] ++ [ final.httpx ];
@@ -271,141 +271,141 @@ let
             ./niri/obs-regression-fix.patch
           ];
         });
-        # allow tbb to be built on static platforms
-        onetbb =
-          if !final.stdenv.hostPlatform.isStatic then
-            prev.onetbb
-          else
-            prev.onetbb.overrideAttrs {
-              doCheck = false;
-              cmakeFlags = prev.cmakeFlags or [ ] ++ [
-                "-DTBB_TEST=OFF"
-                "-DTBBMALLOC_BUILD=OFF"
-                "-DBUILD_SHARED_LIBS=OFF"
-              ];
-            }
-            |> lib.addMetaAttrs { badPlatforms = [ ]; };
-        cp2k = prev.cp2k.overrideAttrs (prev: {
-          patches = prev.patches or [ ] ++ [ ./cp2k.patch ];
-        });
+        # # allow tbb to be built on static platforms
+        # onetbb =
+        #   if !final.stdenv.hostPlatform.isStatic then
+        #     prev.onetbb
+        #   else
+        #     prev.onetbb.overrideAttrs {
+        #       doCheck = false;
+        #       cmakeFlags = prev.cmakeFlags or [ ] ++ [
+        #         "-DTBB_TEST=OFF"
+        #         "-DTBBMALLOC_BUILD=OFF"
+        #         "-DBUILD_SHARED_LIBS=OFF"
+        #       ];
+        #     }
+        #     |> lib.addMetaAttrs { badPlatforms = [ ]; };
+        # cp2k = prev.cp2k.overrideAttrs (prev: {
+        #   patches = prev.patches or [ ] ++ [ ./cp2k.patch ];
+        # });
         bees = prev.bees.overrideAttrs (prev: {
           patches = prev.patches or [ ] ++ [ ./bees.patch ];
         });
-        # prevent rebuild on aarch64
-        # TODO: remove in next release
-        cryptsetup =
-          if final.stdenv.hostPlatform.isAarch64 then
-            prev.cryptsetup.override { systemdTokensSupport = false; }
-          else
-            prev.cryptsetup;
+        # # prevent rebuild on aarch64
+        # # TODO: remove in next release
+        # cryptsetup =
+        #   if final.stdenv.hostPlatform.isAarch64 then
+        #     prev.cryptsetup.override { systemdTokensSupport = false; }
+        #   else
+        #     prev.cryptsetup;
       })
     ];
     marchFix = [
-      # TODO: report to upstream
-      (
-        final: prev:
-        lib.optionalAttrs (prev.stdenv.hostPlatform.avx512Support) {
-          gsl = prev.gsl.overrideAttrs { doCheck = false; };
-        }
-      )
-      (
-        final: prev:
-        lib.optionalAttrs (prev.stdenv.hostPlatform.sse4_1Support) { frei0r = final.genericPkgs.frei0r; }
-      )
-      (
-        final: prev:
-        lib.optionalAttrs (nixpkgsConfig.march != null) {
-          # https://github.com/NixOS/nixpkgs/pull/522648
-          openldap = prev.openldap.overrideAttrs (prev: {
-            preCheck = prev.preCheck + ''
-              rm -f tests/scripts/test*-sync*
-            '';
-          });
-          # TODO: patch upstream
-          assimp = prev.assimp.overrideAttrs { doCheck = false; };
-          # not sure why but test SEGFAULT
-          c-blosc = prev.c-blosc.overrideAttrs { doCheck = false; };
-          c-blosc2 = prev.c-blosc2.overrideAttrs { doCheck = false; };
-          libtpms = prev.libtpms.overrideAttrs { env.NIX_CFLAGS_COMPILE = "-Wno-error=stringop-overflow"; };
-          # do not install doc
-          eigen_5 = prev.eigen_5.overrideAttrs {
-            postInstall = "";
-            outputs = [ "out" ];
-          };
-          xen = prev.xen.overrideAttrs (prev: {
-            patches = prev.patches or [ ] ++ [ ./xen.patch ];
-          });
-          lib2geom = prev.lib2geom.overrideAttrs (prev: {
-            doCheck = false;
-          });
-          #   opencolorio = prev.opencolorio.overrideAttrs (prev: { doCheck = false; });
-          rapidjson = prev.rapidjson.overrideAttrs { doCheck = false; };
-          embree = prev.embree.override { stdenv = final.genericPkgs.stdenv; };
-          simde = prev.simde.override { stdenv = final.genericPkgs.stdenv; };
-          pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
-            (final: prev: {
-              picosvg = prev.picosvg.overridePythonAttrs { doCheck = false; };
-              scipy = prev.scipy.overridePythonAttrs { doCheck = false; };
-              # somehow run out of memory
-              cryptography = prev.cryptography.overridePythonAttrs (prev: {
-                disabledTestPaths = prev.disabledTestPaths or [ ] ++ [ "tests/hazmat/primitives/test_argon2.py" ];
-              });
-              numcodecs = prev.numcodecs.overridePythonAttrs (prev: {
-                disabledTests = prev.disabledTests or [ ] ++ [
-                  "test_encode_decode"
-                  "test_partial_decode"
-                  "test_blosc"
-                ];
-              });
-              torchcodec = prev.torchcodec.overridePythonAttrs (prev: {
-                disabledTests = prev.disabledTests or [ ] ++ [ "test_against_cli" ];
-              });
-              dscribe = prev.dscribe.overridePythonAttrs (prev: {
-                disabledTests = prev.disabledTests or [ ] ++ [ "test_cell_list" ];
-              });
-              torchaudio = prev.torchaudio.overridePythonAttrs (prev: {
-                disabledTests = prev.disabledTests or [ ] ++ [
-                  "test_batch_pitch_shift"
-                  "test_batch_spectrogram"
-                ];
-              });
-              paho-mqtt = prev.paho-mqtt.overridePythonAttrs (prev: {
-                disabledTests = prev.disabledTests or [ ] ++ [
-                  "test_08_ssl_connect_alpn"
-                  "test_08_ssl_connect_crt_auth_pw"
-                  "test_08_ssl_connect_crt_auth"
-                  "test_08_ssl_connect_no_auth"
-                ];
-              });
-              cfn-lint = prev.cfn-lint.overridePythonAttrs (prev: {
-                doCheck = false;
-              });
-            })
-          ];
-          libffi_3_3 = prev.libffi_3_3.overrideAttrs (prev: {
-            doCheck = false;
-          });
-          perlPackages = prev.perlPackages.overrideScope (
-            final: prev: {
-              Test2Harness = prev.Test2Harness.overrideAttrs { doCheck = false; };
-            }
-          );
-          gdal = prev.gdal.overrideAttrs (prev: {
-            disabledTests = prev.disabledTests or [ ] ++ [ "test_transformer_tps_precision" ];
-          });
-          arrow-cpp = prev.arrow-cpp.override { enableAzure = false; };
-          # time-consuming and flaky test
-          redis = prev.redis.overrideAttrs (prev: {
-            doCheck = false;
-          });
-          valkey = prev.valkey.overrideAttrs (prev: {
-            doCheck = false;
-          });
-          mcp-nixos = prev.mcp-nixos.overridePythonAttrs (prev: {
-            disabledTests = prev.disabledTests or [ ] ++ [ "test_read_text_file" ];
-          });
-        }
-      )
+      # # TODO: report to upstream
+      # (
+      #   final: prev:
+      #   lib.optionalAttrs (prev.stdenv.hostPlatform.avx512Support) {
+      #     gsl = prev.gsl.overrideAttrs { doCheck = false; };
+      #   }
+      # )
+      # (
+      #   final: prev:
+      #   lib.optionalAttrs (prev.stdenv.hostPlatform.sse4_1Support) { frei0r = final.genericPkgs.frei0r; }
+      # )
+      # (
+      #   final: prev:
+      #   lib.optionalAttrs (nixpkgsConfig.march != null) {
+      #     # https://github.com/NixOS/nixpkgs/pull/522648
+      #     openldap = prev.openldap.overrideAttrs (prev: {
+      #       preCheck = prev.preCheck + ''
+      #         rm -f tests/scripts/test*-sync*
+      #       '';
+      #     });
+      #     # TODO: patch upstream
+      #     assimp = prev.assimp.overrideAttrs { doCheck = false; };
+      #     # not sure why but test SEGFAULT
+      #     c-blosc = prev.c-blosc.overrideAttrs { doCheck = false; };
+      #     c-blosc2 = prev.c-blosc2.overrideAttrs { doCheck = false; };
+      #     libtpms = prev.libtpms.overrideAttrs { env.NIX_CFLAGS_COMPILE = "-Wno-error=stringop-overflow"; };
+      #     # do not install doc
+      #     eigen_5 = prev.eigen_5.overrideAttrs {
+      #       postInstall = "";
+      #       outputs = [ "out" ];
+      #     };
+      #     xen = prev.xen.overrideAttrs (prev: {
+      #       patches = prev.patches or [ ] ++ [ ./xen.patch ];
+      #     });
+      #     lib2geom = prev.lib2geom.overrideAttrs (prev: {
+      #       doCheck = false;
+      #     });
+      #     #   opencolorio = prev.opencolorio.overrideAttrs (prev: { doCheck = false; });
+      #     rapidjson = prev.rapidjson.overrideAttrs { doCheck = false; };
+      #     embree = prev.embree.override { stdenv = final.genericPkgs.stdenv; };
+      #     simde = prev.simde.override { stdenv = final.genericPkgs.stdenv; };
+      #     pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
+      #       (final: prev: {
+      #         picosvg = prev.picosvg.overridePythonAttrs { doCheck = false; };
+      #         scipy = prev.scipy.overridePythonAttrs { doCheck = false; };
+      #         # somehow run out of memory
+      #         cryptography = prev.cryptography.overridePythonAttrs (prev: {
+      #           disabledTestPaths = prev.disabledTestPaths or [ ] ++ [ "tests/hazmat/primitives/test_argon2.py" ];
+      #         });
+      #         numcodecs = prev.numcodecs.overridePythonAttrs (prev: {
+      #           disabledTests = prev.disabledTests or [ ] ++ [
+      #             "test_encode_decode"
+      #             "test_partial_decode"
+      #             "test_blosc"
+      #           ];
+      #         });
+      #         torchcodec = prev.torchcodec.overridePythonAttrs (prev: {
+      #           disabledTests = prev.disabledTests or [ ] ++ [ "test_against_cli" ];
+      #         });
+      #         dscribe = prev.dscribe.overridePythonAttrs (prev: {
+      #           disabledTests = prev.disabledTests or [ ] ++ [ "test_cell_list" ];
+      #         });
+      #         torchaudio = prev.torchaudio.overridePythonAttrs (prev: {
+      #           disabledTests = prev.disabledTests or [ ] ++ [
+      #             "test_batch_pitch_shift"
+      #             "test_batch_spectrogram"
+      #           ];
+      #         });
+      #         paho-mqtt = prev.paho-mqtt.overridePythonAttrs (prev: {
+      #           disabledTests = prev.disabledTests or [ ] ++ [
+      #             "test_08_ssl_connect_alpn"
+      #             "test_08_ssl_connect_crt_auth_pw"
+      #             "test_08_ssl_connect_crt_auth"
+      #             "test_08_ssl_connect_no_auth"
+      #           ];
+      #         });
+      #         cfn-lint = prev.cfn-lint.overridePythonAttrs (prev: {
+      #           doCheck = false;
+      #         });
+      #       })
+      #     ];
+      #     libffi_3_3 = prev.libffi_3_3.overrideAttrs (prev: {
+      #       doCheck = false;
+      #     });
+      #     perlPackages = prev.perlPackages.overrideScope (
+      #       final: prev: {
+      #         Test2Harness = prev.Test2Harness.overrideAttrs { doCheck = false; };
+      #       }
+      #     );
+      #     gdal = prev.gdal.overrideAttrs (prev: {
+      #       disabledTests = prev.disabledTests or [ ] ++ [ "test_transformer_tps_precision" ];
+      #     });
+      #     arrow-cpp = prev.arrow-cpp.override { enableAzure = false; };
+      #     # time-consuming and flaky test
+      #     redis = prev.redis.overrideAttrs (prev: {
+      #       doCheck = false;
+      #     });
+      #     valkey = prev.valkey.overrideAttrs (prev: {
+      #       doCheck = false;
+      #     });
+      #     mcp-nixos = prev.mcp-nixos.overridePythonAttrs (prev: {
+      #       disabledTests = prev.disabledTests or [ ] ++ [ "test_read_text_file" ];
+      #     });
+      #   }
+      # )
     ];
     kernel310Fix = [
       (
