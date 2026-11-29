@@ -100,7 +100,7 @@
 
     };
     systemd = {
-      user.extraConfig = "DefaultLimitNOFILE=524288:524288";
+      user.settings.Manager.DefaultLimitNOFILE = "524288:524288";
       tmpfiles.settings."10-pcscd"."/run/pcscd".d.mode = "0755";
     };
     # needed by xray tproxy if we want to forward traffic from other machine

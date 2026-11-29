@@ -6,7 +6,6 @@
   makeWrapper,
   src,
   glib,
-  gtk2,
   libGLU,
   gtk3,
   libXxf86vm,
@@ -24,7 +23,6 @@ stdenv.mkDerivation {
     wrapGAppsHook3
     makeWrapper
     glib
-    gtk2
     libXxf86vm
     libGLU
     gtk3

@@ -8,13 +8,13 @@
       self.inputs.impermanence.nixosModules.impermanence
       self.inputs.catppuccin.nixosModules.catppuccin
       self.inputs.nixvirt.nixosModules.default
-      self.inputs.dms-plugin-registry.modules.default
+      self.inputs.dms-plugin-registry.nixosModules.default
       self.inputs.niks3.nixosModules.default
       self.inputs.niks3.nixosModules.niks3-auto-upload
       {
         config.home-manager.sharedModules = [
           self.inputs.catppuccin.homeModules.catppuccin
-          self.inputs.dms-plugin-registry.modules.default
+          self.inputs.dms-plugin-registry.homeModules.default
           self.inputs.omp.homeManagerModules.default
         ];
       }

@@ -24,7 +24,7 @@
       url = "github:xddxdd/nur-packages";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    impermanence.url = "github:CHN-beta/impermanence";
+    impermanence.url = "github:nix-community/impermanence";
     # TODO: switch to release-26.11 once branched
     catppuccin = {
       url = "github:catppuccin/nix";
