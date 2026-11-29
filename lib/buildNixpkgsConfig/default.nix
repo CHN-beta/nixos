@@ -42,21 +42,16 @@ let
       rocmPackages = prev.rocmPackages.overrideScope (
         final: prev: { clr = prev.clr.override { localGpuTargets = nixpkgsConfig.rocm.targets; }; }
       );
-      # magma does not support gfx115x yet; fall back to gfx1100/gfx1030 when none of rocm.targets are supported
-      magma-hip =
-        let
-          supported = [
-            "810" "900" "902" "904" "906" "908" "909" "90c"
-            "1010" "1011" "1012" "1030" "1031" "1032" "1033"
-          ];
-          requested = lib.map (lib.removePrefix "gfx") nixpkgsConfig.rocm.targets;
-          matched = lib.intersectLists requested supported;
-        in
-        final.callPackage "${self.inputs.nixpkgs}/pkgs/by-name/ma/magma/package.nix" {
-          cudaSupport = false;
-          rocmSupport = true;
-          gpuTargets = if matched != [ ] then matched else [ "1030" ];
-        };
+      # magma does not support gfx115x yet; disable MAGMA in torch under ROCm
+      pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
+        (pyFinal: pyPrev: {
+          torch = (pyPrev.torch.override { effectiveMagma = null; }).overridePythonAttrs (old: {
+            env = (old.env or { }) // {
+              USE_MAGMA = "0";
+            };
+          });
+        })
+      ];
       # used by cp2k
       "${if nixpkgsConfig.rocm.targets or null != null then "hipTarget" else null}" =
         nixpkgsConfig.rocm.targets |> lib.concatStringsSep ";";
