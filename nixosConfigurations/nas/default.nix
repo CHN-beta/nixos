@@ -25,6 +25,7 @@
                 "/nix/remote/hwang" = "/data/gpfs01/hwang";
               };
               "/dev/lvm/ssd2"."/nix" = "/nix";
+              "/dev/lvm/half1"."/lutris" = "/home/chn/.local/share/lutris";
             };
           };
           swap = [ "/dev/lvm/swap" ];
@@ -123,6 +124,7 @@
         "chn"
       ];
     };
+    fileSystems."/home/chn/.local/share/lutris".neededForBoot = false;
     environment.systemPackages = with pkgs; [
       localPkgs.matlab
       xvfb-run
