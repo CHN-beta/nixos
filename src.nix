@@ -8,20 +8,6 @@ in
       url = "https://developer.download.nvidia.com/hpc-sdk/26.11/nvhpc_2026_2611_Linux_x86_64_cuda_13.4.tar.gz";
       sha256 = "192xl76xabiwy00ni6n9bgnwxiv9pfgzd7cyq1qjg2j17d0cxsg8";
     };
-    # TODO: 26.11 更新完成后改用 pkgs.openmpi.override（方案 A）替代手动 requireFile
-    mpi =
-      (pkgs.requireFile {
-        name = "openmpi-gitclone.tar.gz";
-        # download from https://content.mellanox.com/hpc/hpc-x/v2.23/hpcx-v2.23-gcc-doca_ofed-ubuntu24.04-cuda12-x86_64.tbz
-        # nix-prefetch-url file://$(pwd)/openmpi-gitclone.tar.gz
-        sha256 = "1lx5gld4ay9p327hdlqsi72911cfm6s5v3yabjlmwr7sb27y8151";
-        message = "Source file not found.";
-      }).overrideAttrs
-        (prev: {
-          meta = (prev.meta or { }) // {
-            broken = true;
-          };
-        });
     version = "26.11";
     cudaVersion = "13.4";
   };

@@ -23,6 +23,8 @@
   rdma-core,
   bash,
   libpciaccess,
+  xz,
+  udev,
 }:
 let
   nvhpc = stdenv.mkDerivation {
@@ -40,6 +42,8 @@ let
       libfabric
       rdma-core
       libpciaccess
+      xz
+      udev
     ];
     nativeBuildInputs = [
       autoPatchelfHook

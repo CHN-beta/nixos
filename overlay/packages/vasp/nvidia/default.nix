@@ -8,6 +8,7 @@
   hdf5,
   mkl,
   mpi,
+  prrte,
 }:
 let
   vasp = stdenv.mkDerivation {
@@ -45,7 +46,7 @@ let
   };
 in
 writeShellScriptBin "vasp-nvidia" ''
-  export PATH=${vasp}/bin:${mpi}/bin''${PATH:+:$PATH}
+  export PATH=${vasp}/bin:${mpi}/bin:${mpi.dev}/bin:${prrte}/bin:${prrte.dev}/bin''${PATH:+:$PATH}
 
   ulimit -s unlimited
 

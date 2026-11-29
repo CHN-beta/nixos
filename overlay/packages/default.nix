@@ -19,6 +19,8 @@ rec {
     nvidia = pkgs.callPackage ./vasp/nvidia {
       inherit (nvhpcPackages) stdenv hdf5 mpi;
       src = self.src.vasp;
+      # Wannier90 4.x dropped the legacy libwannier (wannier_setup_/wannier_run_) API required by VASP 6.4.3.
+      wannier90 = pkgs.pkgs2605.wannier90;
     };
     intel = pkgs.callPackage ./vasp/intel {
       src = self.src.vasp;
@@ -78,7 +80,6 @@ rec {
         });
     mpi = pkgs.callPackage ./nvhpc/mpi.nix {
       inherit (final) stdenv;
-      src = self.src.nvhpc.mpi;
     };
   });
   oneapiPackages = pkgs.lib.makeScope pkgs.newScope (final: {
