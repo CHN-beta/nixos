@@ -138,7 +138,29 @@
           let
             version = lib.versions.majorMinor config.boot.kernelPackages.kernel.version;
             patches = {
-              btrfs = [ (self.src.btrfs.${version} // { name = "btrfs"; }) ];
+              btrfs =
+                let
+                  dir = "${self.inputs.kakra-linux-patches}/patches/${version}/btrfs";
+                  series =
+                    "${dir}/series"
+                    |> lib.readFile
+                    |> lib.splitString "\n"
+                    |> builtins.filter (line: line != "" && !(lib.hasPrefix "#" line));
+                in
+                (builtins.map (file: {
+                  name = "btrfs-${file}";
+                  patch = "${dir}/${file}";
+                }) series)
+                ++ [
+                  {
+                    name = "btrfs-config";
+                    patch = null;
+                    structuredExtraConfig = {
+                      BTRFS_ALLOCATOR_HINTS = lib.kernel.yes;
+                      BTRFS_READ_POLICIES = lib.kernel.yes;
+                    };
+                  }
+                ];
             };
           in
           builtins.concatLists (builtins.map (name: patches.${name}) kernel.patches);

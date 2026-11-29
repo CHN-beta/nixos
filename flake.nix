@@ -236,6 +236,10 @@
       url = "git+ssh://gitea@ssh.git.chn.moe/chn/ddml.git";
       flake = false;
     };
+    kakra-linux-patches = {
+      url = "github:kakra/linux-patches";
+      flake = false;
+    };
   };
 
   outputs = inputs: rec {

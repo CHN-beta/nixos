@@ -117,25 +117,6 @@ in
     url = "mirror://sourceforge/atomkit/Binaries/atomkit.0.9.0.linux.x64.tar.gz";
     sha256 = "0y9z7wva7zikh83w9q431lgn3bqkh1v5w6iz90dwc75wqwk0w5jr";
   };
-  btrfs = {
-    "6.18" = {
-      patch = pkgs.fetchurl {
-        url = "https://github.com/kakra/linux/pull/40.patch";
-        sha256 = "1allyx9avbca3d7dlhaq1bsh48izzp6qw5kb3jndhl0aifr0p1br";
-      };
-      structuredExtraConfig = {
-        BTRFS_ALLOCATOR_HINTS = lib.kernel.yes;
-        BTRFS_READ_POLICIES = lib.kernel.yes;
-      };
-    };
-    "7.2" = {
-      patch = ./nixosModules/system/kernel/btrfs-7.2.patch;
-      structuredExtraConfig = {
-        BTRFS_ALLOCATOR_HINTS = lib.kernel.yes;
-        BTRFS_READ_POLICIES = lib.kernel.yes;
-      };
-    };
-  };
   # download include from /opt/ibm/lsfsuite/lsf/10.1/include into lsf/include
   # download lib from /opt/ibm/lsfsuite/lsf/10.1/linux2.6-glibc2.3-x86_64/lib into lsf/lib and only preserve .so
   lsf = pkgs.requireFile {

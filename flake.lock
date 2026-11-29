@@ -584,6 +584,22 @@
         "type": "github"
       }
     },
+    "kakra-linux-patches": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795863963,
+        "narHash": "sha256-iRK52wqpukIwyVTg81j7rrZ9MSKlF1Db9qW03dUM59Y=",
+        "owner": "kakra",
+        "repo": "linux-patches",
+        "rev": "3500fe7b9079b252a54a70af74305a9f0d532b47",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kakra",
+        "repo": "linux-patches",
+        "type": "github"
+      }
+    },
     "lepton": {
       "flake": false,
       "locked": {
@@ -1321,6 +1337,7 @@
         "hextra": "hextra",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
+        "kakra-linux-patches": "kakra-linux-patches",
         "lepton": "lepton",
         "mac-style": "mac-style",
         "matplotlib-label-lines": "matplotlib-label-lines",
