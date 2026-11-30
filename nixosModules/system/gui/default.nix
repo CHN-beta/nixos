@@ -133,7 +133,7 @@
         };
         programs = {
           niri.enable = true;
-          dms-shell = {
+          dux-shell = {
             enable = true;
             plugins = {
               dankPomodoroTimer.enable = true;

@@ -287,6 +287,7 @@
               programs = {
                 nushell = {
                   enable = true;
+                  loadSessionVariables = true;
                   extraConfig = ''
                     source ${self.inputs.nu-scripts}/aliases/git/git-aliases.nu
                     $env.PATH = ($env.PATH | split row (char esep) | append "~/bin")

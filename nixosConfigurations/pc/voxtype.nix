@@ -16,7 +16,7 @@
     in
     {
       environment.systemPackages = [ voxtype ];
-      programs.dms-shell.plugins.voxtype.enable = true;
+      programs.dux-shell.plugins.voxtype.enable = true;
       home-manager.users.chn.config = {
         services.voxtype = {
           enable = true;

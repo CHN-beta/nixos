@@ -53,7 +53,7 @@
             imagemagick
             gimp-with-plugins
             netease-cloud-music-gtk
-            splayer
+            splayer-next
             go-musicfox
             blender
             vlc
