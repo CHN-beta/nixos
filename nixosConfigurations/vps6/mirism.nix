@@ -40,7 +40,6 @@ in
               uds_path = "/run/mirism/mirism.sock";
               mirism_host = "mirism.one";
               authelia_url = "http://127.0.0.1:9091";
-              authelia_login_url = "https://auth.mirism.one/";
               trust_remote_user_header = false;
               min_device_lifetime_secs = 3600;
               rt_rotation_secs = 600;
@@ -99,8 +98,34 @@ in
     ];
     nixos = {
       services.nginx.https = {
-        "mirism.one".location."/".proxy.upstream = "http://unix:/run/mirism/mirism.sock:";
-        "auth.mirism.one".location."/".proxy.upstream = "http://127.0.0.1:9091";
+        "mirism.one" = {
+          location = {
+            "/".static = {
+              root = "${pkgs.localPkgs.mirism.frontend}";
+              tryFiles = [
+                "$uri"
+                "$uri/"
+                "/index.html"
+              ];
+              extraConfig = ''
+                add_header Cache-Control "no-cache";
+              '';
+            };
+            "/assets/".static = {
+              root = "${pkgs.localPkgs.mirism.frontend}";
+              tryFiles = [
+                "$uri"
+                "=404"
+              ];
+              extraConfig = ''
+                add_header Cache-Control "public, max-age=31536000, immutable";
+              '';
+            };
+            "/api/".proxy.upstream = "http://unix:/run/mirism/mirism.sock:";
+            "/mirror/".proxy.upstream = "http://unix:/run/mirism/mirism.sock:";
+          };
+        };
+        "entry.mirism.one".location."/".return.return = "302 https://mirism.one$request_uri";
       };
       system.sops = {
         secrets = lib.mkMerge [
