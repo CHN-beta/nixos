@@ -239,7 +239,7 @@ in
       rev = "d641511fd0ed9f31bd85318100f6cd3833202a8a";
       hash = "sha256-hbIEk0+NwiCyM3qOR5rbpgAZJSPk98rPmItjWrQnchA=";
     };
-    npmDepsHash = "sha256-EAIHe/z86fnFkUa4gu4UoywxZQlu+KFDrbrcon/GNMo=";
+    npmDepsHash = "sha256-sPF+e8hgIjUE6TByuZzuE1blsDUtTqTT98HFlh1HAdI=";
   };
   models = {
     bge-m3 = pkgs.fetchgit {

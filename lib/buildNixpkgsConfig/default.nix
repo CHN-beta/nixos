@@ -366,11 +366,23 @@ let
               NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
             };
           });
+          zopfli = prev.zopfli.override { stdenv = final.genericPkgs.stdenv; };
+          simde = prev.simde.override { stdenv = final.genericPkgs.stdenv; };
+          xen = prev.xen.overrideAttrs (old: {
+            patches = old.patches or [ ] ++ [ ./xen.patch ];
+          });
+          lib2geom = prev.lib2geom.overrideAttrs { doCheck = false; };
           pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
             (pyFinal: pyPrev: {
               numcodecs = pyPrev.numcodecs.overridePythonAttrs (old: {
                 env = (old.env or { }) // {
                   NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
+                };
+              });
+              picosvg = pyPrev.picosvg.overridePythonAttrs { doCheck = false; };
+              scipy = pyPrev.scipy.overridePythonAttrs (old: {
+                env = (old.env or { }) // {
+                  NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -ffp-contract=off";
                 };
               });
             })

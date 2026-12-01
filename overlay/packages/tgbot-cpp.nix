@@ -7,6 +7,7 @@
   openssl,
   zlib,
   curl,
+  nlohmann_json,
 }:
 stdenv.mkDerivation rec {
   name = "tgbot-cpp";
@@ -20,6 +21,7 @@ stdenv.mkDerivation rec {
     openssl
     zlib
     curl
+    nlohmann_json
   ];
   propagatedBuildInputs = buildInputs;
 }

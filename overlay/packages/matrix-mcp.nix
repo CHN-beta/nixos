@@ -2,6 +2,9 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  pkg-config,
+  aws-lc,
+  sqlite,
 }:
 rustPlatform.buildRustPackage rec {
   pname = "matrix-mcp";
@@ -15,6 +18,12 @@ rustPlatform.buildRustPackage rec {
   };
 
   cargoHash = "sha256-G0ayfbNxQEGYKPqr1qWfxNDjEJpcEPaUFQ072314P4o=";
+
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [
+    aws-lc
+    sqlite
+  ];
 
   doCheck = false;
 
