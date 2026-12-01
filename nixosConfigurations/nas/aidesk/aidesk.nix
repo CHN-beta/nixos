@@ -207,7 +207,7 @@ in
     openssh.settings = {
       ClientAliveInterval = 30;
       ClientAliveCountMax = 3;
-      PerSourcePenaltyExemptList = "192.168.0.0/16,100.64.0.0/10,127.0.0.1/8,::1";
+      PerSourcePenaltyExemptList = "192.168.0.0/16,100.64.0.0/10,127.0.0.0/8,::1";
     };
     nginx.virtualHosts = lib.genAttrs [ "https:api.aidesk.chn.moe" "https:api2.aidesk.chn.moe" ] (
       vhost:
