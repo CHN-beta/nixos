@@ -175,7 +175,7 @@
                                 providers.openai = {
                                   base_url = "https://internal.cliproxyapi.chn.moe/v1";
                                   api_key = "\${CLIPROXYAPI_API_KEY}";
-                                  default_model = "gemini-3.8-flash";
+                                  default_model = "gemini-4-hydrogen";
                                 };
                                 translation = {
                                   default_provider = "openai";
@@ -250,7 +250,7 @@
                 agents = {
                   doc = {
                     description = "文档撰写、资料检索、技术报告与文书整理";
-                    model = "cliproxyapi/gemini-3.8-flash:medium";
+                    model = "cliproxyapi/gemini-4-hydrogen:medium";
                     prompt = ''
                       你是一个技术文书、资料检索与系统设计说明专家。
                       职责：

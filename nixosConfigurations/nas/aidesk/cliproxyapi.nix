@@ -54,10 +54,6 @@
                 alias = "gemini-4-neon";
               }
               {
-                name = "gemini-3.8-flash-high";
-                alias = "gemini-3.8-flash";
-              }
-              {
                 name = "claude-opus-4-6-thinking";
                 alias = "claude-opus-4-6";
               }
@@ -189,9 +185,6 @@
                   {
                     name = "gemini-4-carbon";
                   }
-                  {
-                    name = "gemini-3.8-flash";
-                  }
                 ];
               }
             ];
@@ -237,10 +230,6 @@
                   {
                     name = "gemini-4-carbon";
                     alias = "gemini-4-carbon-agy";
-                  }
-                  {
-                    name = "gemini-3.8-flash";
-                    alias = "gemini-3.8-flash-agy";
                   }
                 ];
               }
@@ -324,9 +313,6 @@
                     name = "gemini-4-carbon";
                   }
                   { name = "gemini-4-neon"; }
-                  {
-                    name = "gemini-3.8-flash";
-                  }
                 ];
               }
               {
