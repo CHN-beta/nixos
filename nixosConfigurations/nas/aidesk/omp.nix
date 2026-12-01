@@ -480,6 +480,9 @@
                 perCallModel = "on";
                 enableEffort = true;
               };
+              todo = {
+                reminders = false;
+              };
               setupVersion = 2;
               skills.customDirectories = [ "${self.inputs.modern-web-guidance}/skills" ];
             };
