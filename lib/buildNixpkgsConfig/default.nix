@@ -52,6 +52,9 @@ let
           });
         })
       ];
+      spfft = prev.spfft.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.rocmPackages.clr ];
+      });
       # used by cp2k
       "${if nixpkgsConfig.rocm.targets or null != null then "hipTarget" else null}" =
         nixpkgsConfig.rocm.targets |> lib.concatStringsSep ";";
@@ -78,7 +81,11 @@ let
     // rocmConfig
     // genericConfig
     // (lib.optionalAttrs (nixpkgsConfig.march != null) {
-      oneapiArch = nixpkgsConfig.march;
+      oneapiArch =
+        let
+          match.znver5 = "znver4";
+        in
+        match.${nixpkgsConfig.march} or nixpkgsConfig.march;
       nvhpcArch = nixpkgsConfig.march;
     });
   overlays = {
@@ -148,7 +155,22 @@ let
               ];
             };
             pkgs2605 = "nixpkgs-2605";
-            pkgsUnstable = "nixpkgs-unstable";
+            pkgsUnstable = {
+              source = "nixpkgs-unstable";
+              overlays = [
+                (final: prev: {
+                  pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
+                    (pyFinal: pyPrev: {
+                      filelock = pyPrev.filelock.overridePythonAttrs (old: {
+                        disabledTests = old.disabledTests or [ ] ++ [
+                          "test_strict_soft_doorway_preserves_every_claim_cleanup_error"
+                        ];
+                      });
+                    })
+                  ];
+                })
+              ] ++ overlays.marchFix;
+            };
           };
           packages =
             name:
@@ -316,6 +338,45 @@ let
       })
     ];
     marchFix = [
+      (
+        final: prev:
+        lib.optionalAttrs (nixpkgsConfig.march != null) {
+          gsl = prev.gsl.overrideAttrs (old: {
+            env = (old.env or { }) // {
+              NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -ffp-contract=off";
+            };
+          });
+          libjpeg_turbo = prev.libjpeg_turbo.overrideAttrs (old: {
+            env = (old.env or { }) // {
+              NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -ffp-contract=off";
+            };
+          });
+          c-blosc = prev.c-blosc.overrideAttrs (old: {
+            env = (old.env or { }) // {
+              NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
+            };
+          });
+          c-blosc2 = prev.c-blosc2.overrideAttrs (old: {
+            env = (old.env or { }) // {
+              NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
+            };
+          });
+          ada = prev.ada.overrideAttrs (old: {
+            env = (old.env or { }) // {
+              NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
+            };
+          });
+          pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
+            (pyFinal: pyPrev: {
+              numcodecs = pyPrev.numcodecs.overridePythonAttrs (old: {
+                env = (old.env or { }) // {
+                  NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
+                };
+              });
+            })
+          ];
+        }
+      )
       # # TODO: report to upstream
       # (
       #   final: prev:

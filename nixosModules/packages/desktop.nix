@@ -135,7 +135,6 @@
             kdePackages.okular
             ydict
             texstudio
-            panoply
             pspp
             libreoffice
             ocrmypdf
