@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  self,
   ...
 }:
 let
@@ -166,66 +167,32 @@ in
           )
       );
     };
+    nixos.system.sops.secrets =
+      users
+      |> lib.map (
+        user:
+        lib.nameValuePair "${user}/ssh" {
+          group = user;
+          mode = "0400";
+        }
+      )
+      |> lib.listToAttrs;
   };
   users.users = lib.genAttrs users (user: {
     hashedPassword = lib.mkDefault "*";
+    linger = true;
+    openssh.authorizedKeys.keys = [ (builtins.readFile "${self}/nixosModules/user/keys/${user}") ];
   });
-  security.pam.services.sshd.rules.auth.aidesk-authelia = {
-    order = config.security.pam.services.sshd.rules.auth.unix.order - 10;
-    control = "sufficient";
-    modulePath = "${config.security.pam.package}/lib/security/pam_exec.so";
-    args =
-      let
-        pamAuthelia = pkgs.writeShellApplication {
-          name = "pam-authelia";
-          # a pure PATH: pam_exec's environment comes from sshd, and a helper that
-          # decides about logins must not depend on (or trust) it
-          inheritPath = false;
-          runtimeInputs = [
-            pkgs.coreutils
-            pkgs.curl
-          ];
-          meta.mainProgram = "pam-authelia";
-          text = ''
-            # only the AIDesk accounts may ever pass this PAM rule
-            case "''${PAM_USER:-}" in
-              ${lib.concatStringsSep "|" users}) ;;
-              *) exit 1 ;;
-            esac
-
-            # pam_exec writes the authtok to stdin and closes the pipe; passwords
-            # cannot contain the newline that command substitution would strip
-            password=$(cat)
-            [ -n "$password" ] || exit 1
-
-            credentials=$(printf '%s:%s' "$PAM_USER" "$password" | base64 -w0)
-
-            # The auth-request implementation authorizes the X-Original-URL against
-            # access_control (i.e. the rule below), and its default authentication
-            # strategies read Basic credentials from Authorization, falling back to
-            # the session cookie the browser path uses. Only an explicit 200 allows
-            # the login: a 3xx portal redirect must not count.
-            status=$(curl \
-              --silent --show-error \
-              --connect-timeout 3 --max-time 10 \
-              --proxy "" \
-              --unix-socket /run/authelia-main/authelia.sock \
-              --config <(printf 'header = "Authorization: Basic %s"\n' "$credentials") \
-              --header "X-Original-Method: GET" \
-              --header "X-Original-URL: https://api.aidesk.chn.moe/" \
-              --output /dev/null --write-out '%{http_code}' \
-              "http://localhost/api/authz/auth-request") || exit 1
-
-            [ "$status" = "200" ]
-          '';
-        };
-      in
-      [
-        "expose_authtok"
-        "quiet"
-        (lib.getExe pamAuthelia)
-      ];
-  };
+  home-manager.users = lib.genAttrs users (
+    user: homeInputs: {
+      config.home.file = {
+        ".ssh/id_ed25519".source =
+          homeInputs.config.lib.file.mkOutOfStoreSymlink
+            config.nixos.system.sops.secrets."${user}/ssh".path;
+        ".ssh/id_ed25519.pub".source = "${self}/nixosModules/user/keys/${user}";
+      };
+    }
+  );
   services = {
     authelia.instances.main.settings.access_control.rules = [
       {
@@ -237,12 +204,11 @@ in
         subject = builtins.map (user: "user:${user}") users;
       }
     ];
-    # PasswordAuthentication is off globally on nas; re-enable it in a Match
-    # block (which sshd puts at the end of sshd_config) for the AIDesk users
-    openssh.extraConfig = ''
-      Match User ${lib.concatStringsSep "," users}
-        PasswordAuthentication yes
-    '';
+    openssh.settings = {
+      ClientAliveInterval = 30;
+      ClientAliveCountMax = 3;
+      PerSourcePenaltyExemptList = "192.168.0.0/16,100.64.0.0/10,127.0.0.1/8,::1";
+    };
     nginx.virtualHosts = lib.genAttrs [ "https:api.aidesk.chn.moe" "https:api2.aidesk.chn.moe" ] (
       vhost:
       {
@@ -275,6 +241,7 @@ in
             proxy_set_header X-Original-Method $request_method;
             proxy_set_header X-Original-URL $scheme://$http_host$request_uri;
             proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header Authorization $http_authorization;
             proxy_set_header Content-Length "";
             proxy_set_header Connection "";
             proxy_pass_request_body off;
