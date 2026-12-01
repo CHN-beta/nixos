@@ -207,7 +207,7 @@ let
           patches = prev.patches or [ ] ++ [ ./headscale.patch ];
         });
         cliproxyapi = prev.cliproxyapi.overrideAttrs (prevAttrs: {
-          version = "8.1.2";
+          version = "8.1.10";
           src = self.inputs.cliproxyapi;
           vendorHash = "sha256-WUbMD30d1CU1KWFey8dIG0K/lO4TCObiuDJowITRwk8=";
           passthru =

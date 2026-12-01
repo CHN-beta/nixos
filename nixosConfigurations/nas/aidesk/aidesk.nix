@@ -167,7 +167,7 @@ in
           )
       );
     };
-    nixos.system.sops.secrets =
+    system.sops.secrets =
       users
       |> lib.map (
         user:
