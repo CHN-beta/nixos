@@ -6,17 +6,7 @@
   ...
 }:
 let
-  users = [
-    "straycat"
-    "wyh"
-    "lcl"
-    "mhy"
-    "rdhx"
-    "yzt"
-    "grassblock"
-    "audrey_ripple"
-    "mari"
-  ];
+  inherit (config.nixos.services.aidesk) users;
 in
 {
   nixos = {

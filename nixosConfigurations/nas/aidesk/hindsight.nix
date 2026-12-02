@@ -12,11 +12,8 @@ let
   users = [
     "infra"
     "chn"
-    "wyh"
-    "lcl"
-    "mhy"
-    "rdhx"
-  ];
+  ]
+  ++ lib.remove "straycat" config.nixos.services.aidesk.users;
   allowedBanks =
     user:
     {
