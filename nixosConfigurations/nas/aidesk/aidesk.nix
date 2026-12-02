@@ -130,7 +130,7 @@ in
                       models = lib.listToAttrs (
                         lib.imap0 (
                           order: pricing: lib.nameValuePair "cliproxyapi/${pricing.model}" (pricing // { inherit order; })
-                        ) (import ./data/model-pricing.nix)
+                        ) (import "${self}/nixosModules/packages/omp/model-pricing.nix")
                       );
                     }
                   );

@@ -127,6 +127,7 @@
       };
       packages = {
         vasp = { };
+        omp.users = [ "chn" ];
       };
       user.users = [
         "chn"

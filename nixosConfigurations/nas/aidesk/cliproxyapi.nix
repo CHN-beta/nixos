@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  self,
   ...
 }:
 {
@@ -12,7 +13,7 @@
   config =
     let
       inherit (config.nixos.services) cliproxyapi;
-      modelPricing = import ./data/model-pricing.nix;
+      modelPricing = import "${self}/nixosModules/packages/omp/model-pricing.nix";
       postpaidUsers = [
         "chn"
         "infra"
