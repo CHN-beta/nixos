@@ -743,11 +743,11 @@
     "mirism": {
       "flake": false,
       "locked": {
-        "lastModified": 1796025270,
-        "narHash": "sha256-/jtYlLA4d406oxqHZ/M2u5+oVniAyXe7u2o4KrLrNIc=",
+        "lastModified": 1796180637,
+        "narHash": "sha256-jwd3fcrwvc8Q0HMmGYhLoUop2BGY6p7Y3R73wpnpP7I=",
         "ref": "refs/heads/master",
-        "rev": "ce13b4316fb8f2ec81c9e81ad8d4eff068aeefc5",
-        "revCount": 480,
+        "rev": "d2bad8c602cf94e26a9c3a4d359109b626ae2c86",
+        "revCount": 481,
         "type": "git",
         "url": "ssh://gitea@ssh.git.chn.moe/chn/mirism.git"
       },
