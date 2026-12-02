@@ -154,7 +154,7 @@ in
         lib.nameValuePair "${user}/ssh" {
           group = user;
           owner = user;
-          mode = "0440";
+          mode = "0400";
         }
       )
       |> lib.listToAttrs;
