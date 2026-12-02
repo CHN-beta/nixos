@@ -269,11 +269,11 @@
     "cliproxyapi-management": {
       "flake": false,
       "locked": {
-        "lastModified": 1796112180,
-        "narHash": "sha256-/q0E8wfD8nvAD8Weo15VIAbkiVRFopRuOXCusF6+pa8=",
+        "lastModified": 1796203045,
+        "narHash": "sha256-f7MS7pgG7KR3ithhRKFmWbjKXozC0jZab0NCstNIjwQ=",
         "owner": "CHN-beta",
         "repo": "Cli-Proxy-API-Management-Center",
-        "rev": "ab937032f14815692fb3975a29f9260ec202f037",
+        "rev": "fb7669f90c608ff4f6a2099a5ab43f3907c61c61",
         "type": "github"
       },
       "original": {
@@ -1196,11 +1196,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796123296,
-        "narHash": "sha256-/Romf6R52MC+pq2aQfcYAYNYFsl8NTedPdh9J+zl0RU=",
+        "lastModified": 1796202514,
+        "narHash": "sha256-cMY3oO8UzsMFBFF0yvI29seE1uNWBbWulhSeS6MdnsQ=",
         "owner": "CHN-beta",
         "repo": "oh-my-pi",
-        "rev": "76ed4db3145e24bfe1fd29fad7f1b48acee1af3d",
+        "rev": "cadf1c1b5792c9cec343a3b4358ce18c5476cb35",
         "type": "github"
       },
       "original": {
