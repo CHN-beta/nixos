@@ -13,6 +13,26 @@
     let
       inherit (config.nixos.services) cliproxyapi;
       modelPricing = import ./data/model-pricing.nix;
+      postpaidUsers = [
+        "chn"
+        "infra"
+        "straycat"
+        "wyh"
+        "lcl"
+        "audrey_ripple"
+      ];
+      billingConfig =
+        user:
+        if builtins.elem user postpaidUsers then
+          {
+            billing-mode = "postpaid";
+            monthly-credit-limit = 10000;
+          }
+        else
+          {
+            billing-mode = "prepaid";
+            overdraft-limit = 100;
+          };
     in
     {
       services.cliproxyapi = {
@@ -71,20 +91,24 @@
               antigravity = { };
             };
           };
-          access.api-keys = lib.map (user: {
-            key._secret = config.nixos.system.sops.secrets."cliproxyapi/keys/${user}".path;
-            name = user;
-            models =
-              if
-                lib.elem user [
-                  "chn"
-                  "infra"
-                ]
-              then
-                [ "*" ]
-              else
-                map (p: p.model) modelPricing;
-          }) (cliproxyapi.users ++ [ "infra" ]);
+          access.api-keys = lib.map (
+            user:
+            {
+              key._secret = config.nixos.system.sops.secrets."cliproxyapi/keys/${user}".path;
+              name = user;
+              models =
+                if
+                  lib.elem user [
+                    "chn"
+                    "infra"
+                  ]
+                then
+                  [ "*" ]
+                else
+                  map (p: p.model) modelPricing;
+            }
+            // billingConfig user
+          ) (cliproxyapi.users ++ [ "infra" ]);
           observability = {
             logs = {
               debug = false;
