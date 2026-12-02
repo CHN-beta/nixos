@@ -14,16 +14,6 @@ in
     packages.omp.users = users;
     services = {
       cliproxyapi.users = users;
-      authelia = {
-        inherit users;
-        clients = [
-          {
-            clientId = "gitea";
-            clientName = "Gitea";
-            redirectUris = [ "https://gitea.chn.moe/user/oauth2/authelia/callback" ];
-          }
-        ];
-      };
       nginx.https = lib.genAttrs [ "api.aidesk.chn.moe" "api2.aidesk.chn.moe" ] (
         host:
         lib.recursiveUpdate
@@ -184,16 +174,6 @@ in
     }
   );
   services = {
-    authelia.instances.main.settings.access_control.rules = [
-      {
-        domain = [
-          "api.aidesk.chn.moe"
-          "api2.aidesk.chn.moe"
-        ];
-        policy = "one_factor";
-        subject = builtins.map (user: "user:${user}") users;
-      }
-    ];
     openssh.settings = {
       ClientAliveInterval = 30;
       ClientAliveCountMax = 3;
