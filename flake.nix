@@ -162,7 +162,7 @@
       flake = false;
     };
     mac-style = {
-      url = "github:SergioRibera/s4rchiso-plymouth-theme?lfs=1";
+      url = "github:SergioRibera/s4rchiso-plymouth-theme";
       flake = false;
     };
     sticker = {
