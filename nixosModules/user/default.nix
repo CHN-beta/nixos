@@ -62,6 +62,7 @@
         mari = 1040;
         aihao_204 = 1041;
         ff2825144_ = 1042;
+        yjj = 1043;
         misskey-misskey = 2000;
         misskey-misskey-old = 2001;
         frp = 2002;
