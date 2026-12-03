@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   hatchling,
-  mcp,
+  mcp_1,
   requests,
   pypdf2,
   python-pptx,
@@ -26,7 +26,7 @@ buildPythonPackage {
   build-system = [ hatchling ];
 
   dependencies = [
-    mcp
+    mcp_1
     requests
     pypdf2
     python-pptx
