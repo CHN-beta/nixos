@@ -14,10 +14,10 @@
         ADMIN_EMAIL = "chn@chn.moe";
         OPENAI_API_BASE_URLS = "https://internal.cliproxyapi.chn.moe/v1";
         OLLAMA_BASE_URL = "https://ollama.chn.moe";
-        DEFAULT_MODELS = "cliproxyapi/gemini-3.8-flash";
+        DEFAULT_MODELS = "cliproxyapi/gemini-4-hydrogen";
         CORS_ALLOW_ORIGIN = "https://chat.chn.moe";
-        TASK_MODEL = "gemini-3.8-flash";
-        TASK_MODEL_EXTERNAL = "gemini-3.8-flash";
+        TASK_MODEL = "gemini-4-hydrogen";
+        TASK_MODEL_EXTERNAL = "gemini-4-hydrogen";
       };
       environmentFile = config.nixos.system.sops.templates."open-webui.env".path;
     };

@@ -12,11 +12,8 @@ let
   users = [
     "infra"
     "chn"
-    "wyh"
-    "lcl"
-    "mhy"
-    "rdhx"
-  ];
+  ]
+  ++ lib.remove "straycat" config.nixos.services.aidesk.users;
   allowedBanks =
     user:
     {
@@ -36,7 +33,7 @@ let
   llmEnvironment = {
     HINDSIGHT_API_LLM_PROVIDER = "openai";
     HINDSIGHT_API_LLM_BASE_URL = "https://internal.cliproxyapi.chn.moe/v1";
-    HINDSIGHT_API_LLM_MODEL = "gemini-3.8-flash";
+    HINDSIGHT_API_LLM_MODEL = "gemini-4-hydrogen";
     HINDSIGHT_API_LLM_TIMEOUT = "600";
     HINDSIGHT_API_MENTAL_MODEL_MIN_REFRESH_INTERVAL_SECONDS = "86400";
 

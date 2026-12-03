@@ -19,13 +19,13 @@
                 "/nix/persistent" = "/nix/persistent";
                 "/nix/rootfs/current" = "/";
                 "/" = "/nix/export";
-                "/nix/remote/pc" = "/nix/remote/pc";
                 "/nix/remote/xmuhk" = "/public/home/xmuhk";
                 "/nix/remote/jykang" = "/data/gpfs01/jykang";
                 "/nix/remote/wlin" = "/data/gpfs01/wlin";
                 "/nix/remote/hwang" = "/data/gpfs01/hwang";
               };
               "/dev/lvm/ssd2"."/nix" = "/nix";
+              "/dev/lvm/half1"."/lutris" = "/home/chn/.local/share/lutris";
             };
           };
           swap = [ "/dev/lvm/swap" ];
@@ -33,6 +33,10 @@
             devices = {
               "/dev/disk/by-partlabel/nas-root1".mapper = "root1";
               "/dev/disk/by-partlabel/nas-root2".mapper = "root2";
+              "/dev/disk/by-partlabel/nas-root3" = {
+                mapper = "root3";
+                ssd = true;
+              };
               "/dev/disk/by-partlabel/nas-root4" = {
                 mapper = "root4";
                 ssd = true;
@@ -101,20 +105,7 @@
         podman = { };
         nginx.applications.webdav.instances."webdav.chn.moe" = { };
         nfs = {
-          exports = {
-            "/nix/export" = [ "100.97.101.0/24" ];
-            "/nix/remote/pc" = {
-              clients = [ "100.97.101.0/24" ];
-              options = [
-                "rw"
-                "async"
-                "no_subtree_check"
-                "root_squash"
-                "sec=sys"
-                "fsid=8c7e4d12-5a3b-4e91-b2d4-9f0c1a6e3b85"
-              ];
-            };
-          };
+          exports."/nix/export" = [ "100.97.101.0/24" ];
           crossmnt = false;
         };
         immich = { };
@@ -137,6 +128,7 @@
         "chn"
       ];
     };
+    fileSystems."/home/chn/.local/share/lutris".neededForBoot = false;
     environment.systemPackages = with pkgs; [
       localPkgs.matlab
       xvfb-run

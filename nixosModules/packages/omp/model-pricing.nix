@@ -34,25 +34,12 @@
     speed = 164;
     output-tokens-per-task = 154406;
     zh-hint = "氢";
-    tags = [
-      {
-        color = "yellow";
-        label = {
-          "zh-CN" = "不稳定";
-          en = "Unstable";
-        };
-        description = {
-          "zh-CN" = "Google 上游服务目前存在异常，暂时无法解决，需等待 Google 官方修复。";
-          en = "There is currently an issue on Google's side that cannot be resolved locally; awaiting a fix from Google.";
-        };
-      }
-    ];
   }
   {
     model = "gemini-4-carbon";
-    input = 2;
-    cache-read = 0.1;
-    output = 10;
+    input = 4;
+    cache-read = 0.2;
+    output = 20;
     vendor = "google";
     intelligence = 60;
     speed = 51;
@@ -61,24 +48,14 @@
   }
   {
     model = "gemini-4-argon";
-    input = 2;
-    cache-read = 0.1;
-    output = 10;
+    input = 4;
+    cache-read = 0.2;
+    output = 20;
     vendor = "google";
     intelligence = 50;
     speed = 68;
     output-tokens-per-task = 116368;
     zh-hint = "氩";
-  }
-  {
-    model = "gemini-3.8-flash";
-    input = 0.75;
-    cache-read = 0.075;
-    output = 3.75;
-    vendor = "google";
-    intelligence = 31;
-    speed = 116;
-    output-tokens-per-task = 98940;
   }
 
   # DeepSeek
