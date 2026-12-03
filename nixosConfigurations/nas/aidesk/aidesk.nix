@@ -247,6 +247,11 @@ in
           "char-pts rw"
           "/dev/fuse rw"
         ];
+        MemoryAccounting = true;
+        MemoryHigh = "7G";
+        MemoryMax = "8G";
+        TasksAccounting = true;
+        TasksMax = 512;
       };
     }
   );
@@ -291,13 +296,18 @@ in
     let
       mkService = user: {
         description = "AIDesk backend for ${user}";
-        after = [ "network.target" ];
+        after = [
+          "network.target"
+          "user@${toString config.users.users.${user}.uid}.service"
+        ];
         wantedBy = [ "multi-user.target" ];
         environment = {
           HOME = "/home/${user}";
           PATH = "/etc/profiles/per-user/${user}/bin:/run/current-system/sw/bin";
           AIDESK_OMP_BIN = "/etc/profiles/per-user/${user}/bin/omp";
           PI_CODING_AGENT_DIR = "/home/${user}/.omp/agent";
+          XDG_RUNTIME_DIR = "/run/user/${toString config.users.users.${user}.uid}";
+          DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/user/${toString config.users.users.${user}.uid}/bus";
         };
         serviceConfig = {
           Type = "simple";
@@ -309,7 +319,8 @@ in
           WorkingDirectory = "/home/${user}";
           ExecStart = "${pkgs.localPkgs.aidesk.backend}/bin/aidesk-backend --socket /run/aidesk-${user}/aidesk.sock";
           RuntimeDirectory = "aidesk-${user}";
-          RuntimeDirectoryMode = "0750";
+          RuntimeDirectoryMode = "2750";
+          RuntimeDirectoryPreserve = "yes";
           # PrivateDevices still provides the PTYs used by the web terminal.
           PrivateDevices = true;
           ProtectKernelTunables = true;
@@ -357,4 +368,6 @@ in
         };
       };
     };
+  nix.registry.aidesk.flake = self.inputs.aidesk;
+  environment.etc."aidesk".source = self.inputs.aidesk.outPath;
 }
