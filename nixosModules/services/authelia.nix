@@ -30,6 +30,10 @@
             type = lib.types.str;
             default = "auth.chn.moe";
           };
+          extraCookies = lib.mkOption {
+            type = lib.types.listOf (lib.types.attrsOf lib.types.anything);
+            default = [ ];
+          };
         };
       })
     );
@@ -87,22 +91,22 @@
           # redis-backed session provider so sessions survive restarts and are
           # shared across Authelia workers
           session = {
+            same_site = "lax";
+            inactivity = "1M";
+            expiration = "3M";
+            remember_me = "1y";
             redis = {
               host = "127.0.0.1";
               port = 6382;
             };
             cookies = [
               {
-                name = "authelia_session";
-                domain = "chn.moe";
-                authelia_url = "https://auth.chn.moe";
-                default_redirection_url = "https://aidesk.chn.moe";
-                same_site = "lax";
-                inactivity = "1M";
-                expiration = "3M";
-                remember_me = "1y";
+                name = "authelia_auth_session";
+                domain = authelia.hostname;
+                authelia_url = "https://${authelia.hostname}";
               }
-            ];
+            ]
+            ++ authelia.extraCookies;
           };
           regulation = {
             max_retries = 5;

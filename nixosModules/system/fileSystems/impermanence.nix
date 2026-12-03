@@ -92,8 +92,10 @@ inputs: {
           name = user;
           value.directories = [
             ".cache"
-            ".config/systemd"
-          ];
+          ]
+          ++ inputs.lib.optional (
+            (inputs.config.users.users.${user}.linger or false) != true
+          ) ".config/systemd";
         }) inputs.config.nixos.user.users
       );
     }

@@ -4,6 +4,7 @@ let
     nas = [
       "initrd.nas"
       "api2.aidesk"
+      "*.aiweb"
     ];
     office = [ "srv2-node0" ];
     vps4 = [

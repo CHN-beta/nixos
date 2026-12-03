@@ -42,6 +42,10 @@
             type = lib.types.listOf lib.types.str;
             default = [ ];
           };
+          userExtraSkillDirectories = lib.mkOption {
+            type = lib.types.attrsOf (lib.types.listOf lib.types.str);
+            default = { };
+          };
         };
       }
     );
@@ -418,7 +422,21 @@
               };
               setupVersion = 2;
               skills.customDirectories = [
-                "${./skills}"
+                "${
+                  if config.networking.hostName == "pc" then
+                    pkgs.linkFarm "omp-skills-pc" (
+                      builtins.readDir ./skills
+                      |> lib.filterAttrs (name: _: name != "aidesk")
+                      |> lib.mapAttrsToList (
+                        name: _: {
+                          inherit name;
+                          path = ./skills/${name};
+                        }
+                      )
+                    )
+                  else
+                    ./skills
+                }"
                 "${self.inputs.modern-web-guidance}/skills"
               ]
               ++ (
@@ -474,7 +492,8 @@
                   )
                 )
               )
-              ++ omp.extraSkillDirectories;
+              ++ omp.extraSkillDirectories
+              ++ (omp.userExtraSkillDirectories.${user} or [ ]);
             };
             package = pkgs.writeShellScriptBin "omp" ''
               export HINDSIGHT_API_TOKEN="$(cat '${
