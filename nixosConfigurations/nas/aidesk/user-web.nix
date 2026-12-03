@@ -199,7 +199,7 @@ in
           proxyPass = "http://unix:/run/aidesk-${user}/web.sock:";
           proxyWebsockets = true;
           extraConfig = ''
-            proxy_set_header Host $http_host;
+            proxy_set_header Host $host:$server_port;
             proxy_intercept_errors off;
             proxy_connect_timeout 2s;
             error_page 502 = @static;
