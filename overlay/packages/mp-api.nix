@@ -2,13 +2,15 @@
   src,
   lib,
   buildPythonPackage,
-  setuptools,
+  hatchling,
+  uv-dynamic-versioning,
   pymatgen,
-  setuptools-scm,
   emmet-core,
   boto3,
   pyarrow,
   deltalake,
+  orjson,
+  rich,
 }:
 buildPythonPackage rec {
   pname = "mp-api";
@@ -16,13 +18,22 @@ buildPythonPackage rec {
   pyproject = true;
   inherit src;
   build-system = [
-    setuptools
-    setuptools-scm
+    hatchling
+    uv-dynamic-versioning
+  ];
+  env.UV_DYNAMIC_VERSIONING_BYPASS = version;
+  pythonRelaxDeps = [
+    "pymatgen"
+    "deltalake"
+  ];
+  dependencies = [
+    pymatgen
     emmet-core
     boto3
     pyarrow
     deltalake
+    orjson
+    rich
   ];
-  dependencies = [ pymatgen ];
   pythonImportsCheck = [ "mp_api" ];
 }

@@ -2,8 +2,7 @@
 rec {
   vesta = pkgs.callPackage ./vesta.nix { src = self.src.vesta; };
   misskey = pkgs.callPackage ./misskey.nix {
-    inherit mkPnpmPackage;
-    inherit (self.src.misskey) re2 extraIntegritySha256;
+    inherit (self.src.misskey) pnpmDepsHash;
     src = self.inputs.misskey;
   };
   vaspkit = pkgs.callPackage ./vaspkit.nix { src = self.src.vaspkit; };
@@ -111,10 +110,14 @@ rec {
     src = self.inputs.stickerpicker;
   };
   info = pkgs.callPackage ./info { inherit biu; };
-  blog = pkgs.callPackage self.inputs.blog {
+  blog = (pkgs.callPackage self.inputs.blog {
     inherit (self.inputs) hextra;
     buildProxy = pkgs.mkBuildproxy self.src.blog-buildproxy;
-  };
+  }).overrideAttrs (old: {
+    env = (old.env or { }) // {
+      HUGO_SECURITY_HTTP_PROXYFROMENVIRONMENT = "true";
+    };
+  });
   vm = pkgs.callPackage ./vm { inherit biu; };
   lumerical = {
     lumerical = pkgs.callPackage ./lumerical/lumerical.nix { src = self.src.lumerical.lumerical; };
@@ -178,9 +181,23 @@ rec {
     frontend = pkgs.callPackage "${self.inputs.aidesk}/frontend" { };
     backend = pkgs.callPackage "${self.inputs.aidesk}/backend" { };
     stt = pkgs.callPackage "${self.inputs.aidesk}/stt" { };
-    mount-wizard = pkgs.callPackage "${self.inputs.aidesk}/mount-wizard" { };
+    mount-wizard = pkgs.callPackage "${self.inputs.aidesk}/mount-wizard" {
+      pkgs = pkgs // {
+        fetchurl =
+          args:
+          pkgs.fetchurl (
+            if (args.name or "") == "rust-std-1.99.1-i686-pc-windows-gnu.tar.xz" then
+              args // { hash = "sha256-v5ZocAFU/M5V7KAteF2lgO6lYcG29w5yP9L4pClv2T8="; }
+            else
+              args
+          );
+      };
+    };
   };
-  mirism = pkgs.callPackage self.inputs.mirism { };
+  mirism = (pkgs.callPackage self.inputs.mirism { }).overrideAttrs (old: {
+    nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [ pkgs.pkg-config ];
+    buildInputs = old.buildInputs or [ ] ++ [ pkgs.zstd ];
+  });
   bge-m3-server = pkgs.callPackage ./bge-m3-server { };
   mcp-server-qdrant = pkgs.callPackage ./mcp-server-qdrant.nix {
     python = pkgs.python313;

@@ -36,11 +36,7 @@ in
     };
   };
   misskey = {
-    re2 = pkgs.fetchurl {
-      url = "https://github.com/uhop/node-re2/releases/download/1.24.1/linux-x64-137.br";
-      sha256 = "1zvr93vshl10q1fwax3rf58j6j81xv79yc3iwb6xhlpm1z2b0lb9";
-    };
-    extraIntegritySha256 = { };
+    pnpmDepsHash = "sha256-o2mpy9606pA8TXzBThiLFcHRRdGkAUlHc+6dtuOo3dU=";
   };
   lumerical = {
     lumerical = pkgs.requireFile {

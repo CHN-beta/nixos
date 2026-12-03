@@ -2,8 +2,8 @@
   src,
   lib,
   buildPythonPackage,
-  setuptools,
-  setuptools-scm,
+  hatchling,
+  uv-dynamic-versioning,
   pymatgen,
   pydantic,
   pydantic-settings,
@@ -11,6 +11,7 @@
   blake3,
   inflect,
   pubchempy,
+  pybtex,
 }:
 buildPythonPackage rec {
   pname = "emmet-core";
@@ -18,9 +19,11 @@ buildPythonPackage rec {
   pyproject = true;
   inherit src;
   build-system = [
-    setuptools
-    setuptools-scm
+    hatchling
+    uv-dynamic-versioning
   ];
+  env.UV_DYNAMIC_VERSIONING_BYPASS = version;
+  pythonRelaxDeps = [ "pymatgen-core" ];
   dependencies = [
     pymatgen
     pydantic
@@ -29,6 +32,7 @@ buildPythonPackage rec {
     blake3
     inflect
     pubchempy
+    pybtex
   ];
   pythonImportsCheck = [ "emmet.core" ];
   sourceRoot = "source/emmet-core";

@@ -29,6 +29,7 @@ stdenv.mkDerivation {
     libXtst
     jdk
   ];
+  autoPatchelfIgnoreMissingDeps = [ "libgtk-x11-2.0.so.0" ];
   unpackPhase = "tar -xf $src";
   installPhase = ''
     echo $out

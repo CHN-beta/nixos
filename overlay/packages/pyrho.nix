@@ -7,7 +7,7 @@
   pymatgen,
 }:
 buildPythonPackage rec {
-  pname = "pyrho";
+  pname = "mp-pyrho";
   version = lib.removePrefix "v" src.tag;
   pyproject = true;
   inherit src;

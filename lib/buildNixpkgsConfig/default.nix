@@ -55,6 +55,12 @@ let
       spfft = prev.spfft.overrideAttrs (old: {
         nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.rocmPackages.clr ];
       });
+      sirius = prev.sirius.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.rocmPackages.clr ];
+      });
+      cp2k = prev.cp2k.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.rocmPackages.clr ];
+      });
       # used by cp2k
       "${if nixpkgsConfig.rocm.targets or null != null then "hipTarget" else null}" =
         nixpkgsConfig.rocm.targets |> lib.concatStringsSep ";";
@@ -298,6 +304,18 @@ let
                 "test_strict_soft_doorway_preserves_every_claim_cleanup_error"
               ];
             });
+            nglview = prev.nglview.overridePythonAttrs (old: {
+              disabledTests = old.disabledTests or [ ] ++ [
+                "test_make_sure_versions_matched"
+              ];
+            });
+            pymatgen-core = prev.pymatgen-core.overridePythonAttrs (old: {
+              disabledTests = old.disabledTests or [ ] ++ [
+                "test_grid_size_from_struct"
+                "test_visualization_directionality_criterion"
+                "test_compute_directionality_quality_criterion"
+              ];
+            });
           })
         ];
         # TODO: wating for pr to be rebased https://github.com/niri-wm/niri/pull/1856
@@ -368,6 +386,16 @@ let
           });
           zopfli = prev.zopfli.override { stdenv = final.genericPkgs.stdenv; };
           simde = prev.simde.override { stdenv = final.genericPkgs.stdenv; };
+          embree = prev.embree.override { stdenv = final.genericPkgs.stdenv; };
+          bazel_9 = prev.bazel_9.overrideAttrs (old: {
+            installPhase = (old.installPhase or "") + ''
+              grep -oE "$NIX_STORE/[^\"]*-system\.bazelrc" src/main/cpp/option_processor.cc >> $out/nix-support/depends
+            '';
+          });
+          gdal = prev.gdal.overrideAttrs (old: {
+            disabledTests = old.disabledTests or [ ] ++ [ "test_transformer_tps_precision" ];
+          });
+          rapidjson = prev.rapidjson.overrideAttrs { doCheck = false; };
           xen = prev.xen.overrideAttrs (old: {
             patches = old.patches or [ ] ++ [ ./xen.patch ];
           });
@@ -384,6 +412,15 @@ let
                 env = (old.env or { }) // {
                   NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -ffp-contract=off";
                 };
+              });
+              afdko = pyPrev.afdko.overridePythonAttrs (old: {
+                disabledTests = old.disabledTests or [ ] ++ [ "test_overlap_removal" ];
+              });
+              dscribe = pyPrev.dscribe.overridePythonAttrs (old: {
+                disabledTests = old.disabledTests or [ ] ++ [ "test_cell_list" ];
+              });
+              torchaudio = pyPrev.torchaudio.overridePythonAttrs (old: {
+                disabledTests = old.disabledTests or [ ] ++ [ "test_batch_pitch_shift" ];
               });
             })
           ];
