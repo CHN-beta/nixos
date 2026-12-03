@@ -203,6 +203,7 @@ in
             proxy_intercept_errors off;
             proxy_connect_timeout 2s;
             error_page 502 = @static;
+            recursive_error_pages on;
           '';
         };
         "@static" = {
