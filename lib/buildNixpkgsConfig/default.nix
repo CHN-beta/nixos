@@ -387,6 +387,7 @@ let
           zopfli = prev.zopfli.override { stdenv = final.genericPkgs.stdenv; };
           simde = prev.simde.override { stdenv = final.genericPkgs.stdenv; };
           embree = prev.embree.override { stdenv = final.genericPkgs.stdenv; };
+          deno = final.genericPkgs.deno;
           bazel_9 = prev.bazel_9.overrideAttrs (old: {
             installPhase = (old.installPhase or "") + ''
               grep -oE "$NIX_STORE/[^\"]*-system\.bazelrc" src/main/cpp/option_processor.cc >> $out/nix-support/depends

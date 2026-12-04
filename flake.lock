@@ -279,11 +279,11 @@
     "ddml": {
       "flake": false,
       "locked": {
-        "lastModified": 1795836338,
-        "narHash": "sha256-sMA1mCFbxWPgftDGO5oS7l7789Q5qU4KSGvyVnSTxDM=",
+        "lastModified": 1796380528,
+        "narHash": "sha256-0KyQA8mSs9W8svusAiKG4hw3Iz5CF6V6AEd5+9q0K5E=",
         "ref": "refs/heads/main",
-        "rev": "c25d6259901fd74a373cf2b93542ea864f66a463",
-        "revCount": 5,
+        "rev": "bfadec3451c96747b9beb30261d230f9044d70ce",
+        "revCount": 8,
         "type": "git",
         "url": "ssh://gitea@ssh.git.chn.moe/chn/ddml.git"
       },

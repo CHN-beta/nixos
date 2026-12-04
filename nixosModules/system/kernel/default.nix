@@ -11,6 +11,7 @@
       type = lib.types.nullOr (
         lib.types.enum [
           "nixos"
+          "nixos-7.3"
           "xanmod-lts"
           "xanmod-latest"
         ]
@@ -130,6 +131,7 @@
           lib.mkIf (kernel.variant != null)
             {
               nixos = pkgs.linuxPackages;
+              "nixos-7.3" = pkgs.linuxKernel.packages.linux_7_3;
               xanmod-lts = pkgs.linuxPackages_xanmod;
               xanmod-latest = pkgs.linuxPackages_xanmod_latest;
             }

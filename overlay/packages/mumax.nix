@@ -1,4 +1,5 @@
 {
+  lib,
   buildGoModule,
   cudaPackages,
   src,
@@ -9,6 +10,10 @@
 buildGoModule {
   name = "mumax";
   inherit src;
+  postPatch = lib.optionalString (lib.versionAtLeast cudaPackages.cudaMajorVersion "13") ''
+    substituteInPlace cuda/cu/context.go \
+      --replace-fail 'C.cuCtxCreate(&ctx, C.uint(flags), C.CUdevice(dev))' 'C.cuCtxCreate(&ctx, nil, C.uint(flags), C.CUdevice(dev))'
+  '';
   vendorHash = null;
   buildInputs = with cudaPackages; [
     libcufft
