@@ -78,6 +78,10 @@
               rules.auth.yubico.order = (u2fOrder "login") + 10;
               rules.auth.yubico.settings.authfile = yubicoMappings;
             };
+            dankshell = {
+              rules.auth.yubico.order = (u2fOrder "dankshell") + 10;
+              rules.auth.yubico.settings.authfile = yubicoMappings;
+            };
           };
         loginLimits = [
           {
