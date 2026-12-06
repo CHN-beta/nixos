@@ -200,11 +200,11 @@
     "cliproxyapi": {
       "flake": false,
       "locked": {
-        "lastModified": 1796199467,
-        "narHash": "sha256-480TkeHQezJQTaZ+6Jyy1OtIcd805UrkFhNJJwWI7R4=",
+        "lastModified": 1796547441,
+        "narHash": "sha256-uQ3a0kelybIWm1nHsCXmX07KdHYAGqZmwaA7UrrcLHg=",
         "owner": "CHN-beta",
         "repo": "CLIProxyAPI",
-        "rev": "0cd08c592b85b6a7cb58c5f73d91fda052652659",
+        "rev": "0cf94a48b2027aec281cbb8e9ebd6ebef5713e1c",
         "type": "github"
       },
       "original": {
@@ -1150,11 +1150,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796202514,
-        "narHash": "sha256-cMY3oO8UzsMFBFF0yvI29seE1uNWBbWulhSeS6MdnsQ=",
+        "lastModified": 1796547336,
+        "narHash": "sha256-qeoeV2PM7rv+2LnFXTZ710JAJt/WaujaL+pzw8lz6cE=",
         "owner": "CHN-beta",
         "repo": "oh-my-pi",
-        "rev": "cadf1c1b5792c9cec343a3b4358ce18c5476cb35",
+        "rev": "4b6149ecea5aef0ec65b03c90fa7c06680ea52da",
         "type": "github"
       },
       "original": {
