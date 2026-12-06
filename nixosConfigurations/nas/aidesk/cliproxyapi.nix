@@ -356,6 +356,10 @@
                     alias = "doubao-seed-2-1-pro";
                   }
                   {
+                    name = "z-ai/glm-5.4";
+                    alias = "glm-5.4";
+                  }
+                  {
                     name = "z-ai/glm-5.3";
                     alias = "glm-5.3";
                   }
@@ -370,6 +374,10 @@
                   {
                     name = "z-ai/glm-5.1";
                     alias = "glm-5.1";
+                  }
+                  {
+                    name = "qwen/qwen4-35b-a3b";
+                    alias = "qwen4-35b-a3b";
                   }
                   {
                     name = "qwen/qwen4-max";
@@ -396,6 +404,10 @@
                     alias = "kimi-k2.7-code";
                   }
                   {
+                    name = "minimax/m4";
+                    alias = "minimax-m4";
+                  }
+                  {
                     name = "minimax/m3.1-flash";
                     alias = "minimax-m3.1-flash";
                   }
@@ -410,6 +422,10 @@
                   {
                     name = "tencent/hy4";
                     alias = "hy4";
+                  }
+                  {
+                    name = "stepfun/step-5";
+                    alias = "step-5";
                   }
                 ];
               }
@@ -438,6 +454,10 @@
                   {
                     name = "x-ai/grok-4.20";
                     alias = "grok-4.20";
+                  }
+                  {
+                    name = "meta/muse-ember";
+                    alias = "muse-ember";
                   }
                   {
                     name = "meta-llama/llama-4-maverick";

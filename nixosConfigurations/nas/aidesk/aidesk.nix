@@ -126,6 +126,11 @@ in
                           zh-CN = "Mistral AI";
                           order = 13;
                         };
+                        stepfun = {
+                          en = "StepFun";
+                          zh-CN = "阶跃星辰";
+                          order = 14;
+                        };
                       };
                       models = lib.listToAttrs (
                         lib.imap0 (
