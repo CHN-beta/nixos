@@ -66,7 +66,17 @@ let
         nixpkgsConfig.rocm.targets |> lib.concatStringsSep ";";
     };
   allowInsecurePredicate =
-    p: lib.warn "Allowing insecure package ${p.name or "${p.pname}-${p.version}"}" true;
+    p:
+    if
+      builtins.elem (lib.getName p) [
+        "olm"
+        "firefox-esr-140-bin-unwrapped"
+        "pypdf2"
+      ]
+    then
+      true
+    else
+      lib.warn "Allowing insecure package ${p.name or "${p.pname}-${p.version}"}" true;
   genericConfig = {
     inherit allowInsecurePredicate;
     allowUnfree = true;
@@ -78,7 +88,7 @@ let
   };
   genericOverlay = flake: final: prev: {
     genericPkgs = import flake {
-      inherit (final) system;
+      inherit (final.stdenv.hostPlatform) system;
       config = genericConfig;
     };
   };
@@ -175,7 +185,8 @@ let
                     })
                   ];
                 })
-              ] ++ overlays.marchFix;
+              ]
+              ++ overlays.marchFix;
             };
           };
           packages =
