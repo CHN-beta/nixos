@@ -2,12 +2,14 @@
   description = "CNH's NixOS Flake";
 
   inputs = {
-    nixpkgs.url = "github:CHN-beta/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:CHN-beta/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-2605.url = "github:CHN-beta/nixpkgs/nixos-26.05";
     nixpkgs-2411.url = "github:CHN-beta/nixpkgs/nixos-24.11";
     nixpkgs-2311.url = "github:CHN-beta/nixpkgs/nixos-23.11";
+    # TODO: switch to release-26.11 once branched
     home-manager = {
-      url = "github:CHN-beta/home-manager/release-26.05";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
@@ -22,13 +24,10 @@
       url = "github:xddxdd/nur-packages";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    impermanence.url = "github:CHN-beta/impermanence";
+    impermanence.url = "github:nix-community/impermanence";
+    # TODO: switch to release-26.11 once branched
     catppuccin = {
-      url = "github:catppuccin/nix/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    bscpkgs = {
-      url = "github:CHN-beta/bscpkgs";
+      url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvirt = {
@@ -52,7 +51,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     niks3 = {
-      url = "github:Mic92/niks3/v1.6.0";
+      url = "github:Mic92/niks3/v1.18.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     omp.url = "github:CHN-beta/oh-my-pi";
@@ -235,6 +234,10 @@
     };
     ddml = {
       url = "git+ssh://gitea@ssh.git.chn.moe/chn/ddml.git";
+      flake = false;
+    };
+    kakra-linux-patches = {
+      url = "github:kakra/linux-patches";
       flake = false;
     };
   };

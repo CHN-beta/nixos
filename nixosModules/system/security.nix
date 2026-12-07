@@ -78,6 +78,10 @@
               rules.auth.yubico.order = (u2fOrder "login") + 10;
               rules.auth.yubico.settings.authfile = yubicoMappings;
             };
+            dankshell = {
+              rules.auth.yubico.order = (u2fOrder "dankshell") + 10;
+              rules.auth.yubico.settings.authfile = yubicoMappings;
+            };
           };
         loginLimits = [
           {
@@ -90,17 +94,9 @@
         ];
       };
       sudo.extraConfig = "Defaults pwfeedback";
-      # TODO: remove in next release
-      pki.caCertificateBlacklist = [
-        "Comodo AAA Services root"
-        "emSign ECC Root CA - G3"
-        "emSign Root CA - C1"
-        "emSign ECC Root CA - C3"
-      ];
-
     };
     systemd = {
-      user.extraConfig = "DefaultLimitNOFILE=524288:524288";
+      user.settings.Manager.DefaultLimitNOFILE = "524288:524288";
       tmpfiles.settings."10-pcscd"."/run/pcscd".d.mode = "0755";
     };
     # needed by xray tproxy if we want to forward traffic from other machine

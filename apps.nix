@@ -57,9 +57,9 @@ let
     pkgs.writeShellScript "deploy" "zellij --layout ${deployKdl}";
 
   push-cache = pkgs.writeShellScript "push-cache" ''
-    ${pkgs.sqlite}/bin/sqlite3 /nix/var/nix/db/db.sqlite \
+    sqlite3 /nix/var/nix/db/db.sqlite \
       "SELECT path FROM ValidPaths WHERE id NOT IN (SELECT reference FROM Refs WHERE referrer != reference);" \
-      | xargs -r -d '\n' -n 5 ${pkgs.niks3}/bin/niks3 push \
+      | xargs -r -d '\n' -n 5 niks3 push \
           --server-url https://nixcache.chn.moe \
           --auth-token-path /run/secrets/niks3/token \
           "$@"

@@ -69,7 +69,9 @@ int main()
     // 从 slurm 处查询信息
     {
       job_info_msg_t* job_info;
-      auto slurm_result = slurm_load_job(&job_info, jid, 0);
+      slurm_step_id_t step_id = SLURM_STEP_ID_INITIALIZER;
+      step_id.job_id = jid;
+      auto slurm_result = slurm_load_job(&job_info, step_id, 0);
       if (slurm_result != SLURM_SUCCESS) throw std::runtime_error("slurm_load_job failed: {}"_f(slurm_strerror(slurm_result)));
       else if (job_info->record_count != 1) throw std::runtime_error("job_info->record_count != 1");
       else
@@ -149,7 +151,7 @@ int main()
       ss << "<b>{}</b> {} {}\n"_f(context_map[context], info["Job Id"], info["Job Name"]);
       ss << "<blockquote expandable>{}</blockquote>"_f(info);
       bot.getApi().sendMessage
-        (user_map[user], ss.str(), nullptr, nullptr, nullptr, "HTML");
+        (user_map[user], ss.str(), nullptr, nullptr, {}, "HTML");
     }
 
     // 写入消息

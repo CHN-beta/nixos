@@ -15,17 +15,18 @@
         ServerAlias *
       '';
     };
-    avahi = {
+    avahi.settings = {
       publish = {
-        enable = true;
-        userServices = true;
+        disable-publishing = false;
+        disable-user-service-publishing = false;
+        publish-addresses = true;
       };
-      allowInterfaces = [
+      server.allow-interfaces = [
         "lan2"
         "nixvirt"
         "lan1.20"
       ];
-      reflector = true;
+      reflector.enable-reflector = true;
     };
   };
   hardware.printers = {

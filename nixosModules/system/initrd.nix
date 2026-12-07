@@ -28,7 +28,6 @@
       {
         boot = {
           initrd.systemd = {
-            enable = true;
             # Stop debug-shell before switching root so it does not stay active across
             # switch-root and fail with 203/EXEC in stage 2 before envfs mounts /bin/sh.
             services.debug-shell = {

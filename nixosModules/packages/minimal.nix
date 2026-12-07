@@ -41,6 +41,7 @@
           stress-ng
           (if pkgs.config.cudaSupport or false then gpu-burn else emptyDirectory)
           psmisc
+          sqlite
           # lsxx
           pciutils
           usbutils
@@ -287,6 +288,7 @@
               programs = {
                 nushell = {
                   enable = true;
+                  loadSessionVariables = true;
                   extraConfig = ''
                     source ${self.inputs.nu-scripts}/aliases/git/git-aliases.nu
                     $env.PATH = ($env.PATH | split row (char esep) | append "~/bin")

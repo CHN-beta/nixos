@@ -85,7 +85,11 @@
       {
         config = {
           home.stateVersion = "25.05";
-          catppuccin.flavor = "latte";
+          catppuccin = {
+            autoEnable = false;
+            enable = true;
+            flavor = "latte";
+          };
         };
       }
     ];
@@ -102,6 +106,8 @@
     };
     programs.criu.enable = true;
     catppuccin = {
+      autoEnable = false;
+      enable = true;
       flavor = "latte";
       tty.enable = true;
     };

@@ -33,7 +33,7 @@ int main()
       bot.getApi().sendMessage
       (
         config.user.at("root"), "Failed to kill {} {}"_f(jobid, stepid),
-        nullptr, nullptr, nullptr, "HTML"
+        nullptr, nullptr, {}, "HTML"
       );
     }
   });

@@ -16,7 +16,7 @@
     in
     {
       environment.systemPackages = [ voxtype ];
-      programs.dms-shell.plugins.voxtype.enable = true;
+      programs.dux-shell.plugins.voxtype.enable = true;
       home-manager.users.chn.config = {
         services.voxtype = {
           enable = true;
@@ -124,6 +124,10 @@
             };
           };
         };
+        # Avoid upstream home-manager overriding PATH on voxtype.service
+        systemd.user.services.voxtype.Service.Environment = lib.mkForce [
+          "XDG_RUNTIME_DIR=%t"
+        ];
       };
       nixos.system.sops.secrets."voxtype/siliconflow".owner = "chn";
     };

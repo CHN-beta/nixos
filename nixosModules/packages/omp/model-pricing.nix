@@ -23,6 +23,11 @@
     speed = 110;
     output-tokens-per-task = 141631;
     zh-hint = "氖";
+    input-modalities = [
+      "text"
+      "image"
+      "audio"
+    ];
   }
   {
     model = "gemini-4-hydrogen";
@@ -34,6 +39,11 @@
     speed = 164;
     output-tokens-per-task = 154406;
     zh-hint = "氢";
+    input-modalities = [
+      "text"
+      "image"
+      "audio"
+    ];
   }
   {
     model = "gemini-4-carbon";
@@ -45,6 +55,11 @@
     speed = 51;
     output-tokens-per-task = 122768;
     zh-hint = "碳";
+    input-modalities = [
+      "text"
+      "image"
+      "audio"
+    ];
   }
   {
     model = "gemini-4-argon";
@@ -56,6 +71,11 @@
     speed = 68;
     output-tokens-per-task = 116368;
     zh-hint = "氩";
+    input-modalities = [
+      "text"
+      "image"
+      "audio"
+    ];
   }
 
   # DeepSeek
@@ -395,6 +415,16 @@
 
   # zhipu
   {
+    model = "glm-5.4";
+    vendor = "zhipu";
+    input = 10.2;
+    output = 35.7;
+    cache-read = 2.55;
+    intelligence = 42;
+    speed = 101;
+    output-tokens-per-task = 79373;
+  }
+  {
     model = "glm-5.3";
     vendor = "zhipu";
     input = 4.8;
@@ -440,6 +470,16 @@
   }
 
   # alibaba
+  {
+    model = "qwen4-35b-a3b";
+    vendor = "alibaba";
+    input = 0.39;
+    output = 2.34;
+    cache-read = 0.0195;
+    intelligence = 25;
+    speed = 230;
+    output-tokens-per-task = 205075;
+  }
   {
     model = "qwen4-max";
     vendor = "alibaba";
@@ -502,6 +542,16 @@
   }
 
   # minimax
+  {
+    model = "minimax-m4";
+    vendor = "minimax";
+    input = 7.5;
+    output = 30;
+    cache-read = 0.45;
+    intelligence = 47;
+    speed = 150;
+    output-tokens-per-task = 148699;
+  }
   {
     model = "minimax-m3.1-flash";
     vendor = "minimax";
@@ -583,6 +633,16 @@
 
   # meta
   {
+    model = "muse-ember";
+    vendor = "meta";
+    input = 1;
+    output = 5;
+    cache-read = 0.04;
+    intelligence = 36;
+    speed = 334;
+    output-tokens-per-task = 84482;
+  }
+  {
     model = "llama-4-maverick";
     vendor = "meta";
     input = 3.5;
@@ -625,5 +685,17 @@
     input = 3;
     output = 9;
     cache-read = 0.3;
+  }
+
+  # stepfun
+  {
+    model = "step-5";
+    vendor = "stepfun";
+    input = 7.875;
+    output = 22.5;
+    cache-read = 0.7875;
+    intelligence = 40;
+    speed = 117;
+    output-tokens-per-task = 53184;
   }
 ]

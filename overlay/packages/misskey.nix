@@ -1,70 +1,132 @@
-# TODO: update to use pnpm.setupHook
 {
+  stdenv,
   lib,
-  mkPnpmPackage,
   nodejs,
-  writeShellScript,
-  src,
-  extraIntegritySha256,
-  bash,
-  cypress,
-  vips,
+  pnpm_12,
+  fetchPnpmDeps,
+  pnpmConfigHook,
+  makeWrapper,
   python3,
-  autoPatchelfHook,
-  typescript,
-  pnpm,
-  runCommand,
-  re2,
+  dart-sass,
+  node-gyp,
+  bash,
+  jemalloc,
+  ffmpeg-headless,
+  src,
+  pnpmDepsHash,
 }:
 let
-  re2Filename = lib.head (builtins.match ".*/[a-z0-9]{32}-(.+)" "${re2}");
-  re2Dir = runCommand "re2" { } ''
-    mkdir -p $out
-    cp ${re2} $out/${re2Filename}
-  '';
+  pnpm = pnpm_12;
+  packageJson = builtins.fromJSON (builtins.readFile "${src}/package.json");
 in
-(mkPnpmPackage.override { inherit nodejs; }) {
-  inherit src extraIntegritySha256;
-  extraNativeBuildInputs = [
-    bash
-    typescript
+stdenv.mkDerivation (finalAttrs: {
+  pname = "misskey";
+  version = packageJson.version;
+
+  inherit src;
+
+  postPatch = ''
+    substituteInPlace pnpm-workspace.yaml \
+      --replace-fail 'engineStrict: true' 'engineStrict: false'
+  '';
+
+  nativeBuildInputs = [
+    nodejs
+    pnpmConfigHook
+    pnpm
+    makeWrapper
     python3
-    autoPatchelfHook
+    dart-sass
+    node-gyp # for sharp and re2
   ];
-  extraAttrs = {
-    env = {
-      CYPRESS_INSTALL_BINARY = "0";
-      NODE_ENV = "production";
-      RE2_DOWNLOAD_MIRROR = "${re2Dir}";
-      RE2_DOWNLOAD_SKIP_PATH = "1";
-      RE2_DOWNLOAD_SKIP_VER = "1";
-    };
-    postInstall =
-      let
-        startScript = writeShellScript "misskey" ''
-          export PATH=${
-            lib.makeBinPath [
-              bash
-              nodejs
-              pnpm
-              cypress
-            ]
-          }:$PATH
-          export CYPRESS_RUN_BINARY="${cypress}/bin/Cypress"
-          export NODE_ENV=production
-          export COREPACK_ENABLE_STRICT=0
-          export PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN=false
-          pnpm run migrateandstart
-        '';
-      in
-      ''
-        mkdir -p $out/bin
-        cp ${startScript} $out/bin/misskey
-        mkdir -p $out/files
-      '';
-    preBuild = ''
-      autoPatchelf node_modules/.pnpm/sass-embedded-linux-x64*/node_modules/sass-embedded-linux-x64/dart-sass/src/dart
-    '';
-    autoPatchelfIgnoreMissingDeps = [ "libc.musl-x86_64.so.1" ];
+
+  pnpmDeps = fetchPnpmDeps {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      postPatch
+      ;
+    inherit pnpm;
+    fetcherVersion = 5;
+    hash = pnpmDepsHash;
   };
-}
+
+  env = {
+    CYPRESS_INSTALL_BINARY = "0";
+    NODE_ENV = "production";
+    PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN = "false";
+  };
+
+  preBuild = ''
+    patchShebangs packages/*/node_modules/.bin
+    patchShebangs packages/*/*/node_modules/.bin
+    patchShebangs packages-private/*/node_modules/.bin
+  '';
+
+  buildPhase = ''
+    runHook preBuild
+
+    # https://github.com/NixOS/nixpkgs/pull/296697/files#r1617546739
+    (
+      cd node_modules/.pnpm/node_modules/v-code-diff
+      pnpm run postinstall
+    )
+
+    # https://github.com/NixOS/nixpkgs/pull/296697/files#r1617595593
+    export npm_config_nodedir=${nodejs}
+    (
+      cd node_modules/.pnpm/node_modules/re2
+      pnpm run rebuild --nodedir=${nodejs}
+    )
+
+    # Force sass-embedded npm package to use our dart-sass instead of bundled binaries.
+    substituteInPlace node_modules/.pnpm/sass-embedded@*/node_modules/sass-embedded/dist/lib/src/compiler-path.js \
+      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["${lib.getExe dart-sass}"];'
+
+    pnpm build
+
+    runHook postBuild
+  '';
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p $out
+    sed -i '/"packageManager":/d' package.json
+    cp -r . $out
+    mkdir -p $out/files
+
+    makeWrapper ${pnpm}/bin/pnpm $out/bin/misskey \
+      --add-flag "--config.store-dir=/tmp/pnpm-store" \
+      --add-flag "--config.verify-deps-before-run=false" \
+      --add-flag run \
+      --add-flag migrateandstart \
+      --set-default NODE_ENV production \
+      --set COREPACK_ENABLE_STRICT 0 \
+      --prefix PATH : ${
+        lib.makeBinPath [
+          nodejs
+          pnpm
+          bash
+        ]
+      } \
+      --prefix LD_LIBRARY_PATH : ${
+        lib.makeLibraryPath [
+          jemalloc
+          ffmpeg-headless
+          stdenv.cc.cc
+        ]
+      }
+
+    runHook postInstall
+  '';
+
+  meta = {
+    description = "Open source, federated social media platform";
+    homepage = "https://misskey-hub.net/";
+    license = lib.licenses.agpl3Only;
+    platforms = lib.platforms.unix;
+    mainProgram = "misskey";
+  };
+})

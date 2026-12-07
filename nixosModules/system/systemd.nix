@@ -3,7 +3,7 @@
   config = {
     services = {
       # only preserve the last 7 days of logs
-      journald.extraConfig = "MaxRetentionSec=7d";
+      journald.settings.Journal.MaxRetentionSec = "7d";
       prometheus.exporters.node = {
         enable = true;
         enabledCollectors = [ "systemd" ];
@@ -15,7 +15,7 @@
         DefaultTimeoutStopSec = "10s";
         DefaultLimitNOFILE = "1048576:1048576";
       };
-      user.extraConfig = "DefaultTimeoutStopSec=10s";
+      user.settings.Manager.DefaultTimeoutStopSec = "10s";
       services = {
         # do not create /var/lib/machines and /var/lib/portables as subvolumes
         systemd-tmpfiles-setup.environment.SYSTEMD_TMPFILES_FORCE_SUBVOL = "0";

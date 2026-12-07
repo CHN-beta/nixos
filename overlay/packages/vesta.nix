@@ -6,7 +6,6 @@
   makeWrapper,
   src,
   glib,
-  gtk2,
   libGLU,
   gtk3,
   libXxf86vm,
@@ -24,13 +23,13 @@ stdenv.mkDerivation {
     wrapGAppsHook3
     makeWrapper
     glib
-    gtk2
     libXxf86vm
     libGLU
     gtk3
     libXtst
     jdk
   ];
+  autoPatchelfIgnoreMissingDeps = [ "libgtk-x11-2.0.so.0" ];
   unpackPhase = "tar -xf $src";
   installPhase = ''
     echo $out

@@ -17,6 +17,7 @@ buildPythonPackage {
     setuptools
     versioningit
   ];
+  pythonRelaxDeps = [ "pymatgen-core" ];
   dependencies = [
     pymatgen
     scikit-image

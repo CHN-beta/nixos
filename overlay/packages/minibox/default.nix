@@ -17,8 +17,8 @@ stdenvNoCC.mkDerivation rec {
   ];
   pnpmDeps = fetchPnpmDeps {
     inherit pname version src;
-    fetcherVersion = 3;
-    hash = "sha256-tsoIsKc6LaGMdHzAYQDELqa0g4ZpFiKzDQYIkxM62lY=";
+    fetcherVersion = 5;
+    hash = "sha256-PRJP8Hx1qDyDLzwfcJIsiJYrkV4RMWFv/Y2WoJY6a0g=";
   };
   buildPhase = ''
     runHook preBuild

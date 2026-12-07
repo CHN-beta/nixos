@@ -3,6 +3,9 @@
   rustPlatform,
   versionCheckHook,
   cacert,
+  pkg-config,
+  aws-lc,
+  sqlite,
 }:
 
 rustPlatform.buildRustPackage {
@@ -10,6 +13,11 @@ rustPlatform.buildRustPackage {
   version = "0.1.0";
   src = lib.cleanSource ./.;
   cargoLock.lockFile = ./Cargo.lock;
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [
+    aws-lc
+    sqlite
+  ];
   nativeInstallCheckInputs = [
     versionCheckHook
   ];

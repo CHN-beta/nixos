@@ -21,7 +21,6 @@
           session.COOKIE_SECURE = true;
           server = {
             ROOT_URL = "https://git.chn.moe";
-            DOMAIN = "git.chn.moe";
             HTTP_PORT = 3002;
             SSH_DOMAIN = "ssh.git.chn.moe";
             LFS_ALLOW_PURE_SSH = true;

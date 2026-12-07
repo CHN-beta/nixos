@@ -51,7 +51,6 @@ let
       gnugrep
       gnused
       gnutar
-      gtk2
       gtk3
       gzip
       libdrm

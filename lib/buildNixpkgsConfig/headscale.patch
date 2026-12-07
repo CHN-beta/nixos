@@ -6,7 +6,7 @@
  					derpMap.Regions[region.RegionID] = &region
 +					if derpMap.HomeParams == nil {
 +						derpMap.HomeParams = &tailcfg.DERPHomeParams{
-+							RegionScore: map[int]float64{},
++							RegionScore: map[tailcfg.DERPRegionID]float64{},
 +						}
 +					}
 +					derpMap.HomeParams.RegionScore[region.RegionID] = 0.001
@@ -19,7 +19,7 @@
  		derpMap.Regions[region.RegionID] = &region
 +		if derpMap.HomeParams == nil {
 +			derpMap.HomeParams = &tailcfg.DERPHomeParams{
-+				RegionScore: map[int]float64{},
++				RegionScore: map[tailcfg.DERPRegionID]float64{},
 +			}
 +		}
 +		derpMap.HomeParams.RegionScore[region.RegionID] = 0.001
@@ -28,17 +28,19 @@
  	if len(derpMap.Regions) == 0 {
 --- a/hscontrol/derp/derp.go
 +++ b/hscontrol/derp/derp.go
-@@ -80,6 +80,14 @@
- 
- 	for _, derpMap := range derpMaps {
- 		maps.Copy(result.Regions, derpMap.Regions)
+@@ -90,6 +90,16 @@ func mergeDERPMaps(derpMaps []*tailcfg.DERPMap) *tailcfg.DERPMap {
+ 		for id, region := range derpMap.Regions {
+ 			result.Regions[id] = region.Clone()
+ 		}
 +		if derpMap.HomeParams != nil && len(derpMap.HomeParams.RegionScore) > 0 {
 +			if result.HomeParams == nil {
 +				result.HomeParams = &tailcfg.DERPHomeParams{
-+					RegionScore: map[int]float64{},
++					RegionScore: map[tailcfg.DERPRegionID]float64{},
 +				}
 +			}
-+			maps.Copy(result.HomeParams.RegionScore, derpMap.HomeParams.RegionScore)
++			for id, score := range derpMap.HomeParams.RegionScore {
++				result.HomeParams.RegionScore[id] = score
++			}
 +		}
  	}
  

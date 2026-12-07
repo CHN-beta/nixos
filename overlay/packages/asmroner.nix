@@ -6,5 +6,5 @@
 buildGoModule {
   name = "asmroner";
   inherit src;
-  vendorHash = "sha256-L/bKWLACLV9xZSxdQoz4LN5cuS8hGsIInA+XYTesvgQ=";
+  vendorHash = "sha256-Fj9fUjlayLM1846936/BNOfvozIe6udaxUV93sAH8R8=";
 }

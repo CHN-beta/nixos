@@ -122,7 +122,7 @@
             after = [ "writeBoundary" ];
             data = ''
               run mkdir -p "$HOME/.omp/agent/agents" "$HOME/.omp/agent/extensions"
-              run rm -f "$HOME/.omp/agent/models.yml" "$HOME/.omp/agent/mcp.json" "$HOME/.omp/agent/keybindings.yml" "$HOME/.omp/agent/extensions/vibe-prompt.ts"
+              run rm -f "$HOME/.omp/agent/models.yml" "$HOME/.omp/agent/mcp.json" "$HOME/.omp/agent/keybindings.yml" "$HOME/.omp/agent/APPEND_SYSTEM.md" "$HOME/.omp/agent/extensions/vibe-prompt.ts"
               run rm -rf "$HOME/.omp/agent/skills/matlab" "$HOME/.omp/agent/skills/partner-activity"
               run install -m 600 ${
                 {
@@ -144,14 +144,14 @@
                                 cacheRead = pricing.cache-read or 0;
                                 cacheWrite = pricing.cache-write or 0;
                               };
+                              imageCountBudget = 100;
+                            }
+                            // lib.optionalAttrs (pricing ? input-modalities) {
+                              input = pricing.input-modalities;
                             }
                             // lib.optionalAttrs (pricing.model == "gemini-4-neon") {
                               name = "Gemini 4 Neon";
                               reasoning = true;
-                              input = [
-                                "text"
-                                "image"
-                              ];
                               contextWindow = 1048576;
                               maxTokens = 262144;
                               thinking = {
@@ -182,6 +182,60 @@
                                   "medium"
                                   "high"
                                   "xhigh"
+                                ];
+                              };
+                            }
+                            // lib.optionalAttrs (pricing.model == "minimax-m4") {
+                              name = "MiniMax M4";
+                              reasoning = true;
+                              input = [
+                                "text"
+                                "image"
+                              ];
+                              contextWindow = 1048576;
+                              maxTokens = 131072;
+                              thinking = {
+                                mode = "effort";
+                                efforts = [
+                                  "low"
+                                  "medium"
+                                  "high"
+                                ];
+                              };
+                            }
+                            // lib.optionalAttrs (pricing.model == "step-5") {
+                              name = "Step 5";
+                              reasoning = true;
+                              input = [
+                                "text"
+                                "image"
+                              ];
+                              contextWindow = 1048576;
+                              maxTokens = 131072;
+                              thinking = {
+                                mode = "effort";
+                                efforts = [
+                                  "low"
+                                  "medium"
+                                  "high"
+                                ];
+                              };
+                            }
+                            // lib.optionalAttrs (pricing.model == "qwen4-35b-a3b") {
+                              name = "Qwen4 35B A3B";
+                              reasoning = true;
+                              input = [
+                                "text"
+                                "image"
+                              ];
+                              contextWindow = 1048576;
+                              maxTokens = 131072;
+                              thinking = {
+                                mode = "effort";
+                                efforts = [
+                                  "low"
+                                  "medium"
+                                  "high"
                                 ];
                               };
                             }
@@ -217,7 +271,7 @@
                 {
                   mcpServers = {
                     dockerhub.command = lib.getExe pkgs.localPkgs.dockerhub-mcp;
-                    openalex.command = lib.getExe pkgs.python3Packages.alex-mcp;
+                    openalex.command = lib.getExe pkgs.localPkgs.alex-mcp;
                     mineru.command = lib.getExe pkgs.python3Packages.mineru-mcp;
                     nixos.command = lib.getExe pkgs.mcp-nixos;
                     qdrant = {
@@ -302,6 +356,10 @@
                 |> pkgs.writeText "omp-keybindings.yml"
               } "$HOME/.omp/agent/keybindings.yml"
               run install -m 600 ${./extensions/vibe-prompt.ts} "$HOME/.omp/agent/extensions/vibe-prompt.ts"
+              run install -m 600 ${pkgs.writeText "omp-APPEND_SYSTEM.md" ''
+                读取图片时，单次及当前上下文最多保留 100 张图片，超出上限时最早的图片会被自动省略。
+                如需查看大量图片，请分批读取，并在每批读取后及时以文字记录关键信息，避免反复重读已被省略的图片。
+              ''} "$HOME/.omp/agent/APPEND_SYSTEM.md"
               ${
                 {
                   doc = {
@@ -395,7 +453,10 @@
           programs.omp = {
             enable = true;
             settings = {
-              modelRoles.default = "cliproxyapi/gemini-4-neon:medium";
+              modelRoles = {
+                default = "cliproxyapi/gemini-4-neon:medium";
+                smol = "cliproxyapi/gemini-4-hydrogen:off";
+              };
               defaultThinkingLevel = "medium";
               hideThinkingBlock = true;
               symbolPreset = "nerd";

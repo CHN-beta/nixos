@@ -5,14 +5,12 @@
   ...
 }:
 let
-  users = [
-    "chn"
-    "cecilia"
-    "wush2026"
-    "justmchf"
-    "chenshuaiyu131619"
-    "20220054"
-  ];
+  users =
+    config.nixos.system.sops.availableKeys
+    |> lib.filter (
+      user: builtins.length user == 3 && lib.lists.hasPrefix [ "authelia-mirism" "users" ] user
+    )
+    |> map (user: builtins.elemAt user 2);
 in
 {
   config = {

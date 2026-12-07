@@ -10,6 +10,7 @@
   mpi,
   mkl,
   prrte,
+  libfabric,
   suffix ? "intel",
   oneapiArch ? null,
 }:
@@ -29,6 +30,8 @@ let
       hdf5
       wannier90
       mkl
+      # Ensure nixpkgs libfabric (FABRIC_1.10) takes precedence over oneAPI's bundled libfabric when linking libmpi.so.
+      libfabric
     ];
     nativeBuildInputs = [
       rsync
@@ -44,6 +47,8 @@ let
     env = {
       DEPS = "1";
       MKLROOT = mkl;
+      # ld.bfd searches -rpath-link before ifx's internal -L.../2026.2/lib when resolving libmpi.so -> libfabric.so.1.
+      NIX_LDFLAGS = "-rpath-link ${libfabric}/lib";
       OMPI_F90 = "ifx";
     }
     // (lib.optionalAttrs (oneapiArch != null) { NIX_ONEAPI_ARCH = oneapiArch; });

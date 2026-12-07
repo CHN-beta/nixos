@@ -2,8 +2,7 @@
 rec {
   vesta = pkgs.callPackage ./vesta.nix { src = self.src.vesta; };
   misskey = pkgs.callPackage ./misskey.nix {
-    inherit mkPnpmPackage;
-    inherit (self.src.misskey) re2 extraIntegritySha256;
+    inherit (self.src.misskey) pnpmDepsHash;
     src = self.inputs.misskey;
   };
   vaspkit = pkgs.callPackage ./vaspkit.nix { src = self.src.vaspkit; };
@@ -19,19 +18,19 @@ rec {
     nvidia = pkgs.callPackage ./vasp/nvidia {
       inherit (nvhpcPackages) stdenv hdf5 mpi;
       src = self.src.vasp;
+      # Wannier90 4.x dropped the legacy libwannier (wannier_setup_/wannier_run_) API required by VASP 6.4.3.
+      wannier90 = pkgs.pkgs2605.wannier90;
     };
     intel = pkgs.callPackage ./vasp/intel {
       src = self.src.vasp;
-      inherit (pkgs.intelPackages_2023) stdenv;
-      mpi = pkgs.openmpi.override {
-        inherit (pkgs.intelPackages_2023) stdenv;
-        enableSubstitute = false;
-      };
-      hdf5 = pkgs.hdf5.override {
-        inherit (pkgs.intelPackages_2023) stdenv;
-        cppSupport = false;
-        fortranSupport = true;
-      };
+      # Wannier90 4.x dropped the legacy libwannier (wannier_setup_/wannier_run_) API required by VASP 6.4.3.
+      wannier90 = pkgs.pkgs2605.wannier90;
+      inherit (oneapiPackages)
+        stdenv
+        mpi
+        hdf5
+        mkl
+        ;
     };
     vtst = pkgs.callPackage ./vasp/vtst.nix { src = self.src.vasp.vtst.script; };
   };
@@ -80,17 +79,45 @@ rec {
         });
     mpi = pkgs.callPackage ./nvhpc/mpi.nix {
       inherit (final) stdenv;
-      src = self.src.nvhpc.mpi;
+    };
+  });
+  oneapiPackages = pkgs.lib.makeScope pkgs.newScope (final: {
+    toolkit = pkgs.intel-oneapi-toolkit.override {
+      components = [
+        "intel.oneapi.lin.dpcpp-cpp-compiler"
+        "intel.oneapi.lin.ifort-compiler"
+        "intel.oneapi.lin.mkl.devel"
+      ];
+    };
+    stdenv = pkgs.callPackage ./oneapi/stdenv.nix {
+      inherit (final) toolkit;
+    };
+    mkl = pkgs.runCommand "intel-oneapi-mkl-${final.toolkit.version}" { } ''
+      ln -s ${final.toolkit}/mkl/latest $out
+    '';
+    mpi = pkgs.openmpi.override {
+      inherit (final) stdenv;
+      gfortran = null;
+      enableSubstitute = false;
+    };
+    hdf5 = pkgs.hdf5.override {
+      inherit (final) stdenv;
+      cppSupport = false;
+      fortranSupport = true;
     };
   });
   stickerpicker = pkgs.python3Packages.callPackage ./stickerpicker.nix {
     src = self.inputs.stickerpicker;
   };
   info = pkgs.callPackage ./info { inherit biu; };
-  blog = pkgs.callPackage self.inputs.blog {
+  blog = (pkgs.callPackage self.inputs.blog {
     inherit (self.inputs) hextra;
     buildProxy = pkgs.mkBuildproxy self.src.blog-buildproxy;
-  };
+  }).overrideAttrs (old: {
+    env = (old.env or { }) // {
+      HUGO_SECURITY_HTTP_PROXYFROMENVIRONMENT = "true";
+    };
+  });
   vm = pkgs.callPackage ./vm { inherit biu; };
   lumerical = {
     lumerical = pkgs.callPackage ./lumerical/lumerical.nix { src = self.src.lumerical.lumerical; };
@@ -112,7 +139,6 @@ rec {
     flagembedding = python3Packages.callPackage ./flagembedding.nix { };
     mineru-mcp = python3Packages.callPackage ./mineru-mcp.nix { };
     pyalex = python3Packages.callPackage ./pyalex.nix { };
-    alex-mcp = python3Packages.callPackage ./alex-mcp.nix { };
     py4vasp = python3Packages.callPackage ./py4vasp.nix { src = self.inputs.py4vasp; };
     phono3py = python3Packages.callPackage ./phono3py { src = self.src.phono3py; };
     brokenaxes = python3Packages.callPackage ./brokenaxes.nix { src = self.inputs.brokenaxes; };
@@ -150,13 +176,28 @@ rec {
   vikunja-mcp = pkgs.callPackage ./vikunja-mcp.nix { src = self.src.vikunja-mcp; };
   translate-mcp = pkgs.callPackage ./translate-mcp.nix { };
   matrix-mcp = pkgs.pkgsUnstable.callPackage ./matrix-mcp.nix { };
+  alex-mcp = pkgs.callPackage ./alex-mcp.nix { };
   aidesk = {
     frontend = pkgs.callPackage "${self.inputs.aidesk}/frontend" { };
     backend = pkgs.callPackage "${self.inputs.aidesk}/backend" { };
     stt = pkgs.callPackage "${self.inputs.aidesk}/stt" { };
-    mount-wizard = pkgs.callPackage "${self.inputs.aidesk}/mount-wizard" { };
+    mount-wizard = pkgs.callPackage "${self.inputs.aidesk}/mount-wizard" {
+      pkgs = pkgs // {
+        fetchurl =
+          args:
+          pkgs.fetchurl (
+            if (args.name or "") == "rust-std-1.99.1-i686-pc-windows-gnu.tar.xz" then
+              args // { hash = "sha256-v5ZocAFU/M5V7KAteF2lgO6lYcG29w5yP9L4pClv2T8="; }
+            else
+              args
+          );
+      };
+    };
   };
-  mirism = pkgs.callPackage self.inputs.mirism { };
+  mirism = (pkgs.callPackage self.inputs.mirism { }).overrideAttrs (old: {
+    nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [ pkgs.pkg-config ];
+    buildInputs = old.buildInputs or [ ] ++ [ pkgs.zstd ];
+  });
   bge-m3-server = pkgs.callPackage ./bge-m3-server { };
   mcp-server-qdrant = pkgs.callPackage ./mcp-server-qdrant.nix {
     python = pkgs.python313;

@@ -11,6 +11,7 @@
       type = lib.types.nullOr (
         lib.types.enum [
           "nixos"
+          "nixos-7.3"
           "xanmod-lts"
           "xanmod-latest"
         ]
@@ -130,6 +131,7 @@
           lib.mkIf (kernel.variant != null)
             {
               nixos = pkgs.linuxPackages;
+              "nixos-7.3" = pkgs.linuxKernel.packages.linux_7_3;
               xanmod-lts = pkgs.linuxPackages_xanmod;
               xanmod-latest = pkgs.linuxPackages_xanmod_latest;
             }
@@ -138,7 +140,29 @@
           let
             version = lib.versions.majorMinor config.boot.kernelPackages.kernel.version;
             patches = {
-              btrfs = [ (self.src.btrfs.${version} // { name = "btrfs"; }) ];
+              btrfs =
+                let
+                  dir = "${self.inputs.kakra-linux-patches}/patches/${version}/btrfs";
+                  series =
+                    "${dir}/series"
+                    |> lib.readFile
+                    |> lib.splitString "\n"
+                    |> builtins.filter (line: line != "" && !(lib.hasPrefix "#" line));
+                in
+                (builtins.map (file: {
+                  name = "btrfs-${file}";
+                  patch = "${dir}/${file}";
+                }) series)
+                ++ [
+                  {
+                    name = "btrfs-config";
+                    patch = null;
+                    structuredExtraConfig = {
+                      BTRFS_ALLOCATOR_HINTS = lib.kernel.yes;
+                      BTRFS_READ_POLICIES = lib.kernel.yes;
+                    };
+                  }
+                ];
             };
           in
           builtins.concatLists (builtins.map (name: patches.${name}) kernel.patches);

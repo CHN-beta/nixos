@@ -46,38 +46,40 @@
 
     in
     lib.mkIf (nfs.exports != { }) {
-      services.nfs.server = {
-        enable = true;
-        inherit (nfs) nproc;
-        exports =
-          let
-            formatExport =
-              path: value:
-              let
-                clients = if builtins.isList value then value else value.clients;
-                opts =
-                  if builtins.isList value then
-                    [
-                      "rw"
-                      "no_root_squash"
-                      "sync"
-                      "no_subtree_check"
-                    ]
-                    ++ lib.optional nfs.crossmnt "crossmnt"
-                  else
-                    value.options;
-                optStr = builtins.concatStringsSep "," opts;
-              in
-              "${path} ${builtins.concatStringsSep " " (builtins.map (client: "${client}(${optStr})") clients)}";
-          in
-          lib.concatLines (lib.mapAttrsToList formatExport nfs.exports);
-        extraNfsdConfig = ''
-          vers2=n
-          vers3=n
-          vers4=y
-          vers4.1=y
-          vers4.2=y
-        '';
+      services.nfs = {
+        settings.nfsd = {
+          vers2 = false;
+          vers3 = false;
+          vers4 = true;
+          "vers4.1" = true;
+          "vers4.2" = true;
+        };
+        server = {
+          enable = true;
+          inherit (nfs) nproc;
+          exports =
+            let
+              formatExport =
+                path: value:
+                let
+                  clients = if builtins.isList value then value else value.clients;
+                  opts =
+                    if builtins.isList value then
+                      [
+                        "rw"
+                        "no_root_squash"
+                        "sync"
+                        "no_subtree_check"
+                      ]
+                      ++ lib.optional nfs.crossmnt "crossmnt"
+                    else
+                      value.options;
+                  optStr = builtins.concatStringsSep "," opts;
+                in
+                "${path} ${builtins.concatStringsSep " " (builtins.map (client: "${client}(${optStr})") clients)}";
+            in
+            lib.concatLines (lib.mapAttrsToList formatExport nfs.exports);
+        };
       };
     };
 }

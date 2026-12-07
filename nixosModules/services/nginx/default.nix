@@ -87,29 +87,13 @@
           recommendedGzipSettings = true;
           recommendedBrotliSettings = true;
           clientMaxBodySize = "0";
-          package = pkgs.nginxMainline.overrideAttrs (prev: {
-            buildInputs = prev.buildInputs ++ [ pkgs.libmaxminddb ];
-          });
-          additionalModules =
-            let
-              nginx-geoip2 = {
-                name = "ngx_http_geoip2_module";
-                src = pkgs.fetchFromGitHub {
-                  owner = "leev";
-                  repo = "ngx_http_geoip2_module";
-                  rev = "a607a41a8115fecfc05b5c283c81532a3d605425";
-                  hash = "sha256-CkmaeEa1iEAabJEDu3FhBUR7QF38koGYlyx+pyKZV9Y=";
-                };
-                meta.license = [ ];
-              };
-            in
-            with pkgs.nginxModules;
-            [
-              nginx-geoip2
-              vts
-              pam
-              njs
-            ];
+          package = pkgs.nginxMainline;
+          additionalModules = with pkgs.nginxModules; [
+            geoip2
+            vts
+            pam
+            njs
+          ];
           streamConfig = ''
             geoip2 ${config.services.geoipupdate.settings.DatabaseDirectory}/GeoLite2-Country.mmdb {
               $geoip2_data_country_code country iso_code;

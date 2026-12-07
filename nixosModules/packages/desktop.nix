@@ -53,9 +53,8 @@
             imagemagick
             gimp-with-plugins
             netease-cloud-music-gtk
-            splayer
+            splayer-next
             go-musicfox
-            waifu2x-converter-cpp
             blender
             vlc
             spotify
@@ -74,7 +73,7 @@
             }))
             satty
             # development
-            adb-sync
+            better-adb-sync
             scrcpy
             dbeaver-bin
             cling
@@ -136,7 +135,6 @@
             kdePackages.okular
             ydict
             texstudio
-            panoply
             pspp
             libreoffice
             ocrmypdf
@@ -145,7 +143,6 @@
             rnote
             localPkgs.xinli # paperwork
             # required by ltex-plus.vscode-ltex-plus
-            ltex-ls
             ltex-ls-plus
             # matplot++ needs old gnuplot
             pkgs2311.gnuplot
@@ -325,7 +322,6 @@
                 '';
               });
             });
-            extraPackages = [ pkgs.openssl_1_1 ];
             extraCompatPackages = with pkgs; [
               proton-ge-bin
               dwproton

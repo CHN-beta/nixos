@@ -67,7 +67,7 @@
         };
         kernel = {
           patches = [ "btrfs" ];
-          variant = "nixos";
+          variant = "nixos-7.3";
         };
         binfmt = { };
         network.implementation = "systemd-networkd";
