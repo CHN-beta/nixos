@@ -5,6 +5,7 @@ let
       "initrd.nas"
       "api2.aidesk"
       "*.aiweb"
+      "media.xn--s8w913fdga"
     ];
     office = [ "srv2-node0" ];
     vps4 = [
