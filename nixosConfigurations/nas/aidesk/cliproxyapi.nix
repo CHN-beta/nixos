@@ -500,7 +500,7 @@
             '';
             location = {
               "/".proxy.upstream = "http://127.0.0.1:8317";
-              "/management.html".static.root = "${pkgs.cliproxyapi}/share/cliproxyapi";
+              "/management.html".static.root = "${pkgs.localPkgs.cliproxyapi-management}";
             };
           };
         };

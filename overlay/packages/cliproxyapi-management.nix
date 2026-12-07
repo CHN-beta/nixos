@@ -25,7 +25,7 @@ bun2nix.mkDerivation {
 
   installPhase = ''
     runHook preInstall
-    cp dist/index.html $out
+    install -Dm644 dist/index.html $out/management.html
     runHook postInstall
   '';
 
