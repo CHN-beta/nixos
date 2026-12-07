@@ -41,7 +41,7 @@
           stress-ng
           (if pkgs.config.cudaSupport or false then gpu-burn else emptyDirectory)
           psmisc
-          sqlite
+          sqlite.bin
           # lsxx
           pciutils
           usbutils
