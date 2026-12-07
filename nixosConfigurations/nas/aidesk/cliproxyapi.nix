@@ -262,25 +262,52 @@
                 name = "4router-openai";
                 base-url = "https://4router.net/v1";
                 priority = -2;
+                support-prompt-cache-key = true;
                 keys = [
                   {
                     api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/4router-openai".path;
                   }
                 ];
                 models = [
-                  { name = "gpt-5.6-luna"; }
-                  { name = "gpt-5.6-terra"; }
-                  { name = "gpt-5.6-sol"; }
-                  { name = "gpt-6-luna"; }
-                  { name = "gpt-6-sol"; }
-                  { name = "gpt-6-astra"; }
-                  { name = "gpt-6.1-terra"; }
-                  { name = "gpt-6.1-sol"; }
+                  {
+                    name = "gpt-5.6-luna";
+                    use-max-completion-tokens = true;
+                  }
+                  {
+                    name = "gpt-5.6-terra";
+                    use-max-completion-tokens = true;
+                  }
+                  {
+                    name = "gpt-5.6-sol";
+                    use-max-completion-tokens = true;
+                  }
+                  {
+                    name = "gpt-6-luna";
+                    use-max-completion-tokens = true;
+                  }
+                  {
+                    name = "gpt-6-sol";
+                    use-max-completion-tokens = true;
+                  }
+                  {
+                    name = "gpt-6-astra";
+                    use-max-completion-tokens = true;
+                  }
+                  {
+                    name = "gpt-6.1-terra";
+                    use-max-completion-tokens = true;
+                  }
+                  {
+                    name = "gpt-6.1-sol";
+                    use-max-completion-tokens = true;
+                  }
                   {
                     name = "gpt-6.2-astra";
+                    use-max-completion-tokens = true;
                   }
                   {
                     name = "gpt-6.2-sol";
+                    use-max-completion-tokens = true;
                   }
                 ];
               }

@@ -131,6 +131,8 @@
                       baseUrl = "https://internal.cliproxyapi.chn.moe/v1";
                       api = "openai-completions";
                       apiKey = "CLIPROXYAPI_API_KEY";
+                      compatProvider = "auto";
+                      compat.clampOutputToModelMax = true;
                       discovery.type = "openai-models-list";
                       modelOverrides =
                         # OMP accepts only flat rate overrides and preserves catalog long-context tiers.
@@ -144,25 +146,9 @@
                                 cacheRead = pricing.cache-read or 0;
                                 cacheWrite = pricing.cache-write or 0;
                               };
-                              imageCountBudget = 100;
                             }
                             // lib.optionalAttrs (pricing ? input-modalities) {
                               input = pricing.input-modalities;
-                            }
-                            // lib.optionalAttrs (pricing.model == "gemini-4-neon") {
-                              name = "Gemini 4 Neon";
-                              reasoning = true;
-                              contextWindow = 1048576;
-                              maxTokens = 262144;
-                              thinking = {
-                                mode = "effort";
-                                efforts = [
-                                  "low"
-                                  "medium"
-                                  "high"
-                                  "xhigh"
-                                ];
-                              };
                             }
                             # The public Seed 2.1 Pro alias is absent from OMP's bundled reference index.
                             // lib.optionalAttrs (pricing.model == "doubao-seed-2-1-pro") {
@@ -238,6 +224,32 @@
                                   "high"
                                 ];
                               };
+                            }
+                            // lib.optionalAttrs (pricing.model == "hy4-flash") {
+                              name = "HY4 Flash";
+                              reasoning = true;
+                              input = [
+                                "text"
+                                "image"
+                              ];
+                              contextWindow = 1048576;
+                              maxTokens = 65536;
+                            }
+                            // lib.optionalAttrs (pricing.model == "muse-ember") {
+                              name = "Muse Ember";
+                              reasoning = true;
+                              input = [
+                                "text"
+                                "image"
+                              ];
+                              contextWindow = 1048576;
+                              maxTokens = 131072;
+                            }
+                            // lib.optionalAttrs (pricing.model == "deepseek-v4-pro") {
+                              maxTokens = 131072;
+                            }
+                            // lib.optionalAttrs (pricing.model == "grok-4.20") {
+                              maxTokens = 131072;
                             }
                           )
                         )
@@ -356,10 +368,6 @@
                 |> pkgs.writeText "omp-keybindings.yml"
               } "$HOME/.omp/agent/keybindings.yml"
               run install -m 600 ${./extensions/vibe-prompt.ts} "$HOME/.omp/agent/extensions/vibe-prompt.ts"
-              run install -m 600 ${pkgs.writeText "omp-APPEND_SYSTEM.md" ''
-                读取图片时，单次及当前上下文最多保留 100 张图片，超出上限时最早的图片会被自动省略。
-                如需查看大量图片，请分批读取，并在每批读取后及时以文字记录关键信息，避免反复重读已被省略的图片。
-              ''} "$HOME/.omp/agent/APPEND_SYSTEM.md"
               ${
                 {
                   doc = {
@@ -455,7 +463,7 @@
             settings = {
               modelRoles = {
                 default = "cliproxyapi/gemini-4-neon:medium";
-                smol = "cliproxyapi/gemini-4-hydrogen:off";
+                smol = "cliproxyapi/gemini-4-hydrogen:low";
               };
               defaultThinkingLevel = "medium";
               hideThinkingBlock = true;
