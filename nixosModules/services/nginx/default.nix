@@ -93,6 +93,7 @@
             vts
             pam
             njs
+            dav
           ];
           streamConfig = ''
             geoip2 ${config.services.geoipupdate.settings.DatabaseDirectory}/GeoLite2-Country.mmdb {
