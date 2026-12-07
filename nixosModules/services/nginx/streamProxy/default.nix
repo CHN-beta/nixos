@@ -86,6 +86,7 @@
           proxy_pass $stream_proxy_backend;
           proxy_connect_timeout 10s;
           proxy_socket_keepalive on;
+          proxy_timeout 1d;
           proxy_buffer_size 128k;
           access_log syslog:server=unix:/dev/log stream_proxy;
         }
@@ -101,6 +102,7 @@
           proxy_pass $stream_proxy_backend;
           proxy_connect_timeout 10s;
           proxy_socket_keepalive on;
+          proxy_timeout 1d;
           proxy_buffer_size 128k;
           access_log syslog:server=unix:/dev/log stream_proxy;
         }

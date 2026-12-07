@@ -131,9 +131,23 @@
                       baseUrl = "https://internal.cliproxyapi.chn.moe/v1";
                       api = "openai-completions";
                       apiKey = "CLIPROXYAPI_API_KEY";
+                      auth = "apiKey";
                       compatProvider = "auto";
                       compat.clampOutputToModelMax = true;
                       discovery.type = "openai-models-list";
+                      models =
+                        map
+                          (id: {
+                            inherit id;
+                            api = "google-generative-ai";
+                            baseUrl = "https://internal.cliproxyapi.chn.moe/v1beta";
+                          })
+                          [
+                            "gemini-4-neon"
+                            "gemini-4-hydrogen"
+                            "gemini-4-carbon"
+                            "gemini-4-argon"
+                          ];
                       modelOverrides =
                         # OMP accepts only flat rate overrides and preserves catalog long-context tiers.
                         import ./model-pricing.nix
@@ -149,6 +163,9 @@
                             }
                             // lib.optionalAttrs (pricing ? input-modalities) {
                               input = pricing.input-modalities;
+                            }
+                            // lib.optionalAttrs (pricing.vendor == "anthropic") {
+                              api = "anthropic-messages";
                             }
                             # The public Seed 2.1 Pro alias is absent from OMP's bundled reference index.
                             // lib.optionalAttrs (pricing.model == "doubao-seed-2-1-pro") {

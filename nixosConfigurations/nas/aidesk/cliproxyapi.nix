@@ -524,6 +524,8 @@
               # Forward streaming responses immediately without buffering or caching.
               proxy_buffering off;
               proxy_cache off;
+              proxy_request_buffering off;
+              proxy_connect_timeout 10s;
             '';
             location = {
               "/".proxy.upstream = "http://127.0.0.1:8317";
