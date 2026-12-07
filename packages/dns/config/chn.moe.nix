@@ -12,7 +12,6 @@ let
       "initrd.vps4"
       "xserver2.vps4"
       "status"
-      "xserver3"
     ];
     vps6 = [
       "blog"
@@ -30,6 +29,7 @@ let
       "s"
       "headscale"
       "missgram"
+      "xserver3"
       "cliproxyapi"
       "aidesk"
       # to pc
