@@ -116,8 +116,7 @@
             kdePackages.okular
             pspp
             libreoffice
-            # last typst fixed a bug https://github.com/typst/typst/issues/7269
-            pkgsUnstable.typst
+            typst
             rnote
             # required by ltex-plus.vscode-ltex-plus
             ltex-ls-plus
