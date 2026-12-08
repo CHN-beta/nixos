@@ -62,6 +62,7 @@
         };
         initrd.sshd = { };
         nixpkgs = {
+          march = "x86-64-v3";
           hpcMarch = "znver4";
           cuda = { };
         };

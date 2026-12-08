@@ -15,7 +15,10 @@
               "/nix/rootfs/current" = "/";
             };
           };
-        nixpkgs.cuda = { };
+        nixpkgs = {
+          march = "x86-64-v3";
+          cuda = { };
+        };
       };
       hardware.gpu.type = [ "nvidia" ];
       services = {

@@ -18,6 +18,7 @@
         };
         initrd.sshd = { };
         network.settings.dhcp = [ "ens18" ];
+        nixpkgs.march = "x86-64-v3";
       };
       services = {
         sshd = { };
