@@ -44,6 +44,10 @@
           '';
         };
       };
+      systemd.services."pppd-${pppoe.interface}".after = [
+        "sys-subsystem-net-devices-${pppoe.interface}.device"
+        "systemd-networkd.service"
+      ];
       nixos.system.sops = {
         templates."pppoe.conf".content = ''
           user "${config.nixos.system.sops.placeholder."pppoe/user"}"

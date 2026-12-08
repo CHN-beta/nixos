@@ -13,14 +13,29 @@
       telemetry_disabled = true;
     };
   };
-  systemd.services.qdrant = {
-    restartTriggers = [ config.nixos.system.sops.templates."qdrant.env".content ];
-    serviceConfig = {
-      DynamicUser = lib.mkForce false;
-      User = "qdrant";
-      Group = "qdrant";
-      WorkingDirectory = "/var/lib/qdrant";
-      EnvironmentFile = config.nixos.system.sops.templates."qdrant.env".path;
+  systemd = {
+    services.qdrant = {
+      wantedBy = lib.mkForce [ ];
+      restartTriggers = [ config.nixos.system.sops.templates."qdrant.env".content ];
+      serviceConfig = {
+        DynamicUser = lib.mkForce false;
+        User = "qdrant";
+        Group = "qdrant";
+        WorkingDirectory = "/var/lib/qdrant";
+        EnvironmentFile = config.nixos.system.sops.templates."qdrant.env".path;
+        MemoryHigh = "24G";
+        IOWeight = 20;
+        IOSchedulingClass = "best-effort";
+        IOSchedulingPriority = 7;
+      };
+    };
+    timers.qdrant = {
+      description = "Delayed startup timer for Qdrant";
+      wantedBy = [ "multi-user.target" ];
+      timerConfig = {
+        OnActiveSec = "1min";
+        Unit = "qdrant.service";
+      };
     };
   };
   users = {

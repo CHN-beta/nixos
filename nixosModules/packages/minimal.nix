@@ -169,6 +169,9 @@
         yubikey-personalization
         libfido2
       ];
+      # libfido2's 70-u2f.rules references GROUP="plugdev"; define the group to avoid
+      # repeated failed NSS lookups on every systemd-udevd reload.
+      users.groups.plugdev = { };
       home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;

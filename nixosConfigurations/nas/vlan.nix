@@ -152,10 +152,13 @@
           ];
         };
       };
-      # otherwise coredns may start before interface up
+      # otherwise coredns may start before interface up; also auto-start if lan1.20 appears after a timeout
       systemd.services.coredns = {
         after = [ "sys-subsystem-net-devices-lan1.20.device" ];
         bindsTo = [ "sys-subsystem-net-devices-lan1.20.device" ];
+        wantedBy = [ "sys-subsystem-net-devices-lan1.20.device" ];
+        unitConfig.StartLimitIntervalSec = 0;
+        serviceConfig.RestartSec = 2;
       };
     }
   ];

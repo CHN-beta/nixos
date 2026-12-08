@@ -48,6 +48,28 @@ inputs: {
           ];
         }
       ) beesd;
+      systemd = {
+        services = inputs.lib.mapAttrs' (
+          n: _:
+          inputs.lib.nameValuePair "beesd@${inputs.utils.escapeSystemdPath n}" {
+            wantedBy = inputs.lib.mkForce [ ];
+          }
+        ) beesd;
+        timers = inputs.lib.mapAttrs' (
+          n: _:
+          let
+            escaped = inputs.utils.escapeSystemdPath n;
+          in
+          inputs.lib.nameValuePair "beesd@${escaped}" {
+            description = "Delayed startup timer for Bees (${n})";
+            wantedBy = [ "multi-user.target" ];
+            timerConfig = {
+              OnActiveSec = "5min";
+              Unit = "beesd@${escaped}.service";
+            };
+          }
+        ) beesd;
+      };
       environment.systemPackages = [ inputs.pkgs.bees ];
     };
 }
