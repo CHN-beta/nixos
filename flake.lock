@@ -3,11 +3,11 @@
     "aidesk": {
       "flake": false,
       "locked": {
-        "lastModified": 1796547351,
-        "narHash": "sha256-CHzzLeGAF133OFVovhNs5cH4ZkKH81kOU3q0J80w0lo=",
+        "lastModified": 1796632235,
+        "narHash": "sha256-JhSHMsWEqdR4NG3mcO6DCrt4XHOUXK2w0EXeCjtDMyI=",
         "ref": "refs/heads/main",
-        "rev": "aa358c6afb5b216407a473fd26e3b89a142b4db0",
-        "revCount": 108,
+        "rev": "8a5e934ecefc591063f5aae7f3248afe144251ef",
+        "revCount": 114,
         "type": "git",
         "url": "ssh://gitea@ssh.git.chn.moe/chn/aidesk.git"
       },
@@ -200,11 +200,11 @@
     "cliproxyapi": {
       "flake": false,
       "locked": {
-        "lastModified": 1796547441,
-        "narHash": "sha256-uQ3a0kelybIWm1nHsCXmX07KdHYAGqZmwaA7UrrcLHg=",
+        "lastModified": 1796673282,
+        "narHash": "sha256-cg7OkIB/xAffqlXr966BMUZNQmnK8yZcLRQvZ80do9I=",
         "owner": "CHN-beta",
         "repo": "CLIProxyAPI",
-        "rev": "0cf94a48b2027aec281cbb8e9ebd6ebef5713e1c",
+        "rev": "1196b05c9d0ba9dfb228d24633d11bdb04a55262",
         "type": "github"
       },
       "original": {
@@ -1150,11 +1150,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796608257,
-        "narHash": "sha256-D4IozXMaJpzBer8YHovlv68T0k5Inx8EiCOwhKF3xxM=",
+        "lastModified": 1796673718,
+        "narHash": "sha256-kcFmJggmrL6LQSoeC9IVujcwytQQn7Gl4B1rRvTN2TI=",
         "owner": "CHN-beta",
         "repo": "oh-my-pi",
-        "rev": "9c674b1fc02821ae8dbfa9868b25a8baf847f1e5",
+        "rev": "9a834797cc3b08543e3c4b7548573fdc2ec81f28",
         "type": "github"
       },
       "original": {
