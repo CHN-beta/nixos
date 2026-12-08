@@ -127,10 +127,10 @@
             ovito
             localPkgs.vesta
             localPkgs.v-sim
-            mpi
+            hpcPkgs.mpi
             geogebra6
             localPkgs.ufo
-            quantum-espresso
+            hpcPkgs.quantum-espresso
             pkgs2311.hdfview
             wemeet
             # media

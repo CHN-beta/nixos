@@ -53,7 +53,7 @@
         localPkgs.vasp.intel
         localPkgs.vasp.vtst
         localPkgs.vaspkit
-        wannier90
+        hpcPkgs.wannier90
         (if config.nixos.system.nixpkgs.cuda != null then localPkgs.vasp.nvidia else emptyDirectory)
         localPkgs.atomkit
         (lib.mkAfter localPkgs.atat)

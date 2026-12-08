@@ -46,8 +46,8 @@
           "icelake-server"
         ];
         nixpkgs = {
-          march = "znver5";
-          rocm.targets = [ "gfx1151" ];
+          hpcMarch = "znver5";
+          rocm = { };
         };
         sysctl.laptop-mode = 5;
         kernel = {

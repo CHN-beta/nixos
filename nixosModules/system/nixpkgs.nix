@@ -8,6 +8,10 @@ inputs: {
         type = types.nullOr types.nonEmptyStr;
         default = null;
       };
+      hpcMarch = mkOption {
+        type = types.nullOr types.nonEmptyStr;
+        default = null;
+      };
       cuda = mkOption {
         type = types.nullOr (
           types.submodule {
@@ -15,14 +19,6 @@ inputs: {
               enableForAllPackages = mkOption {
                 type = types.bool;
                 default = true;
-              };
-              capabilities = mkOption {
-                type = types.nullOr (types.nonEmptyListOf types.nonEmptyStr);
-                default = null;
-              };
-              forwardCompat = mkOption {
-                type = types.nullOr types.bool;
-                default = false;
               };
             };
           }
@@ -36,10 +32,6 @@ inputs: {
               enableForAllPackages = mkOption {
                 type = types.bool;
                 default = true;
-              };
-              targets = mkOption {
-                type = types.nullOr (types.nonEmptyListOf types.nonEmptyStr);
-                default = null;
               };
             };
           }

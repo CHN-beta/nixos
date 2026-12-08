@@ -14,7 +14,11 @@
     );
     default =
       let
-        inherit (config.nixos.system.nixpkgs) march;
+        march =
+          if config.nixos.system.nixpkgs.hpcMarch != null then
+            config.nixos.system.nixpkgs.hpcMarch
+          else
+            config.nixos.system.nixpkgs.march;
       in
       if march == null then
         null

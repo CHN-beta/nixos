@@ -15,19 +15,7 @@
               "/nix/rootfs/current" = "/";
             };
           };
-        nixpkgs.cuda.capabilities = [
-          # p5000 p400
-          # cudnn have dropped support for this
-          # "6.1"
-          # 2080 Ti
-          "7.5"
-          # A30
-          "8.0"
-          # 3090
-          "8.6"
-          # 4090
-          "8.9"
-        ];
+        nixpkgs.cuda = { };
       };
       hardware.gpu.type = [ "nvidia" ];
       services = {

@@ -114,22 +114,23 @@ let
       '';
     }).overrideAttrs
       (prev: {
-        installPhase =
-          prev.installPhase
-          + ''
-            export named_cc=icx
-            export named_cxx=icpx
-            export named_fc=ifx
-          '';
+        installPhase = prev.installPhase + ''
+          export named_cc=icx
+          export named_cxx=icpx
+          export named_fc=ifx
+        '';
         postFixup =
           (prev.postFixup or "")
-          + lib.optionalString (config.oneapiArch or null != null) ''
-            if [ -f $out/nix-support/add-local-cc-cflags-before.sh ]; then
-              substituteInPlace $out/nix-support/add-local-cc-cflags-before.sh \
-                --replace-quiet "'${"-march=${stdenv.hostPlatform.gcc.arch or ""}"}'" "'-march=${config.oneapiArch}'" \
-                --replace-quiet "'${"-mtune=${stdenv.hostPlatform.gcc.tune or ""}"}'" ""
-            fi
-          '';
+          +
+            lib.optionalString
+              (config.oneapiArch or null != null && stdenv.hostPlatform.gcc.arch or null != null)
+              ''
+                if [ -f $out/nix-support/add-local-cc-cflags-before.sh ]; then
+                  substituteInPlace $out/nix-support/add-local-cc-cflags-before.sh \
+                    --replace-quiet "'${"-march=${stdenv.hostPlatform.gcc.arch}"}'" "'-march=${config.oneapiArch}'" \
+                    --replace-quiet "'${"-mtune=${stdenv.hostPlatform.gcc.tune or ""}"}'" ""
+                fi
+              '';
       });
 in
 overrideCC stdenv wrapper

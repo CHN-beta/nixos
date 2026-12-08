@@ -32,29 +32,29 @@
           (if config.nixos.system.nixpkgs.cuda != null then localPkgs.mumax else emptyDirectory)
           (
             if config.nixos.system.nixpkgs.cuda != null then
-              (lammps.override { stdenv = cudaPackages.backendStdenv; }).overrideAttrs (prev: {
+              (hpcPkgs.lammps.override { stdenv = hpcPkgs.cudaPackages.backendStdenv; }).overrideAttrs (prev: {
                 cmakeFlags = prev.cmakeFlags ++ [
                   "-DPKG_GPU=on"
                   "-DGPU_API=cuda"
                   "-DCMAKE_POLICY_DEFAULT_CMP0146=OLD"
                 ];
-                nativeBuildInputs = prev.nativeBuildInputs ++ [ cudaPackages.cudatoolkit ];
-                buildInputs = prev.buildInputs ++ [ mpi ];
+                nativeBuildInputs = prev.nativeBuildInputs ++ [ hpcPkgs.cudaPackages.cudatoolkit ];
+                buildInputs = prev.buildInputs ++ [ hpcPkgs.mpi ];
               })
             else
-              lammps-mpi
+              hpcPkgs.lammps-mpi
           )
           (
             let
-              umpire = pkgs.umpire.override {
+              umpire = hpcPkgs.umpire.override {
                 cudaSupport = false;
                 rocmSupport = false;
               };
-              sirius = pkgs.sirius.override {
+              sirius = hpcPkgs.sirius.override {
                 gpuBackend = "none";
                 inherit umpire;
               };
-              cp2k = pkgs.cp2k.override {
+              cp2k = hpcPkgs.cp2k.override {
                 gpuBackend = "none";
                 inherit sirius;
               };
@@ -68,7 +68,7 @@
             if pkgs.config.cudaSupport || pkgs.config.rocmSupport then
               pkgs.runCommand "cp2k-gpu" { } ''
                 mkdir -p $out/bin
-                ln -s ${pkgs.cp2k}/bin/cp2k.psmp $out/bin/cp2k-gpu
+                ln -s ${hpcPkgs.cp2k}/bin/cp2k.psmp $out/bin/cp2k-gpu
               ''
             else
               pkgs.emptyDirectory
