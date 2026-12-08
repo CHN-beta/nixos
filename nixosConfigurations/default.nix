@@ -10,7 +10,6 @@ let
     "pe"
   ];
   cluster = {
-    srv1 = 3;
     srv2 = 3;
   };
   deviceModules =

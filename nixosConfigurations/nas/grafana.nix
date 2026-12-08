@@ -89,9 +89,6 @@
                     (lib.map (h: "${h}.ts.chn.moe:${port}") [
                       "nas"
                       "pc"
-                      "srv1-node0"
-                      "srv1-node1"
-                      "srv1-node2"
                       "srv2-node0"
                       "srv2-node1"
                       "srv2-node2"
