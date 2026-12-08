@@ -234,7 +234,6 @@ let
             # old version of nixpkgs does not recognize znver5, use znver4 instead
             lib.optionalAttrs (lib.versionOlder version "25.05") { znver5 = "znver4"; };
           source = {
-            pkgs2311 = "nixpkgs-2311";
             pkgs2411 = {
               source = "nixpkgs-2411";
               overlays = [

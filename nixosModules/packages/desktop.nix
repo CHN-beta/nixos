@@ -129,7 +129,7 @@
             geogebra6
             localPkgs.ufo
             hpcPkgs.quantum-espresso
-            pkgs2311.hdfview
+            hdfview
             wemeet
             # media
             nur-xddxdd.svp
