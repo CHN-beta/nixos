@@ -119,7 +119,6 @@
             # last typst fixed a bug https://github.com/typst/typst/issues/7269
             pkgsUnstable.typst
             rnote
-            localPkgs.xinli # paperwork
             # required by ltex-plus.vscode-ltex-plus
             ltex-ls-plus
             # math, physics and chemistry
