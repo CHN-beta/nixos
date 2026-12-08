@@ -25,7 +25,6 @@
             clinfo
             mesa-demos
             vulkan-tools
-            dracut
             yubikey-touch-detector
             btrfs-assistant
             cpu-x
@@ -49,14 +48,10 @@
             mtr-gui
             # media
             nomacs
-            simplescreenrecorder
             imagemagick
             gimp-with-plugins
-            netease-cloud-music-gtk
             splayer-next
-            go-musicfox
             blender
-            vlc
             spotify
             obs-studio
             subtitlecomposer
@@ -87,31 +82,18 @@
             yubikey-manager
             bitwarden-desktop
             hashcat
-            yubikey-personalization
             # download
             qbittorrent
             # editor
             typora
-            marktext
-            standardnotes
-            obsidian
-            # news
-            fluent-reader
-            rssguard
-            newsflash
-            newsboat
-            folo
             # nix tools
             nixpkgs-fmt
             appimage-run
             nixd
-            nix-serve
             nix-prefetch-github
             prefetch-npm-deps
             nix-prefetch-docker
             nix-template
-            nil
-            bundix
             niks3
             # instant messager
             element-desktop
@@ -124,7 +106,6 @@
             google-chrome
             tor-browser
             # office
-            crow-translate
             zotero
             pandoc
             texliveFull
@@ -133,19 +114,14 @@
             pdfchain
             kdePackages.kruler
             kdePackages.okular
-            ydict
-            texstudio
             pspp
             libreoffice
-            ocrmypdf
             # last typst fixed a bug https://github.com/typst/typst/issues/7269
             pkgsUnstable.typst
             rnote
             localPkgs.xinli # paperwork
             # required by ltex-plus.vscode-ltex-plus
             ltex-ls-plus
-            # matplot++ needs old gnuplot
-            pkgs2311.gnuplot
             # math, physics and chemistry
             octaveFull
             ovito
@@ -159,15 +135,10 @@
             wemeet
             # media
             nur-xddxdd.svp
-            # for kdenlive auto subtitle
-            openai-whisper
             # daily management
             super-productivity
             # gaming
-            (bottles.override { removeWarningPopup = true; })
             (lutris.override { extraPkgs = pkgs: [ pkgs.umu-launcher ]; })
-            faugus-launcher
-            protonplus
             # rust development
             rust-analyzer
             cargo-watch
