@@ -200,11 +200,11 @@
     "cliproxyapi": {
       "flake": false,
       "locked": {
-        "lastModified": 1796673282,
-        "narHash": "sha256-cg7OkIB/xAffqlXr966BMUZNQmnK8yZcLRQvZ80do9I=",
+        "lastModified": 1796698768,
+        "narHash": "sha256-kKKLinfxtnsnxwG+EPDLZbGoaxZXvF/V3hD/TOK2euU=",
         "owner": "CHN-beta",
         "repo": "CLIProxyAPI",
-        "rev": "1196b05c9d0ba9dfb228d24633d11bdb04a55262",
+        "rev": "b177678b161147365403cec3027ae0e0c42c4cfb",
         "type": "github"
       },
       "original": {
