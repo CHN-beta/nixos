@@ -110,14 +110,16 @@ rec {
     src = self.inputs.stickerpicker;
   };
   info = pkgs.callPackage ./info { inherit biu; };
-  blog = (pkgs.callPackage self.inputs.blog {
-    inherit (self.inputs) hextra;
-    buildProxy = pkgs.mkBuildproxy self.src.blog-buildproxy;
-  }).overrideAttrs (old: {
-    env = (old.env or { }) // {
-      HUGO_SECURITY_HTTP_PROXYFROMENVIRONMENT = "true";
-    };
-  });
+  blog =
+    (pkgs.callPackage self.inputs.blog {
+      inherit (self.inputs) hextra;
+      buildProxy = pkgs.mkBuildproxy self.src.blog-buildproxy;
+    }).overrideAttrs
+      (old: {
+        env = (old.env or { }) // {
+          HUGO_SECURITY_HTTP_PROXYFROMENVIRONMENT = "true";
+        };
+      });
   vm = pkgs.callPackage ./vm { inherit biu; };
   lumerical = {
     lumerical = pkgs.callPackage ./lumerical/lumerical.nix { src = self.src.lumerical.lumerical; };
@@ -207,6 +209,18 @@ rec {
       pyproject-nix
       pyproject-build-systems
       ;
+  };
+  android-mcp = pkgs.callPackage ./android-mcp.nix {
+    python = pkgs.python313;
+    src = self.src.android-mcp;
+    inherit (self.inputs)
+      uv2nix
+      pyproject-nix
+      pyproject-build-systems
+      ;
+  };
+  computer-use-linux = pkgs.callPackage ./computer-use-linux.nix {
+    src = self.src.computer-use-linux;
   };
   hindsight = pkgs.callPackage ./hindsight {
     src = self.src.hindsight;

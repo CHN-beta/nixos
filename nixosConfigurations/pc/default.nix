@@ -132,6 +132,9 @@
     # 允许kvm读取物理硬盘
     users.users.qemu-libvirtd.extraGroups = [ "disk" ];
     services.colord.enable = true;
+    services.gnome.at-spi2-core.enable = true;
+    hardware.uinput.enable = true;
+    users.users.chn.extraGroups = [ "uinput" ];
     services.udev = {
       extraRules = ''
         # 禁止鼠标等在睡眠时唤醒

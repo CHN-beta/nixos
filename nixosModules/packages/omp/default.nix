@@ -38,6 +38,14 @@
             type = lib.types.bool;
             default = config.networking.hostName == "pc";
           };
+          enableAndroidMcp = lib.mkOption {
+            type = lib.types.bool;
+            default = config.networking.hostName == "pc";
+          };
+          enableComputerUse = lib.mkOption {
+            type = lib.types.bool;
+            default = config.networking.hostName == "pc";
+          };
           extraSkillDirectories = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default = [ ];
@@ -369,6 +377,15 @@
                         MATRIX_USER = "hermes";
                       };
                     };
+                  }
+                  // lib.optionalAttrs omp.enableAndroidMcp {
+                    android.command = lib.getExe pkgs.localPkgs.android-mcp;
+                  }
+                  // lib.optionalAttrs omp.enableComputerUse {
+                    computer-use = {
+                      command = lib.getExe pkgs.localPkgs.computer-use-linux;
+                      args = [ "mcp" ];
+                    };
                   };
                 }
                 |> builtins.toJSON
@@ -525,6 +542,7 @@
                 }"
                 "${self.inputs.modern-web-guidance}/skills"
               ]
+              ++ lib.optional (config.networking.hostName == "pc") "${./skills-pc}"
               ++ (
                 let
                   partnerBank = omp.partnerBanks.${user} or null;

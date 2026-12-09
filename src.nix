@@ -237,6 +237,27 @@ in
     };
     npmDepsHash = "sha256-sPF+e8hgIjUE6TByuZzuE1blsDUtTqTT98HFlh1HAdI=";
   };
+  android-mcp = rec {
+    pname = "android-mcp";
+    version = "0.3.0";
+    src = pkgs.fetchFromGitHub {
+      owner = "CursorTouch";
+      repo = "Android-MCP";
+      rev = "v${version}";
+      hash = "sha256-X/DO6K+ATUdEb4YFVC3WTB0zmfK9xiERbNR8jhNL7vI=";
+    };
+  };
+  computer-use-linux = rec {
+    pname = "computer-use-linux";
+    version = "0.7.67";
+    src = pkgs.fetchFromGitHub {
+      owner = "agent-sh";
+      repo = "computer-use-linux";
+      rev = "v${version}";
+      hash = "sha256-ZPXx/E2QStodthHG4XH97GxaGkJ3oLwV4UB7EEYsSoQ=";
+    };
+    cargoHash = "sha256-stJzlP6PHqiVsNEmiqhWkM6OSA09Q1nTPLShhGvPmnQ=";
+  };
   models = {
     bge-m3 = pkgs.fetchgit {
       url = "https://huggingface.co/BAAI/bge-m3";
@@ -303,8 +324,7 @@ in
       sha256 = "1j5csfp417hb7ns5wca7vdmj5i93d9x6qgrwvqfkj1z0x38dn1kp";
       message = "license.lic not found.";
     };
-    fileInstallationKey =
-      "63733-59078-50866-02827-32355-07987-57979-17850-05492-24096-05227-42839-55624-20610-22640-51189";
+    fileInstallationKey = "63733-59078-50866-02827-32355-07987-57979-17850-05492-24096-05227-42839-55624-20610-22640-51189";
   };
   grafanaDashboards = {
     node-exporter = pkgs.fetchurl {
