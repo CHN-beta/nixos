@@ -5,7 +5,7 @@
   writeScript,
   autoPatchelfHook,
   writeShellScriptBin,
-  libz,
+  zlib,
   freeglut,
   libGLU,
   alsa-lib,
@@ -73,7 +73,7 @@ let
     inherit src;
     buildInputs = [
       stdenv.cc.cc
-      libz
+      zlib
       libGLU
       libGL
       mpi
@@ -146,7 +146,7 @@ buildFHSEnv {
       unwrapped
       libxml2
       xmlsec
-      libz
+      zlib
       libGL
       stdenv.cc.cc.lib
       freeglut

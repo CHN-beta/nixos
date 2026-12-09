@@ -13,7 +13,7 @@
   patchelf,
   gcc,
   glibc,
-  libz,
+  zlib,
   zstd,
   flock,
   numactl,
@@ -100,7 +100,7 @@ let
     ];
     buildInputs = [
       stdenv.cc.cc.lib
-      libz
+      zlib
       zstd
       numactl
     ];
