@@ -36,7 +36,7 @@ in
     };
   };
   misskey = {
-    pnpmDepsHash = "sha256-o2mpy9606pA8TXzBThiLFcHRRdGkAUlHc+6dtuOo3dU=";
+    pnpmDepsHash = "sha256-gCjF2HRCIGgHAvfFTvOXuGyCXoJquIfjKCo6OchFKGo=";
   };
   lumerical = {
     lumerical = pkgs.requireFile {

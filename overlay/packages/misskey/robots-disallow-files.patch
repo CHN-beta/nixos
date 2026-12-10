@@ -1,0 +1,10 @@
+--- a/packages/backend/src/server/web/ClientServerService.ts
++++ b/packages/backend/src/server/web/ClientServerService.ts
+@@ -401,6 +401,7 @@ export class ClientServerService {
+ 				'/oauth',
+ 				'/proxy',
+ 				'/url',
++				'/files',
+ 			];
+ 
+ 			if (this.meta.ugcVisibilityForVisitor === 'none') {

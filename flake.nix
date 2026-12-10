@@ -76,7 +76,7 @@
     };
 
     misskey = {
-      url = "git+https://github.com/CHN-beta/misskey?ref=chn-mod&submodules=1";
+      url = "git+https://github.com/misskey-dev/misskey?ref=master&submodules=1";
       flake = false;
     };
     zpp-bits = {

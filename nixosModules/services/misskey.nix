@@ -42,7 +42,7 @@
             ];
             requires = after;
             wantedBy = [ "multi-user.target" ];
-            environment.MISSKEY_CONFIG_JSON =
+            environment.MISSKEY_CONFIG_YML =
               config.nixos.system.sops.templates."misskey/${instance.name}.json".path;
             serviceConfig = rec {
               User = "misskey-${instance.name}";

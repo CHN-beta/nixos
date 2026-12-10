@@ -1,0 +1,10 @@
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -63,6 +63,6 @@ overrides:
+   undici@^7: 7.30.1
+   undici@^6: 6.29.1
+   '@tabler/icons-webfont>sharp': '-'
+-engineStrict: true
++engineStrict: false
+ saveExact: true
+ shellEmulator: true

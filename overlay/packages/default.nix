@@ -1,7 +1,7 @@
 { self, pkgs }:
 rec {
   vesta = pkgs.callPackage ./vesta.nix { src = self.src.vesta; };
-  misskey = pkgs.callPackage ./misskey.nix {
+  misskey = pkgs.callPackage ./misskey {
     inherit (self.src.misskey) pnpmDepsHash;
     src = self.inputs.misskey;
   };

@@ -25,10 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   inherit src;
 
-  postPatch = ''
-    substituteInPlace pnpm-workspace.yaml \
-      --replace-fail 'engineStrict: true' 'engineStrict: false'
-  '';
+  patches = [
+    ./disable-engine-strict.patch
+    ./robots-disallow-files.patch
+  ];
 
   nativeBuildInputs = [
     nodejs
@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
       pname
       version
       src
-      postPatch
+      patches
       ;
     inherit pnpm;
     fetcherVersion = 5;
