@@ -60,31 +60,31 @@
             model-alias.antigravity = [
               {
                 name = "gemini-4-hydrogen-xhigh";
-                alias = "gemini-4-hydrogen-test";
+                alias = "gemini-4-hydrogen";
               }
               {
                 name = "gemini-4-argon-high";
-                alias = "gemini-4-argon-test";
+                alias = "gemini-4-argon";
               }
               {
                 name = "gemini-4-carbon-high";
-                alias = "gemini-4-carbon-test";
+                alias = "gemini-4-carbon";
               }
               {
                 name = "gemini-4-neon-xhigh";
-                alias = "gemini-4-neon-test";
+                alias = "gemini-4-neon";
               }
               {
                 name = "claude-opus-4-6-thinking";
-                alias = "claude-opus-4-6-test";
+                alias = "claude-opus-4-6";
               }
               {
                 name = "claude-opus-5-5-high";
-                alias = "claude-opus-5-5-test";
+                alias = "claude-opus-5-5";
               }
               {
                 name = "claude-sonnet-5-5-high";
-                alias = "claude-sonnet-5-5-test";
+                alias = "claude-sonnet-5-5";
               }
             ];
             providers = {
