@@ -146,6 +146,7 @@
             cargo-edit
             cargo-tauri
             sccache
+            antigravity-cli
           ];
           nixos.user.sharedModules = [
             {
