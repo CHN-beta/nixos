@@ -321,28 +321,30 @@
                   }
                 ];
               }
-              # {
-              #   name = "4router-gemini-api";
-              #   base-url = "https://4router.net/v1";
-              #   priority = -3;
-              #   keys = [
-              #     {
-              #       api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/4router-gemini-api".path;
-              #     }
-              #   ];
-              #   models = [
-              #     {
-              #       name = "gemini-4-hydrogen";
-              #     }
-              #     {
-              #       name = "gemini-4-argon";
-              #     }
-              #     {
-              #       name = "gemini-4-carbon";
-              #     }
-              #     { name = "gemini-4-neon"; }
-              #   ];
-              # }
+              {
+                name = "4router-gemini-api";
+                base-url = "https://4router.net/v1";
+                priority = -3;
+                keys = [
+                  {
+                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/4router-gemini-api".path;
+                  }
+                ];
+                models = [
+                  {
+                    name = "gemini-4-hydrogen";
+                  }
+                  {
+                    name = "gemini-4-argon";
+                  }
+                  {
+                    name = "gemini-4-carbon";
+                  }
+                  {
+                    name = "gemini-4-neon";
+                  }
+                ];
+              }
               {
                 name = "tokenplus";
                 base-url = "https://api.tokenplus.cn/v1";
