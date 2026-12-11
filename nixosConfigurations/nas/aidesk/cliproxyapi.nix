@@ -204,15 +204,15 @@
                   {
                     name = "gemini-4-hydrogen";
                   }
-                  {
-                    name = "gemini-4-argon";
-                  }
-                  {
-                    name = "gemini-4-carbon";
-                  }
-                  {
-                    name = "gemini-4-neon";
-                  }
+                  # {
+                  #   name = "gemini-4-argon";
+                  # }
+                  # {
+                  #   name = "gemini-4-carbon";
+                  # }
+                  # {
+                  #   name = "gemini-4-neon";
+                  # }
                 ];
               }
             ];
