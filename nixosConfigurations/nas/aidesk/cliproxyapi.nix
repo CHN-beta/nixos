@@ -234,30 +234,6 @@
                   }
                 ];
               }
-              # {
-              #   name = "4router-gemini-agy";
-              #   base-url = "https://4router.net/v1";
-              #   priority = -2;
-              #   keys = [
-              #     {
-              #       api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/4router-gemini-agy".path;
-              #     }
-              #   ];
-              #   models = [
-              #     {
-              #       name = "gemini-4-hydrogen";
-              #       alias = "gemini-4-hydrogen-agy";
-              #     }
-              #     {
-              #       name = "gemini-4-argon";
-              #       alias = "gemini-4-argon-agy";
-              #     }
-              #     {
-              #       name = "gemini-4-carbon";
-              #       alias = "gemini-4-carbon-agy";
-              #     }
-              #   ];
-              # }
               {
                 name = "4router-openai";
                 base-url = "https://4router.net/v1";
