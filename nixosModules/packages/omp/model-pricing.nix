@@ -1,6 +1,6 @@
 # 计价基准：人民币元 / 百万 Token（CNY / 1M）。
-# Gemini：直接采用官方 API 美元价格数字（1.0 × Base USD），
-# 约为按汇率换算后的官方人民币价格的 1/7～1/6。
+# Gemini：平时直接采用官方 API 美元价格数字（1.0 × Base USD），约为按汇率换算后的官方人民币价格的 1/7～1/6；
+# 因近期风控严重临时更换渠道，当前临时调整为平时价格的 3 倍（3.0 × Base USD）。
 # DeepSeek：官方 API 峰时人民币价格 × 1.5，不区分峰谷。
 # GPT：4router GptHyper（0.5 × Base USD）价格 × 2，即 1.0 × Base USD。
 # Claude：4router ClaudeApiMix（1.8 × Base USD）价格 × 1.5，即 2.7 × Base USD。
@@ -11,13 +11,26 @@
 # TokenPlus：国内模型广场当前展示的人民币报价（CNY / 1M，含公开折扣）× 1.5；不换汇。
 # Qwen 的缓存命中价采用默认隐式缓存档；阶梯按输入 Token 数选择。
 # OpenRouter：10 × Base USD / 1M，直接作为 CNY。
+let
+  geminiTempPriceTag = {
+    color = "yellow";
+    label = {
+      "zh-CN" = "临时调价";
+      en = "Temp Price";
+    };
+    description = {
+      "zh-CN" = "Gemini 系列近期风控严重，已临时更换渠道，价格临时调整为平时的三倍。";
+      en = "Due to strict risk controls on the Gemini series, the upstream channel has been temporarily switched and pricing is temporarily set to 3x the normal rate.";
+    };
+  };
+in
 [
   # Gemini
   {
     model = "gemini-4-neon";
-    input = 3;
-    cache-read = 0.15;
-    output = 15;
+    input = 9;
+    cache-read = 0.45;
+    output = 45;
     vendor = "google";
     intelligence = 61;
     speed = 110;
@@ -28,12 +41,13 @@
       "image"
       "audio"
     ];
+    tags = [ geminiTempPriceTag ];
   }
   {
     model = "gemini-4-hydrogen";
-    input = 1.5;
-    cache-read = 0.075;
-    output = 7.5;
+    input = 4.5;
+    cache-read = 0.225;
+    output = 22.5;
     vendor = "google";
     intelligence = 54;
     speed = 164;
@@ -44,12 +58,13 @@
       "image"
       "audio"
     ];
+    tags = [ geminiTempPriceTag ];
   }
   {
     model = "gemini-4-carbon";
-    input = 4;
-    cache-read = 0.2;
-    output = 20;
+    input = 12;
+    cache-read = 0.6;
+    output = 60;
     vendor = "google";
     intelligence = 60;
     speed = 51;
@@ -60,12 +75,13 @@
       "image"
       "audio"
     ];
+    tags = [ geminiTempPriceTag ];
   }
   {
     model = "gemini-4-argon";
-    input = 4;
-    cache-read = 0.2;
-    output = 20;
+    input = 12;
+    cache-read = 0.6;
+    output = 60;
     vendor = "google";
     intelligence = 50;
     speed = 68;
@@ -76,6 +92,7 @@
       "image"
       "audio"
     ];
+    tags = [ geminiTempPriceTag ];
   }
 
   # DeepSeek
