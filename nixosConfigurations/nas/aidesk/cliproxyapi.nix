@@ -210,6 +210,9 @@
                   {
                     name = "gemini-4-carbon";
                   }
+                  {
+                    name = "gemini-4-neon";
+                  }
                 ];
               }
             ];
