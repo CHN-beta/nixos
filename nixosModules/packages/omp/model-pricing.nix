@@ -77,23 +77,6 @@ in
     ];
     tags = [ geminiTempPriceTag ];
   }
-  {
-    model = "gemini-4-argon";
-    input = 12;
-    cache-read = 0.6;
-    output = 60;
-    vendor = "google";
-    intelligence = 50;
-    speed = 68;
-    output-tokens-per-task = 116368;
-    zh-hint = "氩";
-    input-modalities = [
-      "text"
-      "image"
-      "audio"
-    ];
-    tags = [ geminiTempPriceTag ];
-  }
 
   # DeepSeek
   {

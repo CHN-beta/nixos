@@ -63,10 +63,6 @@
                 alias = "gemini-4-hydrogen-test";
               }
               {
-                name = "gemini-4-argon-high";
-                alias = "gemini-4-argon-test";
-              }
-              {
                 name = "gemini-4-carbon-high";
                 alias = "gemini-4-carbon-test";
               }
@@ -205,14 +201,32 @@
                     name = "gemini-4-hydrogen";
                   }
                   # {
-                  #   name = "gemini-4-argon";
-                  # }
-                  # {
                   #   name = "gemini-4-carbon";
                   # }
                   # {
                   #   name = "gemini-4-neon";
                   # }
+                ];
+              }
+              {
+                name = "openox-gemini";
+                base-url = "https://cn.openox.net";
+                priority = -2;
+                keys = [
+                  {
+                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-gemini".path;
+                  }
+                ];
+                models = [
+                  {
+                    name = "gemini-4-neon";
+                  }
+                  {
+                    name = "gemini-4-hydrogen";
+                  }
+                  {
+                    name = "gemini-4-carbon";
+                  }
                 ];
               }
             ];
@@ -321,30 +335,6 @@
                   }
                   {
                     name = "claude-sonnet-5-5";
-                  }
-                ];
-              }
-              {
-                name = "4router-gemini-api";
-                base-url = "https://4router.net/v1";
-                priority = -3;
-                keys = [
-                  {
-                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/4router-gemini-api".path;
-                  }
-                ];
-                models = [
-                  {
-                    name = "gemini-4-hydrogen";
-                  }
-                  {
-                    name = "gemini-4-argon";
-                  }
-                  {
-                    name = "gemini-4-carbon";
-                  }
-                  {
-                    name = "gemini-4-neon";
                   }
                 ];
               }
@@ -523,8 +513,7 @@
               "cliproxyapi/management" = { };
               "cliproxyapi/gemini" = { };
               "cliproxyapi/deepseek" = { };
-              "cliproxyapi/4router-gemini-api" = { };
-              "cliproxyapi/4router-gemini-agy" = { };
+              "cliproxyapi/openox-gemini" = { };
               "cliproxyapi/4router-openai" = { };
               "cliproxyapi/4router-anthropic" = { };
               "cliproxyapi/tokenplus" = { };
