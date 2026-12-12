@@ -497,6 +497,7 @@
               modelRoles = {
                 default = "cliproxyapi/gemini-4-neon:medium";
                 smol = "cliproxyapi/gemini-4-hydrogen:low";
+                judge = "cliproxyapi/gpt-6.1-terra";
               };
               defaultThinkingLevel = "medium";
               hideThinkingBlock = true;
