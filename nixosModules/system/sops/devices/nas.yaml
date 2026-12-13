@@ -148,7 +148,7 @@ hindsight:
         aihao_204: ENC[AES256_GCM,data:u2lTCBsuOCK5xtyBCfYJFQmXZeFwVfdJhgmSp2C4HQRdEJeBmZA760fRd9YalNsHQfd2Q4pOX4lsf/pFZZgEJQ==,iv:g26BRqLR8+c5Esc3J9i7zZwYiUPIYbb8MT4C2mYnDnw=,tag:mftUPikLv5EzlEhx4GAhig==,type:str]
         ff2825144_: ENC[AES256_GCM,data:x++cnt8ysm4SpzrE8P+5ugZGIKRKYs6T4qDlwz7zKTm32rPS0gTIgIlkzhBNGeJTgWY5zLtBlo95zr4vhcInXw==,iv:dMszum6v/FDVBKFnbfEvxjo0nZqrXNm/5YZol8jgU84=,tag:eYXOEiVB3kSmKuMLSGXXrQ==,type:str]
         yjj: ENC[AES256_GCM,data:bAiQK6X/iJBMx1k5GY9qOVoX2fBGvvYmk6a/v4EryBpNEfrB25I+jcCPZWGZ+zBXEXvDOFchDB5JN4hNaA6hpg==,iv:7QH1Exme/ULpAGNW+lNmGd6x/riKcBcIFZRD8GaxKR4=,tag:mDk5MxVgw6NVWSiwkTGi5A==,type:str]
-    siliconflow: ENC[AES256_GCM,data:DbCujxIHIoG1Fu6Dv7C8WhKKyzqZIpLPAuKgECMQ54eBvU+3QgSt0XRcpwV1nIKfwW+k,iv:Kqj7NcuVVzw8IRUwfcBm3YsvEG73cSjBoT/A15D8Bx0=,tag:yx6Il2zIN8Ah/um2Y8K03A==,type:str]
+    siliconflow: ENC[AES256_GCM,data:NM+1CsYSfS5G3CTxd35rtGWwhCQkdGL14D+7WQyJa5nHK6V57io1fjBXqlMzEehDc8zY,iv:+FNl6Buzuszkzdjsf1VPeaukWMwsQU1vptE4Is0IA7E=,tag:sovmUTgwSImzNLCxqlIkkg==,type:str]
     management: ENC[AES256_GCM,data:QbtFrZZwmKeafg+y0+cBqI7Mw8andLUgR5kokYfhCtUZ6knXFDAfPg+CY6rUGWfUvi3/5S/i7tnYcdJabplziQ==,iv:7ax1ywJASd1CEEuk3Md78Syt5tUOSlLsb0ADtMwB+mo=,tag:u7/ByU445EAreJaCFnznQQ==,type:str]
 omp:
     mineru: ENC[AES256_GCM,data:aKSxec0WLT/NqJAaZb+r9q9k1in4eglRx+lh5zgJYaj2RRl4u8WZFNZFkXYHG8BkzbiC,iv:gEB1zey+sO37iORyrEP7JTsfpvaVfbcsR7FlFcXdPP4=,tag:5XW/jn104rjhAzpTNLobNg==,type:str]
@@ -206,7 +206,7 @@ sops:
             5IUObwi13dbHPLE+AgZopoW3/OlqquN3Fumm8bHbDoAmCEDerKlHSw==
             -----END AGE ENCRYPTED FILE-----
           recipient: age19lhcwk37jmvn6z0v4dpdfh0k4u23f76twdjknc0p7atktf37rd7s4t4wj3
-    lastmodified: "2026-12-13T07:33:09Z"
-    mac: ENC[AES256_GCM,data:5y3OpIXaj6y1h1iiRQCwVg9MSS7pb6iQLCt0d7X36Fkg36VOY/bSsc22vzDmmoQSrGethWqrhOeRia0O1k9E31zjAo1MTioo5z/HRejB/8VrMnv4BleJqTZPP723SVb8izcckZ5RVIztxF9zuWc0lboP4pCgt43gTGYLcN3yYUA=,iv:5DULZXtglTCrq3q5ESyDyDdHkhW+XNSaLiCPdTuAB0k=,tag:izNQS+sVBw1KaiQVpnEn4g==,type:str]
+    lastmodified: "2026-12-13T08:44:42Z"
+    mac: ENC[AES256_GCM,data:worE1ccsY4tCl5FSHlcBPN7n7fuy4GJVjQNAM5xcJjBv71wGFq75Zl8v7Aj1kUWlcGUkPWjsaaWhJqMzhD+3MFswhmlMo+01zaJKR/eIhEIQJfriuiYXbG3ygH0IrHRc+sQ9tAZ4ViEHVF0uhOfMtuKdWvcXcVKXb4vvkA8fcbo=,iv:ki5Z0dIHlkQlqQ4my4Uglw/t2lGSkxMSA6NHeJyYkCg=,tag:Au2pc8/kpoL+87qbicJPLQ==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3
