@@ -269,6 +269,10 @@
                     name = "gpt-6.2-sol";
                     use-max-completion-tokens = true;
                   }
+                  {
+                    name = "gpt-6.3-astra";
+                    use-max-completion-tokens = true;
+                  }
                 ];
               }
               {

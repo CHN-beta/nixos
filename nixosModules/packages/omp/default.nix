@@ -269,12 +269,6 @@
                               contextWindow = 1048576;
                               maxTokens = 131072;
                             }
-                            // lib.optionalAttrs (pricing.model == "deepseek-v4-pro") {
-                              maxTokens = 131072;
-                            }
-                            // lib.optionalAttrs (pricing.model == "grok-4.20") {
-                              maxTokens = 131072;
-                            }
                           )
                         )
                         |> lib.listToAttrs;
