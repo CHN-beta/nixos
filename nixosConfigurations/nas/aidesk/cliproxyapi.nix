@@ -57,35 +57,8 @@
           };
           oauth = {
             auth-dir = "/var/lib/cliproxyapi/.cli-proxy-api";
-            model-alias.antigravity = [
-              {
-                name = "gemini-4-hydrogen-xhigh";
-                alias = "gemini-4-hydrogen-test";
-              }
-              {
-                name = "gemini-4-carbon-high";
-                alias = "gemini-4-carbon-test";
-              }
-              {
-                name = "gemini-4-neon-xhigh";
-                alias = "gemini-4-neon-test";
-              }
-              {
-                name = "claude-opus-4-6-thinking";
-                alias = "claude-opus-4-6-test";
-              }
-              {
-                name = "claude-opus-5-5-high";
-                alias = "claude-opus-5-5-test";
-              }
-              {
-                name = "claude-sonnet-5-5-high";
-                alias = "claude-sonnet-5-5-test";
-              }
-            ];
             providers = {
               aistudio.ws-auth = true;
-              antigravity = { };
             };
           };
           access.api-keys = lib.map (
@@ -149,18 +122,18 @@
           routing = {
             strategy = "round-robin";
             session-affinity = true;
-            session-affinity-ttl = "1h";
+            session-affinity-ttl = "15m";
             session-affinity-subagents = true;
             session-affinity-rebind-on = "quota";
             force-model-prefix = false;
             retry = {
               request-retry = 3;
-              max-retry-credentials = 1;
+              max-retry-credentials = 0;
               max-retry-interval = 30;
             };
             cooldown = {
               disable-cooling = false;
-              transient-error-cooldown-seconds = -1;
+              transient-error-cooldown-seconds = 120;
             };
           };
           credentials.concurrency = {
@@ -190,43 +163,53 @@
               {
                 name = "aistudio";
                 base-url = "https://generativelanguage.googleapis.com";
-                priority = -1;
+                priority = 0;
                 keys = [
                   {
-                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/gemini".path;
+                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/aistudio".path;
                   }
                 ];
+                models = [ { name = "gemini-4-hydrogen"; } ];
+              }
+              {
+                name = "rightcode-gemini";
+                base-url = "https://api.site";
+                priority = -1;
+                keys = [
+                  { api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/rightcode-gemini".path; }
+                ];
                 models = [
-                  {
-                    name = "gemini-4-hydrogen";
-                  }
-                  # {
-                  #   name = "gemini-4-carbon";
-                  # }
-                  # {
-                  #   name = "gemini-4-neon";
-                  # }
+                  { name = "gemini-4-hydrogen"; }
+                  { name = "gemini-4-carbon"; }
+                  { name = "gemini-4-neon"; }
+                ];
+              }
+              {
+                name = "rightcode-gemini-hq";
+                base-url = "https://api.site";
+                priority = -2;
+                keys = [
+                  { api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/rightcode-gemini-hq".path; }
+                ];
+                models = [
+                  { name = "gemini-4-hydrogen"; }
+                  { name = "gemini-4-carbon"; }
+                  { name = "gemini-4-neon"; }
                 ];
               }
               {
                 name = "openox-gemini";
                 base-url = "https://cn.openox.net";
-                priority = -2;
+                priority = -3;
                 keys = [
                   {
                     api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-gemini".path;
                   }
                 ];
                 models = [
-                  {
-                    name = "gemini-4-neon";
-                  }
-                  {
-                    name = "gemini-4-hydrogen";
-                  }
-                  {
-                    name = "gemini-4-carbon";
-                  }
+                  { name = "gemini-4-hydrogen"; }
+                  { name = "gemini-4-carbon"; }
+                  { name = "gemini-4-neon"; }
                 ];
               }
             ];
@@ -245,10 +228,6 @@
                   {
                     name = "deepseek-flash";
                   }
-                  {
-                    name = "deepseek-V4-pro";
-                    alias = "deepseek-v4-pro";
-                  }
                 ];
               }
               {
@@ -262,18 +241,6 @@
                   }
                 ];
                 models = [
-                  {
-                    name = "gpt-5.6-luna";
-                    use-max-completion-tokens = true;
-                  }
-                  {
-                    name = "gpt-5.6-terra";
-                    use-max-completion-tokens = true;
-                  }
-                  {
-                    name = "gpt-5.6-sol";
-                    use-max-completion-tokens = true;
-                  }
                   {
                     name = "gpt-6-luna";
                     use-max-completion-tokens = true;
@@ -314,28 +281,10 @@
                   }
                 ];
                 models = [
-                  {
-                    name = "claude-fable-5-2";
-                  }
-                  {
-                    name = "claude-haiku-4-5-20251001";
-                    alias = "claude-haiku-4-5";
-                  }
-                  { name = "claude-sonnet-4-6"; }
-                  { name = "claude-sonnet-5"; }
-                  { name = "claude-opus-4-6"; }
-                  { name = "claude-opus-4-7"; }
-                  { name = "claude-opus-4-8"; }
-                  { name = "claude-opus-5"; }
-                  {
-                    name = "claude-haiku-5-5";
-                  }
-                  {
-                    name = "claude-opus-5-5";
-                  }
-                  {
-                    name = "claude-sonnet-5-5";
-                  }
+                  { name = "claude-fable-5-2"; }
+                  { name = "claude-haiku-5-5"; }
+                  { name = "claude-opus-5-5"; }
+                  { name = "claude-sonnet-5-5"; }
                 ];
               }
               {
@@ -442,18 +391,6 @@
                     alias = "grok-4.7";
                   }
                   {
-                    name = "x-ai/grok-4.6";
-                    alias = "grok-4.6";
-                  }
-                  {
-                    name = "x-ai/grok-4.5";
-                    alias = "grok-4.5";
-                  }
-                  {
-                    name = "x-ai/grok-4.20";
-                    alias = "grok-4.20";
-                  }
-                  {
                     name = "meta/muse-ember";
                     alias = "muse-ember";
                   }
@@ -511,13 +448,15 @@
             )
             // {
               "cliproxyapi/management" = { };
-              "cliproxyapi/gemini" = { };
+              "cliproxyapi/aistudio" = { };
               "cliproxyapi/deepseek" = { };
               "cliproxyapi/openox-gemini" = { };
               "cliproxyapi/4router-openai" = { };
               "cliproxyapi/4router-anthropic" = { };
               "cliproxyapi/tokenplus" = { };
               "cliproxyapi/openrouter" = { };
+              "cliproxyapi/rightcode-gemini" = { };
+              "cliproxyapi/rightcode-gemini-hq" = { };
             };
           templates."cliproxyapi/postgres-dsn".content = "postgres://cliproxyapi:${
             config.nixos.system.sops.placeholder."postgresql/cliproxyapi"
