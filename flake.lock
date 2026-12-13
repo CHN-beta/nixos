@@ -3,11 +3,11 @@
     "aidesk": {
       "flake": false,
       "locked": {
-        "lastModified": 1796632235,
-        "narHash": "sha256-JhSHMsWEqdR4NG3mcO6DCrt4XHOUXK2w0EXeCjtDMyI=",
+        "lastModified": 1797154682,
+        "narHash": "sha256-8ZVGs6QDrVC5cudjmnnxY/X4GQIIXanOUyBYsOgpqKI=",
         "ref": "refs/heads/main",
-        "rev": "8a5e934ecefc591063f5aae7f3248afe144251ef",
-        "revCount": 114,
+        "rev": "b0ba87b05ec948a3617e5872e61e58012944d153",
+        "revCount": 117,
         "type": "git",
         "url": "ssh://gitea@ssh.git.chn.moe/chn/aidesk.git"
       },
@@ -1150,11 +1150,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796972555,
-        "narHash": "sha256-cJY82kqhhBHq/uQVcCo5pcgvqhNvd6kwma1FRxrq514=",
+        "lastModified": 1797154378,
+        "narHash": "sha256-5BgAjYGbcQh2msgvo1/ZyNyI1ouxkIU/v8zknG4nRCs=",
         "owner": "CHN-beta",
         "repo": "oh-my-pi",
-        "rev": "35fa56e22a41edcbb467802ceb6efbe172403de2",
+        "rev": "c325b95375d392e3d3bbe234ab746f0b1b71bb2e",
         "type": "github"
       },
       "original": {
