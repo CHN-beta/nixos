@@ -3,11 +3,11 @@
     "aidesk": {
       "flake": false,
       "locked": {
-        "lastModified": 1797154682,
-        "narHash": "sha256-8ZVGs6QDrVC5cudjmnnxY/X4GQIIXanOUyBYsOgpqKI=",
+        "lastModified": 1797219862,
+        "narHash": "sha256-vlXF65XoNoC7FQFsvlttp2bTO23/y3n2kfCY0ZWTIwA=",
         "ref": "refs/heads/main",
-        "rev": "b0ba87b05ec948a3617e5872e61e58012944d153",
-        "revCount": 117,
+        "rev": "fad9ce836a6f7eeecb8f508f69b6002f4f20ec3d",
+        "revCount": 118,
         "type": "git",
         "url": "ssh://gitea@ssh.git.chn.moe/chn/aidesk.git"
       },
@@ -1030,11 +1030,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796265434,
-        "narHash": "sha256-NzauoORWqR9y+USFdEY3Cl14ccFL+TLF41YfRwJ9mrA=",
+        "lastModified": 1797223012,
+        "narHash": "sha256-4iNibwqk8hK4ed7lBgNRinEV4rnrQ6WTJ5419uMrxKA=",
         "owner": "CHN-beta",
         "repo": "nixpkgs",
-        "rev": "0bfb90791312fb0460cb6081a3f3716ede769ba5",
+        "rev": "61aec6a3048d47f70dcb8c5a1bc7c835081e6287",
         "type": "github"
       },
       "original": {
