@@ -3,7 +3,7 @@
   config = {
     nixos = {
       system = {
-        nixpkgs.march = "skylake";
+        nixpkgs.hpcMarch = "skylake";
         network.settings = {
           static.eno2 = {
             ip = "192.168.178.2";

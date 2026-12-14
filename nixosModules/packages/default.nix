@@ -50,11 +50,11 @@
     { environment.systemPackages = [ config.nixos.packages.python ]; }
     (lib.mkIf (config.nixos.packages.vasp != null) {
       environment.systemPackages = with pkgs; [
-        localPkgs.vasp.intel
+        hpcPkgs.localPkgs.vasp.intel
         localPkgs.vasp.vtst
         localPkgs.vaspkit
-        wannier90
-        (if config.nixos.system.nixpkgs.cuda != null then localPkgs.vasp.nvidia else emptyDirectory)
+        hpcPkgs.wannier90
+        (if config.nixos.system.nixpkgs.cuda != null then hpcPkgs.localPkgs.vasp.nvidia else emptyDirectory)
         localPkgs.atomkit
         (lib.mkAfter localPkgs.atat)
       ];

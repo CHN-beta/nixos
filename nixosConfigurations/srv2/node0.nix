@@ -3,7 +3,7 @@
     nixos = {
       model.cluster.nodeType = "master";
       system = {
-        nixpkgs.march = "znver3";
+        nixpkgs.hpcMarch = "znver3";
         network.settings = {
           static = {
             enp58s0.ipv4 = {

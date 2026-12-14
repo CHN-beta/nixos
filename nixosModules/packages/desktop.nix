@@ -116,10 +116,8 @@
             kdePackages.okular
             pspp
             libreoffice
-            # last typst fixed a bug https://github.com/typst/typst/issues/7269
-            pkgsUnstable.typst
+            typst
             rnote
-            localPkgs.xinli # paperwork
             # required by ltex-plus.vscode-ltex-plus
             ltex-ls-plus
             # math, physics and chemistry
@@ -127,11 +125,11 @@
             ovito
             localPkgs.vesta
             localPkgs.v-sim
-            mpi
+            hpcPkgs.mpi
             geogebra6
             localPkgs.ufo
-            quantum-espresso
-            pkgs2311.hdfview
+            hpcPkgs.quantum-espresso
+            hdfview
             wemeet
             # media
             nur-xddxdd.svp

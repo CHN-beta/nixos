@@ -1,12 +1,7 @@
 self:
 rec {
   inherit (self.inputs.nixpkgs) lib;
-  pkgs = import self.inputs.nixpkgs (
-    self.lib.buildNixpkgsConfig {
-      march = null;
-      nixos = false;
-    }
-  );
+  pkgs = import self.inputs.nixpkgs (self.lib.buildNixpkgsConfig { });
   vaspberry = pkgs.pkgsStatic.localPkgs.vaspberry.override {
     gfortran = pkgs.pkgsStatic.gfortran;
     lapack = pkgs.pkgsStatic.openblas;
@@ -43,7 +38,10 @@ rec {
         )
         |> lib.mapAttrs (_: v: v.config.system.build.toplevel);
       inputListFile =
-        self.inputs |> builtins.attrValues |> builtins.concatStringsSep "\n" |> pkgs.writeText "input-list";
+        self.inputs
+        |> builtins.attrValues
+        |> builtins.concatStringsSep "\n"
+        |> pkgs.writeText "input-list";
     in
     (builtins.attrValues systems)
     ++ [

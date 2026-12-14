@@ -62,8 +62,8 @@
         };
         initrd.sshd = { };
         nixpkgs = {
-          march = "znver4";
-          cuda.capabilities = [ "8.9" ];
+          hpcMarch = "znver4";
+          cuda = { };
         };
         kernel = {
           patches = [ "btrfs" ];

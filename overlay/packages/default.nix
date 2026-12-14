@@ -18,13 +18,11 @@ rec {
     nvidia = pkgs.callPackage ./vasp/nvidia {
       inherit (nvhpcPackages) stdenv hdf5 mpi;
       src = self.src.vasp;
-      # Wannier90 4.x dropped the legacy libwannier (wannier_setup_/wannier_run_) API required by VASP 6.4.3.
-      wannier90 = pkgs.pkgs2605.wannier90;
+      wannier90 = pkgs.wannier90_3;
     };
     intel = pkgs.callPackage ./vasp/intel {
       src = self.src.vasp;
-      # Wannier90 4.x dropped the legacy libwannier (wannier_setup_/wannier_run_) API required by VASP 6.4.3.
-      wannier90 = pkgs.pkgs2605.wannier90;
+      wannier90 = pkgs.wannier90_3;
       inherit (oneapiPackages)
         stdenv
         mpi
@@ -43,8 +41,6 @@ rec {
       concurrencpp
       pocketfft
       ;
-    # TODO: remove when boost 190 become default
-    boost = pkgs.boost190;
     fmt = pkgs.fmt_11.overrideAttrs (prev: {
       patches = prev.patches or [ ] ++ [ ./biu/fmt.patch ];
     });

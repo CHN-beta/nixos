@@ -9,7 +9,9 @@
     # marches allowed to be compiled on this machine
     marches = lib.mkOption {
       type = lib.types.listOf lib.types.nonEmptyStr;
-      default = with config.nixos.system.nixpkgs; if march == null then [ ] else [ march ];
+      default = lib.optional (
+        config.nixos.system.nixpkgs.hpcMarch != null
+      ) config.nixos.system.nixpkgs.hpcMarch;
     };
     remote = {
       slave = lib.mkOption {
@@ -53,6 +55,8 @@
             "chn:Cc+nowW1LIpe1kyXOZmNaznFDiH1glXmpb4A+WD/DTE="
             # llm-agents
             "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+            # cuda
+            "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
           ];
           trusted-users = [ "@wheel" ];
           show-trace = true;
@@ -67,6 +71,8 @@
             "https://nixcache.chn.moe"
             # llm-agents
             "https://cache.numtide.com"
+            # cuda
+            "https://cache.nixos-cuda.org"
           ];
           build-dir = "/var/cache/nix";
           download-buffer-size = 524288000;

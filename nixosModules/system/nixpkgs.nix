@@ -4,7 +4,7 @@ inputs: {
       inherit (inputs.lib) mkOption types;
     in
     {
-      march = mkOption {
+      hpcMarch = mkOption {
         type = types.nullOr types.nonEmptyStr;
         default = null;
       };
@@ -15,14 +15,6 @@ inputs: {
               enableForAllPackages = mkOption {
                 type = types.bool;
                 default = true;
-              };
-              capabilities = mkOption {
-                type = types.nullOr (types.nonEmptyListOf types.nonEmptyStr);
-                default = null;
-              };
-              forwardCompat = mkOption {
-                type = types.nullOr types.bool;
-                default = false;
               };
             };
           }
@@ -36,10 +28,6 @@ inputs: {
               enableForAllPackages = mkOption {
                 type = types.bool;
                 default = true;
-              };
-              targets = mkOption {
-                type = types.nullOr (types.nonEmptyListOf types.nonEmptyStr);
-                default = null;
               };
             };
           }
@@ -55,7 +43,6 @@ inputs: {
       nixpkgs = inputs.self.lib.buildNixpkgsConfig (
         nixpkgs
         // {
-          nixos = true;
           inherit (inputs.config.nixos.model) arch;
         }
       );

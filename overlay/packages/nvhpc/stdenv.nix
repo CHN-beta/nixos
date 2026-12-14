@@ -4,7 +4,6 @@
   lib,
   autoPatchelfHook,
   wrapCCWith,
-  config,
   overrideCC,
   makeSetupHook,
   writeScript,
@@ -13,7 +12,7 @@
   patchelf,
   gcc,
   glibc,
-  libz,
+  zlib,
   zstd,
   flock,
   numactl,
@@ -100,7 +99,7 @@ let
     ];
     buildInputs = [
       stdenv.cc.cc.lib
-      libz
+      zlib
       zstd
       numactl
     ];
@@ -181,7 +180,9 @@ let
   };
   compilerDir = "${nvhpc}/Linux_x86_64/${src.version}/compilers";
   cudaCapability = builtins.concatStringsSep "," (
-    (builtins.map (cap: "cc${builtins.replaceStrings [ "." ] [ "" ] cap}") config.cudaCapabilities)
+    (builtins.map (
+      cap: "cc${builtins.replaceStrings [ "." ] [ "" ] cap}"
+    ) cudaPackages.flags.cudaCapabilities)
     ++ [ "cuda${src.cudaVersion}" ]
   );
   buildEnv = makeSetupHook { name = "nvhpcBuildEnv"; } (
@@ -236,9 +237,13 @@ let
       cc = nvhpc;
       extraBuildCommands = ''
         echo "-L${gcc.cc.libgcc.lib}/lib" >> $out/nix-support/cc-ldflags
-        ${lib.concatMapStringsSep "\n" (d: ''echo "-rpath ${d}" >> $out/nix-support/cc-ldflags'') runtimeLibDirs}
+        ${lib.concatMapStringsSep "\n" (
+          d: ''echo "-rpath ${d}" >> $out/nix-support/cc-ldflags''
+        ) runtimeLibDirs}
 
-        echo "-tp=${config.nvhpcArch}" >> $out/nix-support/cc-cflags-before
+        ${lib.optionalString (stdenv.hostPlatform.gcc.arch or null != null) ''
+          echo "-tp=${stdenv.hostPlatform.gcc.arch}" >> $out/nix-support/cc-cflags-before
+        ''}
         echo "-gpu=${cudaCapability}" >> $out/nix-support/cc-cflags-before
 
         echo "-noswitcherror" >> $out/nix-support/cc-cflags

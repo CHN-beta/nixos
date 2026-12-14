@@ -2,7 +2,7 @@
   stdenv,
   src,
   autoPatchelfHook,
-  libz,
+  zlib,
 }:
 stdenv.mkDerivation rec {
   name = "lsf";
@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
   dontBuild = true;
   buildInputs = [
     stdenv.cc.cc
-    libz
+    zlib
   ];
   nativeBuildInputs = [ autoPatchelfHook ];
   autoPatchelfIgnoreMissingDeps = [ "libnvidia-ml.so.1" ];

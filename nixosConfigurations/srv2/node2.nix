@@ -2,7 +2,7 @@
   config = {
     nixos = {
       system = {
-        nixpkgs.march = "icelake-server";
+        nixpkgs.hpcMarch = "icelake-server";
         network.settings = {
           static.eno8303 = {
             ip = "192.168.178.3";

@@ -3,8 +3,7 @@
   buildGoModule,
   cudaPackages,
   src,
-  config,
-  cudaCapabilities ? config.cudaCapabilities,
+  cudaCapabilities ? cudaPackages.flags.cudaCapabilities,
   autoAddDriverRunpath,
 }:
 buildGoModule {
