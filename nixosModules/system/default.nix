@@ -19,7 +19,7 @@
       # TODO: set ipfs as separate service
       # kubo = { enable = true; autoMount = true; };
       # fstrim is enabled by default, disable it
-      fstrim.enable = false;
+      fstrim.enable = lib.mkDefault false;
       upower.enable = true;
       power-profiles-daemon.enable = true;
       gvfs.enable = true;
