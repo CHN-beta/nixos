@@ -14,11 +14,7 @@
     );
     default =
       let
-        march =
-          if config.nixos.system.nixpkgs.hpcMarch != null then
-            config.nixos.system.nixpkgs.hpcMarch
-          else
-            config.nixos.system.nixpkgs.march;
+        march = config.nixos.system.nixpkgs.hpcMarch;
       in
       if march == null then
         null

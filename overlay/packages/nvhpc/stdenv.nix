@@ -4,7 +4,6 @@
   lib,
   autoPatchelfHook,
   wrapCCWith,
-  config,
   overrideCC,
   makeSetupHook,
   writeScript,
@@ -242,8 +241,8 @@ let
           d: ''echo "-rpath ${d}" >> $out/nix-support/cc-ldflags''
         ) runtimeLibDirs}
 
-        ${lib.optionalString (config.nvhpcArch or null != null) ''
-          echo "-tp=${config.nvhpcArch}" >> $out/nix-support/cc-cflags-before
+        ${lib.optionalString (stdenv.hostPlatform.gcc.arch or null != null) ''
+          echo "-tp=${stdenv.hostPlatform.gcc.arch}" >> $out/nix-support/cc-cflags-before
         ''}
         echo "-gpu=${cudaCapability}" >> $out/nix-support/cc-cflags-before
 

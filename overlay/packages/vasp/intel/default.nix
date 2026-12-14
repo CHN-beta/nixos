@@ -12,7 +12,7 @@
   prrte,
   libfabric,
   suffix ? "intel",
-  oneapiArch ? null,
+  march ? null,
 }:
 let
   vasp = stdenv.mkDerivation {
@@ -51,7 +51,7 @@ let
       NIX_LDFLAGS = "-rpath-link ${libfabric}/lib";
       OMPI_F90 = "ifx";
     }
-    // (lib.optionalAttrs (oneapiArch != null) { NIX_ONEAPI_ARCH = oneapiArch; });
+    // (lib.optionalAttrs (march != null) { NIX_CFLAGS_COMPILE = "-march=${march}"; });
   };
   wrapper = writeShellScriptBin "vasp-${suffix}" ''
     export PATH=${vasp}/bin:${mpi}/bin:${mpi.dev}/bin:${prrte}/bin:${prrte.dev}/bin''${PATH:+:$PATH}

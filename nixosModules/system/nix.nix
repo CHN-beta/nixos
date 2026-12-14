@@ -9,14 +9,9 @@
     # marches allowed to be compiled on this machine
     marches = lib.mkOption {
       type = lib.types.listOf lib.types.nonEmptyStr;
-      default =
-        with config.nixos.system.nixpkgs;
-        lib.unique (
-          lib.filter (x: x != null) [
-            march
-            hpcMarch
-          ]
-        );
+      default = lib.optional (
+        config.nixos.system.nixpkgs.hpcMarch != null
+      ) config.nixos.system.nixpkgs.hpcMarch;
     };
     remote = {
       slave = lib.mkOption {

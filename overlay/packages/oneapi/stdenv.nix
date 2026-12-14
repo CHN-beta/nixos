@@ -5,7 +5,6 @@
   stdenvNoCC,
   wrapCCWith,
   overrideCC,
-  config,
   gcc,
 }:
 let
@@ -105,11 +104,6 @@ let
         export ONEAPI_ROOT="${toolkit}"
         # ifx ignores -Wl,... flags inside @response files (breaks libtool --whole-archive and dynamic-linker).
         export NIX_CC_USE_RESPONSE_FILE=0
-        _oneapi_arch="''${NIX_ONEAPI_ARCH:-${config.oneapiArch or ""}}"
-        if [ -n "$_oneapi_arch" ]; then
-          export NIX_CFLAGS_COMPILE="''${NIX_CFLAGS_COMPILE-} -march=$_oneapi_arch"
-        fi
-        unset _oneapi_arch
         EOF
       '';
     }).overrideAttrs
@@ -121,16 +115,12 @@ let
         '';
         postFixup =
           (prev.postFixup or "")
-          +
-            lib.optionalString
-              (config.oneapiArch or null != null && stdenv.hostPlatform.gcc.arch or null != null)
-              ''
-                if [ -f $out/nix-support/add-local-cc-cflags-before.sh ]; then
-                  substituteInPlace $out/nix-support/add-local-cc-cflags-before.sh \
-                    --replace-quiet "'${"-march=${stdenv.hostPlatform.gcc.arch}"}'" "'-march=${config.oneapiArch}'" \
-                    --replace-quiet "'${"-mtune=${stdenv.hostPlatform.gcc.tune or ""}"}'" ""
-                fi
-              '';
+          + lib.optionalString (stdenv.hostPlatform.gcc.tune or null != null) ''
+            if [ -f $out/nix-support/add-local-cc-cflags-before.sh ]; then
+              substituteInPlace $out/nix-support/add-local-cc-cflags-before.sh \
+                --replace-quiet "'${"-mtune=${stdenv.hostPlatform.gcc.tune}"}'" ""
+            fi
+          '';
       });
 in
 overrideCC stdenv wrapper

@@ -1,8 +1,7 @@
 self: rec {
   pkgs = import self.inputs.nixpkgs (
     self.lib.buildNixpkgsConfig {
-      march = "haswell";
-      nixos = false;
+      hpcMarch = "haswell";
       isKernel310 = true;
     }
   );
@@ -42,7 +41,7 @@ self: rec {
           march:
           pkgs.localPkgs.vasp.intel.override (prev: {
             suffix = march;
-            oneapiArch = march;
+            inherit march;
           });
       in
       builtins.map buildVaspFor (
@@ -78,7 +77,7 @@ self: rec {
       dataDir = "/data/gpfs01/jykang/linwei/chn/software/hpcstat/var/lib/hpcstat";
     };
   cp2k = pkgs.writeShellScriptBin "cp2k" ''
-    export PATH="${pkgs.mpi}/bin:${pkgs.cp2k}/bin:$PATH"
+    export PATH="${pkgs.hpcPkgs.mpi}/bin:${pkgs.hpcPkgs.cp2k}/bin:$PATH"
     exec "$@"
   '';
 
@@ -109,7 +108,7 @@ self: rec {
       chn-bsub
       potcar
       localPkgs.vasp.vtst
-      wannier90
+      hpcPkgs.wannier90
       python
       hpcstat
       cp2k

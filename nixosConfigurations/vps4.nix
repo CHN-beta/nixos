@@ -17,7 +17,6 @@
             mapper = "root";
             ssd = true;
           };
-          nixpkgs.march = "x86-64-v3";
         };
         grub.installDevice = "/dev/disk/by-path/pci-0000:00:04.0";
         initrd.sshd = { };

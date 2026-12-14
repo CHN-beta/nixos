@@ -1,9 +1,6 @@
 { inputs, buildNixpkgsConfig, ... }:
 let
-  pkgs = import inputs.nixpkgs (buildNixpkgsConfig {
-    march = null;
-    nixos = false;
-  });
+  pkgs = import inputs.nixpkgs (buildNixpkgsConfig { });
   lumericalLicenseManager =
     let
       ip = "${pkgs.iproute2}/bin/ip";

@@ -4,10 +4,6 @@ inputs: {
       inherit (inputs.lib) mkOption types;
     in
     {
-      march = mkOption {
-        type = types.nullOr types.nonEmptyStr;
-        default = null;
-      };
       hpcMarch = mkOption {
         type = types.nullOr types.nonEmptyStr;
         default = null;
@@ -47,7 +43,6 @@ inputs: {
       nixpkgs = inputs.self.lib.buildNixpkgsConfig (
         nixpkgs
         // {
-          nixos = true;
           inherit (inputs.config.nixos.model) arch;
         }
       );

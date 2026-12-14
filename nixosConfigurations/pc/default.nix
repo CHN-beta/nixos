@@ -46,7 +46,6 @@
           "icelake-server"
         ];
         nixpkgs = {
-          march = "x86-64-v3";
           hpcMarch = "znver5";
           rocm = { };
         };

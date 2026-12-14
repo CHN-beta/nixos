@@ -1,19 +1,6 @@
-# nixpkgsConfig = { march, hpcMarch, cuda, nixos, arch, rocm, isKernel310 };
+# nixpkgsConfig = { hpcMarch, cuda, arch, rocm, isKernel310 };
 lib: self: nixpkgsConfig:
 let
-  platformConfig =
-    if nixpkgsConfig.march or null == null then
-      { system = "${nixpkgsConfig.arch or "x86_64"}-linux"; }
-    else
-      {
-        ${if nixpkgsConfig.nixos then "hostPlatform" else "localSystem"} = {
-          system = "${nixpkgsConfig.arch or "x86_64"}-linux";
-          gcc = {
-            arch = nixpkgsConfig.march;
-            tune = if lib.hasPrefix "x86-64-v" nixpkgsConfig.march then "generic" else nixpkgsConfig.march;
-          };
-        };
-      };
   cudaConfig = lib.optionalAttrs (nixpkgsConfig.cuda or null != null) (
     lib.optionalAttrs (nixpkgsConfig.cuda.enableForAllPackages or true) { cudaSupport = true; }
   );
@@ -77,76 +64,74 @@ let
       ];
     });
   };
-  mkMarchFixOverlay =
-    enable: final: prev:
-    lib.optionalAttrs enable {
-      gsl = prev.gsl.overrideAttrs (old: {
-        env = (old.env or { }) // {
-          NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -ffp-contract=off";
-        };
-      });
-      libjpeg_turbo = prev.libjpeg_turbo.overrideAttrs (old: {
-        env = (old.env or { }) // {
-          NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -ffp-contract=off";
-        };
-      });
-      c-blosc = prev.c-blosc.overrideAttrs (old: {
-        env = (old.env or { }) // {
-          NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
-        };
-      });
-      c-blosc2 = prev.c-blosc2.overrideAttrs (old: {
-        env = (old.env or { }) // {
-          NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
-        };
-      });
-      ada = prev.ada.overrideAttrs (old: {
-        env = (old.env or { }) // {
-          NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
-        };
-      });
-      zopfli = prev.zopfli.override { stdenv = final.genericPkgs.stdenv; };
-      simde = prev.simde.override { stdenv = final.genericPkgs.stdenv; };
-      embree = prev.embree.override { stdenv = final.genericPkgs.stdenv; };
-      deno = final.genericPkgs.deno;
-      bazel_9 = prev.bazel_9.overrideAttrs (old: {
-        installPhase = (old.installPhase or "") + ''
-          grep -oE "$NIX_STORE/[^\"]*-system\.bazelrc" src/main/cpp/option_processor.cc >> $out/nix-support/depends
-        '';
-      });
-      gdal = prev.gdal.overrideAttrs (old: {
-        disabledTests = old.disabledTests or [ ] ++ [ "test_transformer_tps_precision" ];
-      });
-      rapidjson = prev.rapidjson.overrideAttrs { doCheck = false; };
-      xen = prev.xen.overrideAttrs (old: {
-        patches = old.patches or [ ] ++ [ ./xen.patch ];
-      });
-      lib2geom = prev.lib2geom.overrideAttrs { doCheck = false; };
-      pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
-        (pyFinal: pyPrev: {
-          numcodecs = pyPrev.numcodecs.overridePythonAttrs (old: {
-            env = (old.env or { }) // {
-              NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
-            };
-          });
-          picosvg = pyPrev.picosvg.overridePythonAttrs { doCheck = false; };
-          scipy = pyPrev.scipy.overridePythonAttrs (old: {
-            env = (old.env or { }) // {
-              NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -ffp-contract=off";
-            };
-          });
-          afdko = pyPrev.afdko.overridePythonAttrs (old: {
-            disabledTests = old.disabledTests or [ ] ++ [ "test_overlap_removal" ];
-          });
-          dscribe = pyPrev.dscribe.overridePythonAttrs (old: {
-            disabledTests = old.disabledTests or [ ] ++ [ "test_cell_list" ];
-          });
-          torchaudio = pyPrev.torchaudio.overridePythonAttrs (old: {
-            disabledTests = old.disabledTests or [ ] ++ [ "test_batch_pitch_shift" ];
-          });
-        })
-      ];
-    };
+  marchFixOverlay = final: prev: {
+    gsl = prev.gsl.overrideAttrs (old: {
+      env = (old.env or { }) // {
+        NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -ffp-contract=off";
+      };
+    });
+    libjpeg_turbo = prev.libjpeg_turbo.overrideAttrs (old: {
+      env = (old.env or { }) // {
+        NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -ffp-contract=off";
+      };
+    });
+    c-blosc = prev.c-blosc.overrideAttrs (old: {
+      env = (old.env or { }) // {
+        NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
+      };
+    });
+    c-blosc2 = prev.c-blosc2.overrideAttrs (old: {
+      env = (old.env or { }) // {
+        NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
+      };
+    });
+    ada = prev.ada.overrideAttrs (old: {
+      env = (old.env or { }) // {
+        NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
+      };
+    });
+    zopfli = prev.zopfli.override { stdenv = final.genericPkgs.stdenv; };
+    simde = prev.simde.override { stdenv = final.genericPkgs.stdenv; };
+    embree = prev.embree.override { stdenv = final.genericPkgs.stdenv; };
+    deno = final.genericPkgs.deno;
+    bazel_9 = prev.bazel_9.overrideAttrs (old: {
+      installPhase = (old.installPhase or "") + ''
+        grep -oE "$NIX_STORE/[^\"]*-system\.bazelrc" src/main/cpp/option_processor.cc >> $out/nix-support/depends
+      '';
+    });
+    gdal = prev.gdal.overrideAttrs (old: {
+      disabledTests = old.disabledTests or [ ] ++ [ "test_transformer_tps_precision" ];
+    });
+    rapidjson = prev.rapidjson.overrideAttrs { doCheck = false; };
+    xen = prev.xen.overrideAttrs (old: {
+      patches = old.patches or [ ] ++ [ ./xen.patch ];
+    });
+    lib2geom = prev.lib2geom.overrideAttrs { doCheck = false; };
+    pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
+      (pyFinal: pyPrev: {
+        numcodecs = pyPrev.numcodecs.overridePythonAttrs (old: {
+          env = (old.env or { }) // {
+            NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -mno-avx512f";
+          };
+        });
+        picosvg = pyPrev.picosvg.overridePythonAttrs { doCheck = false; };
+        scipy = pyPrev.scipy.overridePythonAttrs (old: {
+          env = (old.env or { }) // {
+            NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -ffp-contract=off";
+          };
+        });
+        afdko = pyPrev.afdko.overridePythonAttrs (old: {
+          disabledTests = old.disabledTests or [ ] ++ [ "test_overlap_removal" ];
+        });
+        dscribe = pyPrev.dscribe.overridePythonAttrs (old: {
+          disabledTests = old.disabledTests or [ ] ++ [ "test_cell_list" ];
+        });
+        torchaudio = pyPrev.torchaudio.overridePythonAttrs (old: {
+          disabledTests = old.disabledTests or [ ] ++ [ "test_batch_pitch_shift" ];
+        });
+      })
+    ];
+  };
   hpcOverlay = final: prev: {
     hpcPkgs =
       if nixpkgsConfig.hpcMarch or null == null then
@@ -163,33 +148,17 @@ let
           };
           inherit config;
           overlays = [
+            (_: _: { inherit (final) pkgs2411 pkgs2605 pkgsUnstable; })
             self.overlays.default
             rocmOverlay
             (genericOverlay self.inputs.nixpkgs)
             hpcPatchOverlay
-            (mkMarchFixOverlay true)
+            marchFixOverlay
           ]
           ++ lib.optionals (nixpkgsConfig.isKernel310 or false) overlays.kernel310Fix;
         };
   };
-  config =
-    cudaConfig
-    // rocmConfig
-    // genericConfig
-    // (lib.optionalAttrs
-      (nixpkgsConfig.hpcMarch or null != null || nixpkgsConfig.march or null != null)
-      {
-        oneapiArch =
-          let
-            match.znver5 = "znver4";
-            arch =
-              if nixpkgsConfig.hpcMarch or null != null then nixpkgsConfig.hpcMarch else nixpkgsConfig.march;
-          in
-          match.${arch} or arch;
-        nvhpcArch =
-          if nixpkgsConfig.hpcMarch or null != null then nixpkgsConfig.hpcMarch else nixpkgsConfig.march;
-      }
-    );
+  config = cudaConfig // rocmConfig // genericConfig;
   overlays = {
     addon = [
       # nur-xddxdd use prev unconditionally
@@ -229,32 +198,8 @@ let
       (
         final: prev:
         let
-          marchFilter =
-            version:
-            # old version of nixpkgs does not recognize znver5, use znver4 instead
-            lib.optionalAttrs (lib.versionOlder version "25.05") { znver5 = "znver4"; };
           source = {
-            pkgs2411 = {
-              source = "nixpkgs-2411";
-              overlays = [
-                (
-                  final: prev:
-                  lib.optionalAttrs (nixpkgsConfig.march or null != null) {
-                    pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
-                      (final: prev: {
-                        sphinx = prev.sphinx.overridePythonAttrs (prev: {
-                          disabledTests = prev.disabledTests or [ ] ++ [ "test_xml_warnings" ];
-                        });
-                        # somehow run out of memory
-                        cryptography = prev.cryptography.overridePythonAttrs (prev: {
-                          disabledTestPaths = prev.disabledTestPaths or [ ] ++ [ "tests/hazmat/primitives/test_argon2.py" ];
-                        });
-                      })
-                    ];
-                  }
-                )
-              ];
-            };
+            pkgs2411 = "nixpkgs-2411";
             pkgs2605 = "nixpkgs-2605";
             pkgsUnstable = {
               source = "nixpkgs-unstable";
@@ -270,8 +215,7 @@ let
                     })
                   ];
                 })
-              ]
-              ++ overlays.marchFix;
+              ];
             };
           };
           packages =
@@ -280,20 +224,7 @@ let
               flakeSource = self.inputs.${source.${name}.source or source.${name}};
             in
             import flakeSource {
-              localSystem =
-                if nixpkgsConfig.march or null == null then
-                  { system = "${nixpkgsConfig.arch or "x86_64"}-linux"; }
-                else
-                  let
-                    filteredMarch = (marchFilter flakeSource.lib.version).${nixpkgsConfig.march} or nixpkgsConfig.march;
-                  in
-                  {
-                    system = "${nixpkgsConfig.arch or "x86_64"}-linux";
-                    gcc = {
-                      arch = filteredMarch;
-                      tune = filteredMarch;
-                    };
-                  };
+              system = "${nixpkgsConfig.arch or "x86_64"}-linux";
               inherit config;
               overlays = (source.${name}.overlays or [ ]) ++ [
                 rocmOverlay
@@ -379,7 +310,6 @@ let
         });
       })
     ];
-    marchFix = [ (mkMarchFixOverlay (nixpkgsConfig.march or null != null)) ];
     kernel310Fix = [
       (
         final: prev:
@@ -460,8 +390,8 @@ let
     ];
   };
 in
-platformConfig
-// {
+{
+  system = "${nixpkgsConfig.arch or "x86_64"}-linux";
   inherit config;
   overlays = builtins.concatLists (builtins.attrValues overlays);
 }
