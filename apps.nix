@@ -59,7 +59,7 @@ let
   push-cache = pkgs.writeShellScript "push-cache" ''
     sqlite3 /nix/var/nix/db/db.sqlite \
       "SELECT path FROM ValidPaths WHERE id NOT IN (SELECT reference FROM Refs WHERE referrer != reference);" \
-      | xargs -r -d '\n' -n 5 niks3 push \
+      | xargs -r -d '\n' -n 10 niks3 push \
           --server-url https://nixcache.chn.moe \
           --auth-token-path /run/secrets/niks3/token \
           "$@"
