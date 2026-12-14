@@ -21,17 +21,7 @@ let
       });
     };
   allowInsecurePredicate =
-    p:
-    if
-      builtins.elem (lib.getName p) [
-        "olm"
-        "firefox-esr-140-bin-unwrapped"
-        "pypdf2"
-      ]
-    then
-      true
-    else
-      lib.warn "Allowing insecure package ${p.name or "${p.pname}-${p.version}"}" true;
+    p: lib.warn "Allowing insecure package ${p.name or "${p.pname}-${p.version}"}" true;
   genericConfig = {
     inherit allowInsecurePredicate;
     allowUnfree = true;
