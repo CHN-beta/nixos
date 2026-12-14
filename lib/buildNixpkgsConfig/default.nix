@@ -251,9 +251,6 @@ let
           patches = prev.patches or [ ] ++ [ ./libvirt.patch ];
         });
         tailscale = prev.tailscale.override { iptables = final.nftables; };
-        root = prev.root.overrideAttrs (prev: {
-          cmakeFlags = prev.cmakeFlags ++ [ "-DCMAKE_CXX_STANDARD=23" ];
-        });
         chromium = prev.chromium.override (prev: {
           commandLineArgs = prev.commandLineArgs or "" + " --disable-features=GlobalShortcutsPortal";
         });
@@ -274,31 +271,6 @@ let
         btop = prev.btop.overrideAttrs (prev: {
           patches = prev.patches or [ ] ++ [ ./btop.patch ];
         });
-        pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
-          (final: prev: {
-            # make buildProxy works
-            mitmproxy = prev.mitmproxy.overridePythonAttrs (prev: {
-              dependencies = prev.dependencies or [ ] ++ [ final.httpx ];
-            });
-            filelock = prev.filelock.overridePythonAttrs (prev: {
-              disabledTests = prev.disabledTests or [ ] ++ [
-                "test_strict_soft_doorway_preserves_every_claim_cleanup_error"
-              ];
-            });
-            nglview = prev.nglview.overridePythonAttrs (old: {
-              disabledTests = old.disabledTests or [ ] ++ [
-                "test_make_sure_versions_matched"
-              ];
-            });
-            pymatgen-core = prev.pymatgen-core.overridePythonAttrs (old: {
-              disabledTests = old.disabledTests or [ ] ++ [
-                "test_grid_size_from_struct"
-                "test_visualization_directionality_criterion"
-                "test_compute_directionality_quality_criterion"
-              ];
-            });
-          })
-        ];
         niri = prev.niri.overrideAttrs (prev: {
           patches = prev.patches or [ ] ++ [
             ./niri/support-shm-sharing.patch
