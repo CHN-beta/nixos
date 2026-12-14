@@ -184,7 +184,6 @@ rec {
       modelCatalogJson = pkgs.callPackage "${self}/nixosModules/packages/omp/model-catalog.nix" { };
     };
     backend = pkgs.callPackage "${self.inputs.aidesk}/backend" { };
-    stt = pkgs.callPackage "${self.inputs.aidesk}/stt" { };
     mount-wizard = pkgs.callPackage "${self.inputs.aidesk}/mount-wizard" {
       pkgs = pkgs // {
         fetchurl =

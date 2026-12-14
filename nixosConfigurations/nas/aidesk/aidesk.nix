@@ -67,17 +67,37 @@ in
           )
       );
     };
-    system.sops.secrets =
-      users
-      |> lib.map (
-        user:
-        lib.nameValuePair "${user}/ssh" {
-          group = user;
-          owner = user;
-          mode = "0400";
-        }
-      )
-      |> lib.listToAttrs;
+    system.sops = {
+      secrets =
+        users
+        |> lib.map (
+          user:
+          lib.nameValuePair "${user}/ssh" {
+            group = user;
+            owner = user;
+            mode = "0400";
+          }
+        )
+        |> lib.listToAttrs;
+      templates =
+        users
+        |> lib.map (
+          user:
+          lib.nameValuePair "aidesk/${user}.yaml" {
+            owner = user;
+            mode = "0400";
+            content =
+              {
+                socket = "/run/aidesk-${user}/aidesk.sock";
+                omp_bin = lib.getExe config.home-manager.users.${user}.programs.omp.package;
+                cliproxyapi_key = config.nixos.system.sops.placeholder."cliproxyapi/keys/${user}";
+                hindsight_key = config.nixos.system.sops.placeholder."hindsight/keys/${user}";
+              }
+              |> lib.generators.toYAML { };
+          }
+        )
+        |> lib.listToAttrs;
+    };
   };
   users.users = lib.genAttrs users (user: {
     hashedPassword = lib.mkDefault "*";
@@ -119,7 +139,7 @@ in
             proxy_set_header Remote-Name $authelia_name;
             proxy_set_header Remote-Email $authelia_email;
           '';
-          "= /api/ping".extraConfig = ''
+          "= /ping".extraConfig = ''
             auth_request off;
             add_header Access-Control-Allow-Origin "https://aidesk.chn.moe" always;
             add_header Access-Control-Allow-Credentials "true" always;
@@ -210,87 +230,65 @@ in
       chain local_allowlist {
         # The host uses CoreDNS on 127.0.0.1; no LAN DNS exception is needed.
         udp dport { 53, 8443, 32768-60999 } accept
-        tcp dport { 22, 53, 80, 443, 3000, 4173, 5173, 8443, 8788, 32768-60999 } accept
+        tcp dport { 22, 53, 80, 443, 3000, 4173, 5173, 8443, 32768-60999 } accept
         reject with icmpx type admin-prohibited
       }
     '';
   };
-  systemd.services =
-    let
-      mkService = user: {
-        description = "AIDesk backend for ${user}";
-        after = [
-          "network.target"
-          "user@${toString config.users.users.${user}.uid}.service"
-        ];
-        wantedBy = [ "multi-user.target" ];
-        environment = {
-          HOME = "/home/${user}";
-          PATH = "/etc/profiles/per-user/${user}/bin:/run/current-system/sw/bin";
-          AIDESK_OMP_BIN = "/etc/profiles/per-user/${user}/bin/omp";
-          PI_CODING_AGENT_DIR = "/home/${user}/.omp/agent";
-          XDG_RUNTIME_DIR = "/run/user/${toString config.users.users.${user}.uid}";
-          DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/user/${toString config.users.users.${user}.uid}/bus";
-        };
-        serviceConfig = {
-          Type = "simple";
-          User = user;
-          # the backend chmods its socket to 0660, so both the socket and the
-          # RuntimeDirectory (0750) belong to the nginx group and only nginx can
-          # connect; the service keeps the user's own uid for everything else
-          Group = config.services.nginx.group;
-          WorkingDirectory = "/home/${user}";
-          ExecStart = "${pkgs.localPkgs.aidesk.backend}/bin/aidesk-backend --socket /run/aidesk-${user}/aidesk.sock";
-          RuntimeDirectory = "aidesk-${user}";
-          RuntimeDirectoryMode = "2750";
-          RuntimeDirectoryPreserve = "yes";
-          # PrivateDevices still provides the PTYs used by the web terminal.
-          PrivateDevices = true;
-          ProtectKernelTunables = true;
-          ProtectKernelModules = true;
-          ProtectKernelLogs = true;
-          ProtectControlGroups = true;
-          ProtectProc = "invisible";
-          NoNewPrivileges = true;
-          RestrictSUIDSGID = true;
-          Restart = "on-failure";
-          RestartSec = 5;
-          # The backend shuts down by closing the stdin of its omp children and
-          # waiting for them to flush and exit on their own. The default
-          # "control-group" would SIGTERM those children at the same instant as
-          # the backend, so it could neither wait for them nor tell whether they
-          # finished. "mixed" signals only ExecStart, and whatever is still in the
-          # cgroup after TimeoutStopSec is then killed, so nothing is orphaned.
-          KillMode = "mixed";
-          TimeoutStopSec = 15;
-        };
-        enableDefaultPath = false;
+  systemd.services = lib.genAttrs' users (
+    user:
+    lib.nameValuePair "aidesk-${user}" {
+      description = "AIDesk backend for ${user}";
+      after = [
+        "network.target"
+        "user@${toString config.users.users.${user}.uid}.service"
+      ];
+      wantedBy = [ "multi-user.target" ];
+      restartTriggers = [ config.nixos.system.sops.templates."aidesk/${user}.yaml".content ];
+      environment = {
+        HOME = "/home/${user}";
+        PATH = "/etc/profiles/per-user/${user}/bin:/run/current-system/sw/bin";
+        PI_CODING_AGENT_DIR = "/home/${user}/.omp/agent";
+        XDG_RUNTIME_DIR = "/run/user/${toString config.users.users.${user}.uid}";
+        DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/user/${toString config.users.users.${user}.uid}/bus";
       };
-    in
-    lib.genAttrs' users (user: lib.nameValuePair "aidesk-${user}" (mkService user))
-    // {
-      aidesk-stt = {
-        description = "AIDesk speech transcription and editing";
-        after = [ "network.target" ];
-        wantedBy = [ "multi-user.target" ];
-        serviceConfig = {
-          Type = "simple";
-          DynamicUser = true;
-          ExecStart = "${lib.getExe pkgs.localPkgs.aidesk.stt} --api-key-file %d/siliconflow";
-          LoadCredential = "siliconflow:${config.nixos.system.sops.secrets."hindsight/siliconflow".path}";
-          PrivateDevices = true;
-          ProtectKernelTunables = true;
-          ProtectKernelModules = true;
-          ProtectKernelLogs = true;
-          ProtectControlGroups = true;
-          ProtectProc = "invisible";
-          NoNewPrivileges = true;
-          RestrictSUIDSGID = true;
-          Restart = "on-failure";
-          RestartSec = 5;
-        };
+      serviceConfig = {
+        Type = "simple";
+        User = user;
+        # the backend chmods its socket to 0660, so both the socket and the
+        # RuntimeDirectory (0750) belong to the nginx group and only nginx can
+        # connect; the service keeps the user's own uid for everything else
+        Group = config.services.nginx.group;
+        WorkingDirectory = "/home/${user}";
+        ExecStart = "${pkgs.localPkgs.aidesk.backend}/bin/aidesk-backend --config ${
+          config.nixos.system.sops.templates."aidesk/${user}.yaml".path
+        }";
+        RuntimeDirectory = "aidesk-${user}";
+        RuntimeDirectoryMode = "2750";
+        RuntimeDirectoryPreserve = "yes";
+        # PrivateDevices still provides the PTYs used by the web terminal.
+        PrivateDevices = true;
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectKernelLogs = true;
+        ProtectControlGroups = true;
+        ProtectProc = "invisible";
+        NoNewPrivileges = true;
+        RestrictSUIDSGID = true;
+        Restart = "on-failure";
+        RestartSec = 5;
+        # The backend shuts down by closing the stdin of its omp children and
+        # waiting for them to flush and exit on their own. The default
+        # "control-group" would SIGTERM those children at the same instant as
+        # the backend, so it could neither wait for them nor tell whether they
+        # finished. "mixed" signals only ExecStart, and whatever is still in the
+        # cgroup after TimeoutStopSec is then killed, so nothing is orphaned.
+        KillMode = "mixed";
+        TimeoutStopSec = 15;
       };
-    };
+      enableDefaultPath = false;
+    }
+  );
   nix.registry.aidesk.flake = self.inputs.aidesk;
   environment.etc."aidesk".source = self.inputs.aidesk.outPath;
 }
