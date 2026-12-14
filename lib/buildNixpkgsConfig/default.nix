@@ -10,16 +10,6 @@ let
   rocmOverlay =
     final: prev:
     lib.optionalAttrs (nixpkgsConfig.rocm or null != null) {
-      # magma does not support gfx115x yet; disable MAGMA in torch under ROCm
-      pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
-        (pyFinal: pyPrev: {
-          torch = (pyPrev.torch.override { effectiveMagma = null; }).overridePythonAttrs (old: {
-            env = (old.env or { }) // {
-              USE_MAGMA = "0";
-            };
-          });
-        })
-      ];
       spfft = prev.spfft.overrideAttrs (old: {
         nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.rocmPackages.clr ];
       });
