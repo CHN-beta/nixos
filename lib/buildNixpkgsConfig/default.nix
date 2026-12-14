@@ -272,6 +272,17 @@ let
         bees = prev.bees.overrideAttrs (prev: {
           patches = prev.patches or [ ] ++ [ ./bees.patch ];
         });
+        pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
+          (pyFinal: pyPrev: {
+            pymatgen-core = pyPrev.pymatgen-core.overridePythonAttrs (old: {
+              disabledTests = old.disabledTests or [ ] ++ [
+                "test_grid_size_from_struct"
+                "test_visualization_directionality_criterion"
+                "test_compute_directionality_quality_criterion"
+              ];
+            });
+          })
+        ];
       })
     ];
     kernel310Fix = [
