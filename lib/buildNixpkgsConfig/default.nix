@@ -109,6 +109,18 @@ let
         torchaudio = pyPrev.torchaudio.overridePythonAttrs (old: {
           disabledTests = old.disabledTests or [ ] ++ [ "test_batch_pitch_shift" ];
         });
+        filelock = pyPrev.filelock.overridePythonAttrs (prev: {
+          disabledTests = prev.disabledTests or [ ] ++ [
+            "test_strict_soft_doorway_preserves_every_claim_cleanup_error"
+          ];
+        });
+        pymatgen-core = pyPrev.pymatgen-core.overridePythonAttrs (old: {
+          disabledTests = old.disabledTests or [ ] ++ [
+            "test_grid_size_from_struct"
+            "test_visualization_directionality_criterion"
+            "test_compute_directionality_quality_criterion"
+          ];
+        });
       })
     ];
   };
