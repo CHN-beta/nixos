@@ -85,6 +85,16 @@
                 "=404"
               ];
             };
+            "= /model-catalog.json".static = {
+              root = "${pkgs.localPkgs.aidesk.model-catalog}";
+              tryFiles = [
+                "$uri"
+                "=404"
+              ];
+              extraConfig = ''
+                add_header Cache-Control "no-cache";
+              '';
+            };
           };
         };
         coturn = { };

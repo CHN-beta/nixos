@@ -1,6 +1,8 @@
 { lib, pkgs, ... }:
-pkgs.writeText "model-catalog.json" (
+pkgs.writeTextDir "model-catalog.json" (
   builtins.toJSON {
+    schemaVersion = 2;
+    inherit (import ./model-defaults.nix) defaultModel;
     vendors = {
       google = {
         en = "Google";
@@ -73,10 +75,52 @@ pkgs.writeText "model-catalog.json" (
         order = 14;
       };
     };
-    models = lib.listToAttrs (
-      lib.imap0 (
-        order: pricing: lib.nameValuePair "cliproxyapi/${pricing.model}" (pricing // { inherit order; })
-      ) (import ./model-pricing.nix)
-    );
+    models =
+      import ./model-pricing.nix
+      |> lib.imap0 (
+        order: pricing:
+        let
+          provider = pricing.provider or "cliproxyapi";
+          reasoning = pricing.reasoning or false;
+          thinking = pricing.thinking or { };
+        in
+        lib.nameValuePair "${provider}/${pricing.model}" (
+          builtins.removeAttrs pricing [
+            "omp-override"
+            "context-window"
+            "max-tokens"
+            "thinking"
+            "thinking-level-map"
+            "supports-fast-mode"
+            "provider"
+          ]
+          // {
+            inherit provider order reasoning;
+            id = pricing.model;
+            name = pricing.name or pricing.model;
+            thinkingLevels =
+              if !reasoning then
+                [ "off" ]
+              else
+                [ "auto" ]
+                ++ lib.optional (
+                  !(thinking.requires-effort or false) || (thinking.suppress-when-off or false)
+                ) "off"
+                ++ (thinking.efforts or [ ]);
+            supportsFastMode = pricing.supports-fast-mode or false;
+            input-modalities = pricing.input-modalities or [ "text" ];
+          }
+          // lib.optionalAttrs (pricing ? context-window) {
+            contextWindow = pricing.context-window;
+          }
+          // lib.optionalAttrs (pricing ? max-tokens) {
+            maxTokens = pricing.max-tokens;
+          }
+          // lib.optionalAttrs (pricing ? thinking-level-map) {
+            thinkingLevelMap = pricing.thinking-level-map;
+          }
+        )
+      )
+      |> lib.listToAttrs;
   }
 )

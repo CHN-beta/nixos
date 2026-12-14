@@ -62,6 +62,7 @@
   config =
     let
       inherit (config.nixos.packages) omp;
+      inherit (import ./model-defaults.nix) defaultModel;
       ompUsers = lib.unique omp.users;
       hasSecret = keyPath: lib.elem keyPath config.nixos.system.sops.availableKeys;
       isOwner = user: lib.elem user omp.ownerUsers;
@@ -174,101 +175,29 @@
                             // lib.optionalAttrs (pricing.vendor == "anthropic") {
                               api = "anthropic-messages";
                             }
-                            # The public Seed 2.1 Pro alias is absent from OMP's bundled reference index.
-                            // lib.optionalAttrs (pricing.model == "doubao-seed-2-1-pro") {
-                              name = "Doubao-Seed-2.1-pro";
-                              reasoning = true;
-                              input = [
-                                "text"
-                                "image"
-                              ];
-                              contextWindow = 256000;
-                              maxTokens = 128000;
-                              thinking = {
-                                mode = "effort";
-                                efforts = [
-                                  "minimal"
-                                  "low"
-                                  "medium"
-                                  "high"
-                                  "xhigh"
-                                ];
-                              };
-                            }
-                            // lib.optionalAttrs (pricing.model == "minimax-m4") {
-                              name = "MiniMax M4";
-                              reasoning = true;
-                              input = [
-                                "text"
-                                "image"
-                              ];
-                              contextWindow = 1048576;
-                              maxTokens = 131072;
-                              thinking = {
-                                mode = "effort";
-                                efforts = [
-                                  "low"
-                                  "medium"
-                                  "high"
-                                ];
-                              };
-                            }
-                            // lib.optionalAttrs (pricing.model == "step-5") {
-                              name = "Step 5";
-                              reasoning = true;
-                              input = [
-                                "text"
-                                "image"
-                              ];
-                              contextWindow = 1048576;
-                              maxTokens = 131072;
-                              thinking = {
-                                mode = "effort";
-                                efforts = [
-                                  "low"
-                                  "medium"
-                                  "high"
-                                ];
-                              };
-                            }
-                            // lib.optionalAttrs (pricing.model == "qwen4-35b-a3b") {
-                              name = "Qwen4 35B A3B";
-                              reasoning = true;
-                              input = [
-                                "text"
-                                "image"
-                              ];
-                              contextWindow = 1048576;
-                              maxTokens = 131072;
-                              thinking = {
-                                mode = "effort";
-                                efforts = [
-                                  "low"
-                                  "medium"
-                                  "high"
-                                ];
-                              };
-                            }
-                            // lib.optionalAttrs (pricing.model == "hy4-flash") {
-                              name = "HY4 Flash";
-                              reasoning = true;
-                              input = [
-                                "text"
-                                "image"
-                              ];
-                              contextWindow = 1048576;
-                              maxTokens = 65536;
-                            }
-                            // lib.optionalAttrs (pricing.model == "muse-ember") {
-                              name = "Muse Ember";
-                              reasoning = true;
-                              input = [
-                                "text"
-                                "image"
-                              ];
-                              contextWindow = 1048576;
-                              maxTokens = 131072;
-                            }
+                            // lib.optionalAttrs (pricing.omp-override or false) (
+                              {
+                                name = pricing.name or pricing.model;
+                                reasoning = pricing.reasoning or false;
+                              }
+                              // lib.optionalAttrs (pricing ? context-window) {
+                                contextWindow = pricing.context-window;
+                              }
+                              // lib.optionalAttrs (pricing ? max-tokens) {
+                                maxTokens = pricing.max-tokens;
+                              }
+                              // lib.optionalAttrs (pricing ? thinking) {
+                                thinking = {
+                                  inherit (pricing.thinking) mode efforts;
+                                }
+                                // lib.optionalAttrs (pricing.thinking ? requires-effort) {
+                                  requiresEffort = pricing.thinking.requires-effort;
+                                }
+                                // lib.optionalAttrs (pricing.thinking ? suppress-when-off) {
+                                  suppressWhenOff = pricing.thinking.suppress-when-off;
+                                };
+                              }
+                            )
                           )
                         )
                         |> lib.listToAttrs;
@@ -489,7 +418,7 @@
             enable = true;
             settings = {
               modelRoles = {
-                default = "cliproxyapi/gemini-4-neon:medium";
+                default = "${defaultModel.provider}/${defaultModel.modelId}:medium";
                 smol = "cliproxyapi/gemini-4-hydrogen:low";
                 judge = "cliproxyapi/gpt-6.1-terra";
               };

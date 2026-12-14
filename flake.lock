@@ -3,11 +3,11 @@
     "aidesk": {
       "flake": false,
       "locked": {
-        "lastModified": 1797219862,
-        "narHash": "sha256-vlXF65XoNoC7FQFsvlttp2bTO23/y3n2kfCY0ZWTIwA=",
+        "lastModified": 1797242376,
+        "narHash": "sha256-QxBXWF79yhlkf08LFsYAOBh44AJcH0Di8JZ/fmqeCYE=",
         "ref": "refs/heads/main",
-        "rev": "fad9ce836a6f7eeecb8f508f69b6002f4f20ec3d",
-        "revCount": 118,
+        "rev": "8b706ec0057dac2ba0b8f3318af2c7ecfe36a492",
+        "revCount": 120,
         "type": "git",
         "url": "ssh://gitea@ssh.git.chn.moe/chn/aidesk.git"
       },
