@@ -231,6 +231,7 @@ rec {
     inherit self;
     inherit (pkgs.pkgsUnstable) typst;
   };
+  nix-build-plus = pkgs.callPackage ./nix-build-plus.nix { src = self.inputs.nix-build-plus; };
 
   fromYaml =
     content:

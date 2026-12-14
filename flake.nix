@@ -237,6 +237,10 @@
       url = "github:kakra/linux-patches";
       flake = false;
     };
+    nix-build-plus = {
+      url = "github:CHN-beta/nix-build-plus";
+      flake = false;
+    };
   };
 
   outputs = inputs: rec {

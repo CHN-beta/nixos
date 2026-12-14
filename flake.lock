@@ -787,6 +787,22 @@
         "type": "github"
       }
     },
+    "nix-build-plus": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797251889,
+        "narHash": "sha256-MWYbgwDOkeKuGJ5wuX63TiVVfxqz79PDX+X7UlOtI3U=",
+        "owner": "CHN-beta",
+        "repo": "nix-build-plus",
+        "rev": "5f363b37ad63c7c766c3c5a83563d5cb87074989",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CHN-beta",
+        "repo": "nix-build-plus",
+        "type": "github"
+      }
+    },
     "nix-bun": {
       "inputs": {
         "nixpkgs": [
@@ -1335,6 +1351,7 @@
         "mumax": "mumax",
         "nameof": "nameof",
         "niks3": "niks3",
+        "nix-build-plus": "nix-build-plus",
         "nix-index-database": "nix-index-database",
         "nix4vscode": "nix4vscode",
         "nixpkgs": "nixpkgs_2",

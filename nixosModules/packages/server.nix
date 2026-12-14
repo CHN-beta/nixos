@@ -88,6 +88,7 @@
           tio
           uv
           nixfmt
+          localPkgs.nix-build-plus
           android-tools
           awscli2
           # media
