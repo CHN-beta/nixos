@@ -160,7 +160,7 @@
               {
                 name = "rightcode-gemini";
                 base-url = "https://api.site";
-                priority = -1;
+                priority = -3;
                 keys = [
                   { api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/rightcode-gemini".path; }
                 ];
@@ -186,7 +186,7 @@
               {
                 name = "openox-gemini";
                 base-url = "https://cn.openox.net";
-                priority = -3;
+                priority = -1;
                 keys = [
                   {
                     api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-gemini".path;
