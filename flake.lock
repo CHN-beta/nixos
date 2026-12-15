@@ -589,15 +589,15 @@
     "kakra-linux-patches": {
       "flake": false,
       "locked": {
-        "lastModified": 1795863963,
-        "narHash": "sha256-iRK52wqpukIwyVTg81j7rrZ9MSKlF1Db9qW03dUM59Y=",
-        "owner": "kakra",
+        "lastModified": 1797300639,
+        "narHash": "sha256-IYFK1RZVrCU3i9U/hFmqwgzrIYhgvsRjEA+kwqOsZAg=",
+        "owner": "CHN-beta",
         "repo": "linux-patches",
-        "rev": "3500fe7b9079b252a54a70af74305a9f0d532b47",
+        "rev": "de2512b83a3b2fba8c376bfbf341fc444372ded5",
         "type": "github"
       },
       "original": {
-        "owner": "kakra",
+        "owner": "CHN-beta",
         "repo": "linux-patches",
         "type": "github"
       }

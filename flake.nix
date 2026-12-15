@@ -234,7 +234,7 @@
       flake = false;
     };
     kakra-linux-patches = {
-      url = "github:kakra/linux-patches";
+      url = "github:CHN-beta/linux-patches";
       flake = false;
     };
     nix-build-plus = {
