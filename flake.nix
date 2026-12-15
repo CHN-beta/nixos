@@ -153,10 +153,6 @@
       url = "github:maunium/stickerpicker";
       flake = false;
     };
-    fancy-motd = {
-      url = "github:CHN-beta/fancy-motd";
-      flake = false;
-    };
     mac-style = {
       url = "github:SergioRibera/s4rchiso-plymouth-theme";
       flake = false;

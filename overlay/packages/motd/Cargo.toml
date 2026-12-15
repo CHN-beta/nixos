@@ -1,0 +1,11 @@
+[package]
+name = "motd"
+version = "0.1.0"
+edition = "2024"
+description = "System and Slurm cluster MOTD generator with rainbow banner support"
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"

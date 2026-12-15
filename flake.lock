@@ -350,22 +350,6 @@
         "type": "github"
       }
     },
-    "fancy-motd": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1746921997,
-        "narHash": "sha256-QLhlBmyAcsyZmixd187owQ3Y8kNOfaSqhnAE9vtEr68=",
-        "owner": "CHN-beta",
-        "repo": "fancy-motd",
-        "rev": "25f9868b43db9a3815f94ce27c417bffc9e5644d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "CHN-beta",
-        "repo": "fancy-motd",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -1333,7 +1317,6 @@
         "ddml": "ddml",
         "dms-plugin-registry": "dms-plugin-registry",
         "dwproton": "dwproton",
-        "fancy-motd": "fancy-motd",
         "ghostty-cursor-shaders": "ghostty-cursor-shaders",
         "gitea-robots-txt": "gitea-robots-txt",
         "hextra": "hextra",

@@ -2,7 +2,6 @@
   lib,
   config,
   pkgs,
-  self,
   ...
 }:
 {
@@ -50,18 +49,10 @@
         (lib.mkIf sshd.motd {
           nixos.user.sharedModules = [
             (home-inputs: {
-              config.programs.zsh.loginExtra = ''
-                [ -f /etc/fancy-motd/banner ] && (${lib.getExe pkgs.dotacat} -f /etc/fancy-motd/banner 2> /dev/null)
-                motd
-              '';
+              config.programs.zsh.loginExtra = "motd${lib.optionalString sshd.groupBanner " --logo"}";
             })
           ];
-          # generate from https://patorjk.com/software/taag with font "BlurVision ASCII"
-          # generate using `toilet -f wideterm -F border "InAlGaN / SiC"`
-          environment = {
-            etc = lib.mkIf sshd.groupBanner { "fancy-motd/banner".source = ./banner.txt; };
-            systemPackages = [ (pkgs.fancy-motd.overrideAttrs { src = self.inputs.fancy-motd; }) ];
-          };
+          environment.systemPackages = [ pkgs.localPkgs.motd ];
         })
       ]
     );
