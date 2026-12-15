@@ -279,19 +279,19 @@ in
   hindsight = {
     api = pkgs.fetchgit {
       url = "https://github.com/vectorize-io/hindsight";
-      rev = "c828c7e41527d0c4916cac0ba2b56334fed4a79d";
+      rev = "0f6f5c64c610a8e04bb2248c53fc28e038eb5f15";
       sparseCheckout = [
         "pyproject.toml"
         "uv.lock"
         "hindsight-api-slim"
       ];
-      hash = "sha256-ZkphPhr9wBvdC4Z9E6+iv3XuiD4qKwAgoBQmZ9x2pIo=";
+      hash = "sha256-eLKpPJUMhEifUVU4TvIrv7LXfDJke9jDxyPEcRybog8=";
     };
     control-plane = rec {
-      version = "1.3.0";
+      version = "1.3.2";
       src = pkgs.fetchurl {
         url = "https://registry.npmjs.org/@vectorize-io/hindsight-control-plane/-/hindsight-control-plane-${version}.tgz";
-        hash = "sha256-PatoZxQJ+J+nc2TukoWII1479zWEGIeMZdHY5ywcc/Q=";
+        hash = "sha256-/XvEw70oXyUZpc4YgsrguQ7QkwQsv7zvYwsmErpIkDk=";
       };
     };
   };

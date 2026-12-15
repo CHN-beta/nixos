@@ -22,7 +22,7 @@ let
     ]
   );
 in
-(pythonSet.mkVirtualEnv "hindsight-api-1.1.0" { hindsight-api-slim = [ ]; }).overrideAttrs (old: {
+(pythonSet.mkVirtualEnv "hindsight-api-1.3.2" { hindsight-api-slim = [ ]; }).overrideAttrs (old: {
   postInstall = (old.postInstall or "") + ''
     cp ${./bank_auth.py} $out/${python.sitePackages}/hindsight_bank_auth.py
   '';
