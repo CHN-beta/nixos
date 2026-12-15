@@ -57,9 +57,6 @@
           };
           oauth = {
             auth-dir = "/var/lib/cliproxyapi/.cli-proxy-api";
-            providers = {
-              aistudio.ws-auth = true;
-            };
           };
           access.api-keys = lib.map (
             user:
@@ -160,17 +157,6 @@
           };
           api-keys = {
             gemini = [
-              {
-                name = "aistudio";
-                base-url = "https://generativelanguage.googleapis.com";
-                priority = 0;
-                keys = [
-                  {
-                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/aistudio".path;
-                  }
-                ];
-                models = [ { name = "gemini-4-hydrogen"; } ];
-              }
               {
                 name = "rightcode-gemini";
                 base-url = "https://api.site";
@@ -452,7 +438,6 @@
             )
             // {
               "cliproxyapi/management" = { };
-              "cliproxyapi/aistudio" = { };
               "cliproxyapi/deepseek" = { };
               "cliproxyapi/openox-gemini" = { };
               "cliproxyapi/4router-openai" = { };
