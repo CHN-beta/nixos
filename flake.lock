@@ -1016,11 +1016,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797242181,
-        "narHash": "sha256-lIuyc4wKSCeULh7K0zEK2thlwKlJmeius31+BwQR850=",
+        "lastModified": 1797346403,
+        "narHash": "sha256-oKO3be6swqsT1nhNOA0ggKbfdGryx4GrcgHcfCC1D3M=",
         "owner": "CHN-beta",
         "repo": "nixpkgs",
-        "rev": "9716735fa3f44f282ec708db5cd1e998b098cb98",
+        "rev": "2d5d58aa509ca7f15419d2d8790e16f834c4c80a",
         "type": "github"
       },
       "original": {
