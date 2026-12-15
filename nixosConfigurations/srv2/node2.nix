@@ -4,7 +4,7 @@
       system = {
         nixpkgs.hpcMarch = "icelake-server";
         network.settings = {
-          static.eno8303 = {
+          static.eno8303.ipv4 = {
             ip = "192.168.178.3";
             mask = 24;
             gateway = "192.168.178.1";
