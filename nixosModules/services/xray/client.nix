@@ -75,6 +75,7 @@ in
                   downlinkOnly = 3600;
                 };
                 dns = {
+                  hosts."${config.nixos.system.sops.placeholder."xray-client/dns"}.alidns.com" = "223.5.5.5";
                   servers =
                     # try to match the domain list first, if matched successfully, use the first two dns for query.
                     # if matching the domain list fails, or matched successfully but the queried IP is not in the expected IP
@@ -83,7 +84,7 @@ in
                     # see patch in buildNixpkgsConfig.
                     [
                       {
-                        address = "https://223.5.5.5/dns-query";
+                        address = "https://${config.nixos.system.sops.placeholder."xray-client/dns"}.alidns.com/dns-query";
                         domains = [ "geosite:geolocation-cn" ];
                         expectIPs = [ "geoip:cn" ];
                         skipFallback = true;
@@ -95,7 +96,7 @@ in
                         skipFallback = true;
                       }
                       {
-                        address = "https://223.5.5.5/dns-query";
+                        address = "https://${config.nixos.system.sops.placeholder."xray-client/dns"}.alidns.com/dns-query";
                         expectIPs = [ "geoip:cn" ];
                       }
                       { address = "8.8.8.8"; }
@@ -262,6 +263,11 @@ in
                       }
                       {
                         inboundTag = [ "dns-internal" ];
+                        domain = [ "alidns.com" ];
+                        outboundTag = "direct";
+                      }
+                      {
+                        inboundTag = [ "dns-internal" ];
                         outboundTag = "block";
                       }
                       {
@@ -318,7 +324,10 @@ in
                 };
               };
             };
-            secrets."xray-client/uuid" = { };
+            secrets = {
+              "xray-client/uuid" = { };
+              "xray-client/dns" = { };
+            };
           };
           systemd.services.xray = {
             environment.XRAY_BUF_SPLICE = "disable";

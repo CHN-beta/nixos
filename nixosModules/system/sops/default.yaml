@@ -36,6 +36,8 @@ maxmind: ENC[AES256_GCM,data:KfTXvxX4zzXBfNMPmZY1z5jTHTByGfH9qEo6EUAQqZ1JOtNUomO
 acme:
     token: ENC[AES256_GCM,data:DrNdcyf2tiZ5nmjYmsG13V63ZuZhNG1c/kkGM7eXQWvRvDbu37nKWA==,iv:xc4gtNvZ/BYG+KmT1XgFfG3Z17bBLURazG8tz4/laxE=,tag:khnYVQWjiiaQC9VsJyLV6A==,type:str]
 tailscale: ENC[AES256_GCM,data:ajw332lHmxY8mdaxeG6zLui3Coc7z/3+ojBIcZHBY8KhpRbEiAj6n8yIIj/7BffR,iv:oqCBZsrYz6bMax96QQVWhcXnppx676TbUh3Vl4qJh00=,tag:557nZp1SE7NsUii7QUtSeQ==,type:str]
+xray-client:
+    dns: ENC[AES256_GCM,data:WUUJ7ZaL+/oMYk80aTh0hGIloWM4rv4=,iv:Mn9WvLYUKpIEXNem9pSyPd9ORDCYWdEzrpyxB9oD/qk=,tag:neUD9tVlWknWOzoTeIFOiA==,type:str]
 sops:
     age:
         - enc: |
@@ -129,7 +131,7 @@ sops:
             oUsfYhFiNn57k8otIqHJTkhCPc3JpuxFAzPHZfyIjNOD3/qC3GDd7g==
             -----END AGE ENCRYPTED FILE-----
           recipient: age10ud96nzj0wu6s3g89md939md4dyh9ynt9zgnxn0njqx79d9ydpessltcma
-    lastmodified: "2025-11-06T12:38:15Z"
-    mac: ENC[AES256_GCM,data:aIN1vCZVyKnZYmsWwTuClQT+Xsqx46HpFQo/4ZYu4V8WcDtR8UaIH2K/vq6LiJ3bSD06xxR3U9Ljc67hhehiFLMJr00l4KoczLvYYiQZKWC95A/OTyK1UeMMyioBYguDrmIKQiR+sUF/juPn7BjXdygYuVzkH7iLiTz4DczjIhE=,iv:zOZY/pBxieuNhWXonF/mq/0NoM2pgfWMyekx1C+LV78=,tag:EYZndCzRzV+v3icoESW+CQ==,type:str]
+    lastmodified: "2026-12-15T00:01:35Z"
+    mac: ENC[AES256_GCM,data:HDkNjMP3RJGgf0jRO7skHKEHtrAFxlj7My2Ll0mEtWLp5Q39rx0hk3s4F8nJDymNvhmvm5jX8nHcGp/h7WCIHVRgNsWbVS/MJX7c72umNZt/nMPx1eZ2ZbyI+ozfWmpQg23oMusetT1R/VsCaD7GLOcqIw1GFdzWG21jJUlF30U=,iv:O8SQa9MAneJC7/vtVhmJ9VmC3zE0g3gdLnJ7lwnnwAk=,tag:LMhfGZIV7IivRhZPaUvZdA==,type:str]
     unencrypted_suffix: _unencrypted
-    version: 3.10.2
+    version: 3.13.3
