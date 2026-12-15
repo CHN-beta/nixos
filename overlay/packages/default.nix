@@ -125,7 +125,6 @@ rec {
   };
   atat = pkgs.callPackage ./atat.nix { src = self.src.atat; };
   atomkit = pkgs.callPackage ./atomkit.nix { src = self.src.atomkit; };
-  xinli = pkgs.callPackage ./xinli { inherit biu; };
   pybinding = pkgs.pkgs2411.python310Packages.callPackage ./pybinding {
     src = self.inputs.pybinding;
     buildProxy = pkgs.mkBuildproxy self.src.pybinding-buildproxy;

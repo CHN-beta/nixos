@@ -57,7 +57,6 @@ rec {
         inputs = inputListFile;
       }
     );
-  inherit (pkgs.pkgsCross.ucrt64.localPkgs) xinli;
   inherit (pkgs.pkgsStatic.localPkgs) ufo;
 }
 // (builtins.mapAttrs (_: v: v.config.system.build.toplevel) self.outputs.nixosConfigurations)

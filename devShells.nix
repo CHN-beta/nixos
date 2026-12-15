@@ -44,10 +44,4 @@ in
     CMAKE_EXPORT_COMPILE_COMMANDS = "1";
     hardeningDisable = [ "all" ];
   };
-  xinli = pkgs.mkShell {
-    inputsFrom = [ pkgs.localPkgs.xinli ];
-    packages = [ pkgs.llvmPackages.clang-tools ];
-    CMAKE_EXPORT_COMPILE_COMMANDS = "1";
-    hardeningDisable = [ "all" ];
-  };
 }
