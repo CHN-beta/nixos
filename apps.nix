@@ -3,12 +3,20 @@ let
   inherit (self.packages.x86_64-linux) pkgs lib;
   build =
     self.nixosConfigurations
-    |> builtins.attrNames
-    |> builtins.map (name: ''
-      echo building ${name}
-      nix build .#nixosConfigurations.${name}.config.system.build.toplevel "$@"
-    '')
-    |> builtins.concatStringsSep "\n"
+    |> lib.attrValues
+    |> lib.map (s: lib.unsafeDiscardStringContext s.config.system.build.toplevel.drvPath)
+    |> (
+      list:
+      [
+        "nix-build-plus"
+        "--big-parallel-cores"
+        "16"
+        "--default-cores"
+        "4"
+      ]
+      ++ list
+    )
+    |> lib.concatStringsSep " "
     |> pkgs.writeShellScript "build";
 
   deploy =
@@ -73,5 +81,6 @@ in
   _: v: {
     type = "app";
     program = "${v}";
+    drv = v;
   }
 )
