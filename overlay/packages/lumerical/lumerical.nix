@@ -16,6 +16,7 @@
   systemd,
   numactl,
   nss,
+  nspr,
   at-spi2-atk,
   libxcrypt-legacy,
   glibtool,
@@ -28,7 +29,6 @@
   ncurses5,
   mesa,
   libdrm,
-  xmlsec,
   libsForQt5,
   mpi,
   libGL,
@@ -78,7 +78,10 @@ let
       libGL
       mpi
       libxml2_13
-      xmlsec
+      libxslt
+      glibtool
+      nss
+      nspr
       freeglut
       fontconfig
       libxkbcommon
@@ -122,14 +125,11 @@ let
       cp -r $src/v231 $out/opt/ansys_inc
       chmod -R +w $out
 
-      # old library that have missing dependencies
-      rm -r $out/opt/ansys_inc/v231/lib/libxmlsec*
-
       # unused binary, need a lot of libraries
       rm $out/opt/ansys_inc/v231/bin/itkdb-bridge
       rm -r $out/opt/ansys_inc/v231/api/matlab
 
-      addAutoPatchelfSearchPath $out/ansys_inc/v231/opt/lib
+      addAutoPatchelfSearchPath $out/opt/ansys_inc/v231/lib
     '';
     autoPatchelfIgnoreMissingDeps = [ "libmpi.so.12" ];
   };
