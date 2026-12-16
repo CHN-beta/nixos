@@ -103,7 +103,6 @@ in
                     ];
                   # use cache in coredns instead of xray
                   disableCache = true;
-                  queryStrategy = "UseIPv4";
                   tag = "dns-internal";
                 };
                 inbounds = [
@@ -389,9 +388,16 @@ in
                       fallthrough
                     }
                     # rewrite name exact git.chn.moe nas.ts.chn.moe
-                    forward . 127.0.0.1:10853
-                    cache 300 {
+                    forward . 127.0.0.1:10853 {
+                      max_fails 0
+                      read_timeout 10s
+                    }
+                    cache 600 {
+                      success 16384 600 30
                       disable denial
+                      prefetch 1 10m 20%
+                      serve_stale 24h verify 300ms
+                      servfail 0
                     }
                   }
                   . {
@@ -399,7 +405,17 @@ in
                     log
                     errors
                     bind lo ${builtins.concatStringsSep " " client.coredns.extraInterfaces}
-                    forward . 223.5.5.5
+                    forward . 223.5.5.5 {
+                      max_fails 0
+                      read_timeout 10s
+                    }
+                    cache 600 {
+                      success 4096 600 30
+                      disable denial
+                      prefetch 1 10m 20%
+                      serve_stale 24h verify 300ms
+                      servfail 0
+                    }
                   }
                 '';
             };
