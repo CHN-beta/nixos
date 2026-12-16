@@ -6,6 +6,7 @@
 # include <biu/concepts.hpp>
 # include <fmt/format.h>
 # include <fmt/ostream.h>
+# include <fmt/ranges.h>
 # include <yaml-cpp/yaml.h>
 # include <boost/stacktrace.hpp>
 
@@ -50,6 +51,9 @@ namespace biu
 
 namespace fmt
 {
+  template <biu::format::detail_::OptionalWrap Wrap, typename Char>
+    struct range_format_kind<Wrap, Char> : std::integral_constant<range_format, range_format::disabled> {};
+
   template <typename Char, biu::format::detail_::OptionalWrap Wrap> struct formatter<Wrap, Char>
     : biu::format::detail_::FormatterReuseProxy
       <typename biu::format::detail_::UnderlyingTypeOfOptionalWrap<Wrap>::Type, Char>
