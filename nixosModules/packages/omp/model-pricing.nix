@@ -101,6 +101,34 @@
       "audio"
     ];
   }
+  {
+    model = "gemini-3.8-flash";
+    name = "Gemini 3.8 Flash";
+    # 2026-12-31 前优惠价 $0.75 / $3.75 / $0.075 × 2（2027-01-01 起标准价为 $1.50 / $7.50 / $0.15 × 2）
+    input = 1.5;
+    cache-read = 0.15;
+    output = 7.5;
+    vendor = "google";
+    intelligence = 59;
+    speed = 126;
+    context-window = 1048576;
+    max-tokens = 65536;
+    reasoning = true;
+    thinking = {
+      mode = "google-level";
+      efforts = [
+        "low"
+        "medium"
+        "high"
+      ];
+      requires-effort = true;
+    };
+    input-modalities = [
+      "text"
+      "image"
+      "audio"
+    ];
+  }
 
   # DeepSeek
   {
