@@ -951,22 +951,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-2605": {
-      "locked": {
-        "lastModified": 1795070687,
-        "narHash": "sha256-BtdSpEtNGj4auAZcNxR4Heq4E2YGNAiJFa56XmMrokI=",
-        "owner": "CHN-beta",
-        "repo": "nixpkgs",
-        "rev": "ac4720beb9b6269482978b69422214473410c7d1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "CHN-beta",
-        "ref": "nixos-26.05",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-darwin-x64": {
       "locked": {
         "lastModified": 1786527240,
@@ -1339,7 +1323,6 @@
         "nix4vscode": "nix4vscode",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-2411": "nixpkgs-2411",
-        "nixpkgs-2605": "nixpkgs-2605",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvirt": "nixvirt",
         "nu-scripts": "nu-scripts",

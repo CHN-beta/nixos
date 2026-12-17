@@ -140,7 +140,7 @@ let
           };
           inherit config;
           overlays = [
-            (_: _: { inherit (final) pkgs2411 pkgs2605 pkgsUnstable; })
+            (_: _: { inherit (final) pkgs2411 pkgsUnstable; })
             self.overlays.default
             rocmOverlay
             (genericOverlay self.inputs.nixpkgs)
@@ -192,7 +192,6 @@ let
         let
           source = {
             pkgs2411 = "nixpkgs-2411";
-            pkgs2605 = "nixpkgs-2605";
             pkgsUnstable = {
               source = "nixpkgs-unstable";
               overlays = [
