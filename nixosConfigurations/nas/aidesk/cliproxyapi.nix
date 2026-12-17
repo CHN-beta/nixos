@@ -187,6 +187,18 @@
                 name = "openox-gemini";
                 base-url = "https://cn.openox.net";
                 priority = -1;
+                request-scoped-errors = [
+                  {
+                    status = 429;
+                    match = [
+                      "DAILY_LIMIT_EXCEEDED"
+                      "daily usage limit exceeded"
+                    ];
+                    action = "continue-and-cooldown";
+                    cooldown = "1h";
+                    credential-scope = true;
+                  }
+                ];
                 keys = [
                   {
                     api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-gemini".path;
