@@ -109,7 +109,7 @@
     cache-read = 0.15;
     output = 7.5;
     vendor = "google";
-    intelligence = 59;
+    intelligence = 31;
     speed = 126;
     context-window = 1048576;
     max-tokens = 65536;
