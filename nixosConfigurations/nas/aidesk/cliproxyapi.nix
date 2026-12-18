@@ -156,49 +156,40 @@
             staging-retention = "1m";
           };
           api-keys = {
-            gemini = [
-              {
-                name = "rightcode-gemini";
-                base-url = "https://api.site";
-                priority = -3;
-                keys = [
-                  { api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/rightcode-gemini".path; }
-                ];
-                models = [
-                  { name = "gemini-4-hydrogen"; }
-                  { name = "gemini-4-carbon"; }
-                  { name = "gemini-4-neon"; }
-                ];
-              }
-              {
-                name = "rightcode-gemini-hq";
-                base-url = "https://api.site";
-                priority = -2;
-                keys = [
-                  { api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/rightcode-gemini-hq".path; }
-                ];
-                models = [
-                  { name = "gemini-4-hydrogen"; }
-                  { name = "gemini-4-carbon"; }
-                  { name = "gemini-4-neon"; }
-                ];
-              }
-              {
-                name = "openox-gemini";
-                base-url = "https://cn.openox.net";
-                priority = -1;
-                keys = [
-                  {
-                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-gemini".path;
-                  }
-                ];
-                models = [
-                  { name = "gemini-4-hydrogen"; }
-                  { name = "gemini-4-carbon"; }
-                  { name = "gemini-4-neon"; }
-                ];
-              }
-            ];
+            gemini =
+              let
+                mkOpenoxGemini = name: priority: {
+                  inherit name priority;
+                  base-url = "https://cn.openox.net";
+                  request-scoped-errors = [
+                    {
+                      status = 429;
+                      match = [
+                        "DAILY_LIMIT_EXCEEDED"
+                        "daily usage limit exceeded"
+                      ];
+                      action = "continue-and-cooldown";
+                      cooldown = "1h";
+                      credential-scope = true;
+                    }
+                  ];
+                  keys = [
+                    {
+                      api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/${name}".path;
+                    }
+                  ];
+                  models = [
+                    { name = "gemini-4-hydrogen"; }
+                    { name = "gemini-4-carbon"; }
+                    { name = "gemini-4-neon"; }
+                    { name = "gemini-3.8-flash"; }
+                  ];
+                };
+              in
+              [
+                (mkOpenoxGemini "openox-gemini-lq" (-1))
+                (mkOpenoxGemini "openox-gemini" (-2))
+              ];
             openai-compatibility = [
               {
                 name = "deepseek";
@@ -406,6 +397,22 @@
                   }
                 ];
               }
+              {
+                name = "bailian";
+                base-url = "https://dashscope.aliyuncs.com/compatible-mode/v1";
+                priority = -1;
+                proxy-url = "direct";
+                keys = [
+                  {
+                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/bailian".path;
+                  }
+                ];
+                models = [
+                  {
+                    name = "qwen3.8-omni-flash";
+                  }
+                ];
+              }
             ];
           };
         };
@@ -440,12 +447,12 @@
               "cliproxyapi/management" = { };
               "cliproxyapi/deepseek" = { };
               "cliproxyapi/openox-gemini" = { };
+              "cliproxyapi/openox-gemini-lq" = { };
               "cliproxyapi/4router-openai" = { };
               "cliproxyapi/4router-anthropic" = { };
               "cliproxyapi/tokenplus" = { };
               "cliproxyapi/openrouter" = { };
-              "cliproxyapi/rightcode-gemini" = { };
-              "cliproxyapi/rightcode-gemini-hq" = { };
+              "cliproxyapi/bailian" = { };
             };
           templates."cliproxyapi/postgres-dsn".content = "postgres://cliproxyapi:${
             config.nixos.system.sops.placeholder."postgresql/cliproxyapi"

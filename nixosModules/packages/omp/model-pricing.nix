@@ -9,6 +9,7 @@
 # 同一厂商按发布时间从新到旧排列，供模型选择器使用。
 # TokenPlus：国内模型广场当前展示的人民币报价（CNY / 1M，含公开折扣）× 1.5；不换汇。
 # Qwen 的缓存命中价采用默认隐式缓存档；阶梯按输入 Token 数选择。
+# 阿里云百炼：官方 API 人民币原价 × 2（不换汇）。
 # OpenRouter：10 × Base USD / 1M，直接作为 CNY。
 [
   # Gemini
@@ -85,6 +86,34 @@
     zh-hint = "碳";
     context-window = 1048576;
     max-tokens = 262144;
+    reasoning = true;
+    thinking = {
+      mode = "google-level";
+      efforts = [
+        "low"
+        "medium"
+        "high"
+      ];
+      requires-effort = true;
+    };
+    input-modalities = [
+      "text"
+      "image"
+      "audio"
+    ];
+  }
+  {
+    model = "gemini-3.8-flash";
+    name = "Gemini 3.8 Flash";
+    # 2026-12-31 前优惠价 $0.75 / $3.75 / $0.075 × 2（2027-01-01 起标准价为 $1.50 / $7.50 / $0.15 × 2）
+    input = 1.5;
+    cache-read = 0.15;
+    output = 7.5;
+    vendor = "google";
+    intelligence = 31;
+    speed = 126;
+    context-window = 1048576;
+    max-tokens = 65536;
     reasoning = true;
     thinking = {
       mode = "google-level";
@@ -766,6 +795,32 @@
       "text"
       "image"
     ];
+  }
+  {
+    model = "qwen3.8-omni-flash";
+    name = "Qwen3.8 Omni Flash";
+    vendor = "alibaba";
+    # 百炼华北 2（北京）原价 0.8 / 0.1 / 2.7 元/1M × 2。
+    input = 1.6;
+    cache-read = 0.2;
+    output = 5.4;
+    context-window = 1000000;
+    max-tokens = 131072;
+    reasoning = true;
+    thinking = {
+      mode = "effort";
+      efforts = [
+        "low"
+        "medium"
+        "xhigh"
+      ];
+    };
+    input-modalities = [
+      "text"
+      "image"
+      "audio"
+    ];
+    omp-override = true;
   }
   {
     model = "qwen3.7-max";
