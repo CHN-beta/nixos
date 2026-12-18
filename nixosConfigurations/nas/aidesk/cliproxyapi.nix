@@ -397,6 +397,22 @@
                   }
                 ];
               }
+              {
+                name = "bailian";
+                base-url = "https://dashscope.aliyuncs.com/compatible-mode/v1";
+                priority = -1;
+                proxy-url = "direct";
+                keys = [
+                  {
+                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/bailian".path;
+                  }
+                ];
+                models = [
+                  {
+                    name = "qwen3.8-omni-flash";
+                  }
+                ];
+              }
             ];
           };
         };
@@ -436,6 +452,7 @@
               "cliproxyapi/4router-anthropic" = { };
               "cliproxyapi/tokenplus" = { };
               "cliproxyapi/openrouter" = { };
+              "cliproxyapi/bailian" = { };
             };
           templates."cliproxyapi/postgres-dsn".content = "postgres://cliproxyapi:${
             config.nixos.system.sops.placeholder."postgresql/cliproxyapi"
