@@ -7,6 +7,19 @@
 }:
 let
   inherit (config.nixos.services.aidesk) users;
+  aideskBackendVersion =
+    let
+      version =
+        (builtins.fromTOML (builtins.readFile "${self.inputs.aidesk}/backend/Cargo.toml")).package.version;
+      aideskRev = builtins.substring 0 7 (
+        self.inputs.aidesk.shortRev or self.inputs.aidesk.rev or "unknown"
+      );
+      nixosRev = builtins.substring 0 7 (self.shortRev or self.rev or "unknown");
+    in
+    builtins.toJSON {
+      inherit version aideskRev nixosRev;
+      display = "v${version}-${aideskRev}-${nixosRev}";
+    };
 in
 {
   nixos = {
@@ -145,6 +158,14 @@ in
             add_header Access-Control-Allow-Credentials "true" always;
             add_header Cache-Control "no-store" always;
             return 204;
+          '';
+          "= /version".extraConfig = ''
+            auth_request off;
+            default_type "application/json; charset=utf-8";
+            add_header Access-Control-Allow-Origin "https://aidesk.chn.moe" always;
+            add_header Access-Control-Allow-Credentials "true" always;
+            add_header Cache-Control "no-store" always;
+            return 200 '${aideskBackendVersion}';
           '';
           # server level auth_request is inherited by every location, including this
           # one; without "auth_request off" the subrequest would authenticate itself

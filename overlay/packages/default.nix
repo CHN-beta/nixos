@@ -175,7 +175,10 @@ rec {
   matrix-mcp = pkgs.pkgsUnstable.callPackage ./matrix-mcp.nix { };
   alex-mcp = pkgs.callPackage ./alex-mcp.nix { };
   aidesk = {
-    frontend = pkgs.callPackage "${self.inputs.aidesk}/frontend" { };
+    frontend = pkgs.callPackage "${self.inputs.aidesk}/frontend" {
+      aideskRev = self.inputs.aidesk.shortRev or self.inputs.aidesk.rev or "unknown";
+      nixosRev = self.shortRev or self.rev or "unknown";
+    };
     model-catalog = pkgs.callPackage "${self}/nixosModules/packages/omp/model-catalog.nix" { };
     backend = pkgs.callPackage "${self.inputs.aidesk}/backend" { };
     mount-wizard = pkgs.callPackage "${self.inputs.aidesk}/mount-wizard" {
