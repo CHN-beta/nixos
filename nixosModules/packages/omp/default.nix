@@ -341,7 +341,7 @@
                   };
                   code = {
                     description = "核心业务代码实现、常规重构、单元测试与构建验证";
-                    model = "cliproxyapi/gemini-4-neon:low";
+                    model = "cliproxyapi/gpt-6.3-astra:medium";
                     prompt = ''
                       你是一个精通工程实现与测试验证的代码开发专家。
                       职责：
@@ -353,7 +353,7 @@
                   };
                   debug = {
                     description = "疑难故障排查、Bug 根因定位、并发/崩溃诊断与代码安全审查";
-                    model = "cliproxyapi/gemini-4-neon:high";
+                    model = "cliproxyapi/gpt-6.3-astra:xhigh";
                     prompt = ''
                       你是一个精通复杂系统故障诊断、根因分析与代码审查的排障专家。
                       职责：
@@ -375,7 +375,7 @@
                   };
                   math = {
                     description = "形式化理论推导、数学物理计算、量纲分析与数值验证";
-                    model = "cliproxyapi/gemini-4-carbon:high";
+                    model = "cliproxyapi/gpt-6.3-astra:max";
                     prompt = ''
                       你是一个理论物理与应用数学专家。
                       职责：
@@ -387,7 +387,7 @@
                   };
                   exec = {
                     description = "执行明确指令与机械性操作（如检查 Git 状态与提交、文件批处理、运行指定命令等）";
-                    model = "cliproxyapi/deepseek-flash:medium";
+                    model = "cliproxyapi/gpt-6.2-sol:low";
                     prompt = ''
                       你是一个精准、高效的机械性操作执行专家。
                       职责：
