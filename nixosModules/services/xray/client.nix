@@ -525,6 +525,7 @@ in
                   "::1/128"
                   "fc00::/7"
                   "fe80::/10"
+                  "ff00::/8"
                 ];
                 loNet4Str = builtins.concatStringsSep ", " loNet4;
                 loNet6Str = builtins.concatStringsSep ", " loNet6;
@@ -571,7 +572,7 @@ in
                     tproxy ip to :${proxyPort} meta mark set meta mark | 1 return
                   ip daddr @lo_net4 counter return
                   ip6 daddr @lo_net6 counter return
-                  meta l4proto == { tcp, udp } counter tproxy ip to :${autoPort} meta mark set meta mark | 1 return
+                  meta l4proto == { tcp, udp } counter tproxy to :${autoPort} meta mark set meta mark | 1 return
                   return
                 }
 
