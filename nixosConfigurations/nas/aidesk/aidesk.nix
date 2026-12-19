@@ -103,6 +103,7 @@ in
               {
                 socket = "/run/aidesk-${user}/aidesk.sock";
                 omp_bin = lib.getExe config.home-manager.users.${user}.programs.omp.package;
+                soffice_bin = "${pkgs.libreoffice}/bin/soffice";
                 cliproxyapi_key = config.nixos.system.sops.placeholder."cliproxyapi/keys/${user}";
                 hindsight_key = config.nixos.system.sops.placeholder."hindsight/keys/${user}";
               }
@@ -270,8 +271,12 @@ in
         HOME = "/home/${user}";
         PATH = "/etc/profiles/per-user/${user}/bin:/run/current-system/sw/bin";
         PI_CODING_AGENT_DIR = "/home/${user}/.omp/agent";
+        XDG_CACHE_HOME = "/home/${user}/.cache";
         XDG_RUNTIME_DIR = "/run/user/${toString config.users.users.${user}.uid}";
         DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/user/${toString config.users.users.${user}.uid}/bus";
+        FONTCONFIG_FILE = "/etc/fonts/fonts.conf";
+        FONTCONFIG_PATH = "/etc/fonts";
+        LANG = config.i18n.defaultLocale;
       };
       serviceConfig = {
         Type = "simple";
