@@ -321,45 +321,6 @@
     ];
   }
   {
-    model = "gpt-6-luna";
-    name = "GPT-6 Luna";
-    input = 0.2;
-    cache-read = 0.02;
-    cache-write = 0.25;
-    output = 1;
-    tiers = [
-      {
-        min-input-tokens = 272001;
-        input = 0.4;
-        cache-read = 0.04;
-        cache-write = 0.5;
-        output = 1.5;
-      }
-    ];
-    vendor = "openai";
-    intelligence = 28;
-    speed = 100;
-    output-tokens-per-task = 75296;
-    zh-hint = "月神";
-    context-window = 272000;
-    max-tokens = 128000;
-    reasoning = true;
-    thinking = {
-      mode = "effort";
-      efforts = [
-        "low"
-        "medium"
-        "high"
-        "xhigh"
-        "max"
-      ];
-    };
-    input-modalities = [
-      "text"
-      "image"
-    ];
-  }
-  {
     model = "gpt-6-sol";
     name = "GPT-6 Sol";
     input = 4;
@@ -443,45 +404,6 @@
     output-tokens-per-task = 273776;
     zh-hint = "寓言";
     context-window = 1000000;
-    max-tokens = 128000;
-    reasoning = true;
-    thinking = {
-      mode = "anthropic-adaptive";
-      efforts = [
-        "low"
-        "medium"
-        "high"
-        "xhigh"
-        "max"
-      ];
-    };
-    input-modalities = [
-      "text"
-      "image"
-    ];
-  }
-  {
-    model = "claude-haiku-5-5";
-    name = "Claude Haiku 5.5";
-    input = 0.27;
-    cache-read = 0.027;
-    cache-write = 0.3375;
-    output = 1.35;
-    tiers = [
-      {
-        min-input-tokens = 100001;
-        input = 1.35;
-        cache-read = 0.135;
-        cache-write = 1.6875;
-        output = 6.75;
-      }
-    ];
-    vendor = "anthropic";
-    intelligence = 36;
-    speed = 252;
-    output-tokens-per-task = 225966;
-    zh-hint = "俳句";
-    context-window = 100000;
     max-tokens = 128000;
     reasoning = true;
     thinking = {

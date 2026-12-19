@@ -208,20 +208,16 @@
                 ];
               }
               {
-                name = "4router-openai";
-                base-url = "https://4router.net/v1";
-                priority = -2;
+                name = "openox-openai";
+                base-url = "https://cn.openox.net/v1";
+                priority = -1;
                 support-prompt-cache-key = true;
                 keys = [
                   {
-                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/4router-openai".path;
+                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-openai".path;
                   }
                 ];
                 models = [
-                  {
-                    name = "gpt-6-luna";
-                    use-max-completion-tokens = true;
-                  }
                   {
                     name = "gpt-6-sol";
                     use-max-completion-tokens = true;
@@ -253,17 +249,16 @@
                 ];
               }
               {
-                name = "4router-anthropic";
-                base-url = "https://4router.net/v1";
-                priority = -2;
+                name = "openox-anthropic";
+                base-url = "https://cn.openox.net/v1";
+                priority = 0;
                 keys = [
                   {
-                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/4router-anthropic".path;
+                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-anthropic".path;
                   }
                 ];
                 models = [
                   { name = "claude-fable-5-2"; }
-                  { name = "claude-haiku-5-5"; }
                   { name = "claude-opus-5-5"; }
                   { name = "claude-sonnet-5-5"; }
                 ];
@@ -448,8 +443,8 @@
               "cliproxyapi/deepseek" = { };
               "cliproxyapi/openox-gemini" = { };
               "cliproxyapi/openox-gemini-lq" = { };
-              "cliproxyapi/4router-openai" = { };
-              "cliproxyapi/4router-anthropic" = { };
+              "cliproxyapi/openox-openai" = { };
+              "cliproxyapi/openox-anthropic" = { };
               "cliproxyapi/tokenplus" = { };
               "cliproxyapi/openrouter" = { };
               "cliproxyapi/bailian" = { };

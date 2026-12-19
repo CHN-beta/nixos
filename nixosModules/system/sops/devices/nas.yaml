@@ -108,8 +108,8 @@ authelia:
 cliproxyapi:
     management: ENC[AES256_GCM,data:n5839tJ52uXOnR20,iv:qDV/M/uOGqA9MG+Mr6baEXiC3A+5ABcj1ypIYcdMVxw=,tag:bjmQbf7kBr/NQXpl3Pd3Zw==,type:str]
     deepseek: ENC[AES256_GCM,data:v19jjP6o7YDS9Lqz69RO6T0UnoaEwq5638C4LhcJBb83D0A=,iv:YPMMr4EETeEM5UDfTRIe21HZTQEPz/Q2HIs1uUtCVeE=,tag:A/Xg9I+765wPLTl3CQ8rRg==,type:str]
-    4router-openai: ENC[AES256_GCM,data:2o9t914Cz7bEyr7RJBBOqttCFknNc1EVlrl8Szs/OmbYJX5u+oo1xGR9UIrfQiT6RtMi,iv:COAju66bbDqUIw3CWBFZeeY839vxF28LsUY4JtDtcH0=,tag:BZKADWHry3gyIoVfp7XqWA==,type:str]
-    4router-anthropic: ENC[AES256_GCM,data:xG/0vgxS8yfbsWwYnszfpctibk5JoYLB75nzkj61mSXSYhU7D0C9ErRFDKaDVSxUX6Nh,iv:iJQfeCHVjpXXV2ooO8Ks8uStt1capLx20Ezuyq4z5ys=,tag:ApEOVPwJkys+wxA78RksmQ==,type:str]
+    openox-openai: ENC[AES256_GCM,data:hvnb00xPWH2JR/7wjwJAAhpMSqNzl5wTrOJhP6ldtBQHbUk+ybZaR/ww/IP851wDSzv7,iv:JqxXfLqxi/+GTvZxVWrxPjbfgHNTHKqqgj6boyz7fK0=,tag:UOR7T3bSXpoUSW8AN3kN6Q==,type:str]
+    openox-anthropic: ENC[AES256_GCM,data:cVCGrQ/RwBKiVdq5gpPbMEtaSwjQNvwEIQrARdPb1Kojbs49qwM+Jwowoqr3uTNSl095,iv:HyJJ/1l7gie7Gr7/pTlX3V86Bs0kUrZ7Gpbx5vTxgXs=,tag:BCBVNDRRVQuzJ9shzLo/Sw==,type:str]
     openrouter: ENC[AES256_GCM,data:YZ1YRDzoYlmYbE/qQUqON/dtkmbJnDUwiQqKdrr7laRDIhuElpq7YeIlFXvXSQxp7viv0MA0vZpw2Wg33YO/Ctk7DTTFixNGRw==,iv:uJINj+r5tu+lCPrtzCT4h06bEupyFsYviIs9KC1Qas4=,tag:nR3Mxh25znghG6Zg9eTJsg==,type:str]
     tokenplus: ENC[AES256_GCM,data:1XxqDhlqVUuiEaw5PeYR1pGaokKABxNHnLRioKCYup009o6nFcc+F+6JtkNLKcaShQ5Z,iv:asl9BirWht7gXknhgSk+2qwb4LDB7wsyu3cnL0DByKE=,tag:U7AMCQnKGAjGfwywdfRb7A==,type:str]
     openox-gemini: ENC[AES256_GCM,data:yc/x/gSHh7ocmrXkZfl2wHUO54+cxMY1f30EEg8C4WTAfoXInIzhvJOUaUADJRINyVB7,iv:OnFXQaJw85KhGonXQK6Z163k/bLPdc+7DnAfvVNjMhg=,tag:MhU8nIm2NIIZqBaU3FCKdQ==,type:str]
@@ -206,7 +206,7 @@ sops:
             5IUObwi13dbHPLE+AgZopoW3/OlqquN3Fumm8bHbDoAmCEDerKlHSw==
             -----END AGE ENCRYPTED FILE-----
           recipient: age19lhcwk37jmvn6z0v4dpdfh0k4u23f76twdjknc0p7atktf37rd7s4t4wj3
-    lastmodified: "2026-12-18T03:56:40Z"
-    mac: ENC[AES256_GCM,data:K4x1RfkgdJUEJlg2ArRFGjsiMNiXkJSs4xQNIEmhCxepaTaZrJatTrsS3Cj7qM9LcWx8vjuG4XRsgCgzd8SQwkOxALyKWzyzjn1H4Z+rmi4jnZwvRt726uPZxgZNVEppq2/kiPW3AJoXpNVtAen4ksDD6jSkZrVSg4ZpZttWj9w=,iv:AyMvytj2CqEcePbcsMoICUQoqNi0AAjVjlM8GqISg+g=,tag:5Hm2jUrUM2kHKDwaJqeLqQ==,type:str]
+    lastmodified: "2026-12-18T13:13:38Z"
+    mac: ENC[AES256_GCM,data:zKbe/yawl5NzP/a7SfIpm5d7v2FXhW1wdoXSIK+DREVo4WCSQ7y3S1mUIBo3/IVkp/iAi01FnQogzwqmiV6Q+QduvtDXvRWbcRGJKMjj3w6V17eysaiPpuwEKYK9SDXiWw27kN3XiHEpdAr2jz34TxG1Do38U4cLA1FYUkvSb7g=,iv:0dZAQpp7oBUIQ9Wqkpf1aqSRfrHcZAOPN2vqfQVIwIQ=,tag:uN+AOy5+7vqEOrROosc44w==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3
