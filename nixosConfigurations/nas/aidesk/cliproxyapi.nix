@@ -187,8 +187,8 @@
                 };
               in
               [
-                (mkOpenoxGemini "openox-gemini-lq" (-1))
-                (mkOpenoxGemini "openox-gemini" (-2))
+                (mkOpenoxGemini "openox-gemini-lq" (-2))
+                (mkOpenoxGemini "openox-gemini" (-1))
               ];
             openai-compatibility = [
               {
