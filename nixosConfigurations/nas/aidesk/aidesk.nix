@@ -294,6 +294,7 @@ in
         RuntimeDirectory = "aidesk-${user}";
         RuntimeDirectoryMode = "2750";
         RuntimeDirectoryPreserve = "yes";
+        CacheDirectory = "aidesk-${user}";
         # PrivateDevices still provides the PTYs used by the web terminal.
         PrivateDevices = true;
         ProtectKernelTunables = true;
