@@ -1,7 +1,7 @@
 # 计价基准：人民币元 / 百万 Token（CNY / 1M）。
-# Gemini：2.0 × Base USD。
+# Gemini：3.0 × Base USD。
 # DeepSeek：官方 API 峰时人民币价格 × 1.5，不区分峰谷。
-# GPT：2.0 × Base USD。
+# GPT：1.5 × Base USD。
 # Claude：4router ClaudeApiMix（1.8 × Base USD）价格 × 1.5，即 2.7 × Base USD。
 # intelligence：Artificial Analysis Intelligence Index（四舍五入为整数）。
 # speed：Artificial Analysis Output Speed（tok/s，四舍五入为整数）。
@@ -16,9 +16,9 @@
   {
     model = "gemini-4-neon";
     name = "Gemini 4 Neon";
-    input = 6;
-    cache-read = 0.3;
-    output = 30;
+    input = 9;
+    cache-read = 0.45;
+    output = 45;
     vendor = "google";
     intelligence = 61;
     speed = 110;
@@ -46,9 +46,9 @@
   {
     model = "gemini-4-hydrogen";
     name = "Gemini 4 Hydrogen";
-    input = 3;
-    cache-read = 0.15;
-    output = 15;
+    input = 4.5;
+    cache-read = 0.225;
+    output = 22.5;
     vendor = "google";
     intelligence = 54;
     speed = 164;
@@ -76,9 +76,9 @@
   {
     model = "gemini-4-carbon";
     name = "Gemini 4 Carbon";
-    input = 8;
-    cache-read = 0.4;
-    output = 40;
+    input = 12;
+    cache-read = 0.6;
+    output = 60;
     vendor = "google";
     intelligence = 60;
     speed = 51;
@@ -105,10 +105,10 @@
   {
     model = "gemini-3.8-flash";
     name = "Gemini 3.8 Flash";
-    # 2026-12-31 前优惠价 $0.75 / $3.75 / $0.075 × 2（2027-01-01 起标准价为 $1.50 / $7.50 / $0.15 × 2）
-    input = 1.5;
-    cache-read = 0.15;
-    output = 7.5;
+    # 2026-12-31 前优惠价 $0.75 / $3.75 / $0.075 × 3（2027-01-01 起标准价为 $1.50 / $7.50 / $0.15 × 3）
+    input = 2.25;
+    cache-read = 0.225;
+    output = 11.25;
     vendor = "google";
     intelligence = 31;
     speed = 126;
@@ -163,17 +163,17 @@
   {
     model = "gpt-6.3-astra";
     name = "GPT-6.3 Astra";
-    input = 16;
-    cache-read = 0.8;
-    cache-write = 20;
-    output = 80;
+    input = 12;
+    cache-read = 0.6;
+    cache-write = 15;
+    output = 60;
     tiers = [
       {
         min-input-tokens = 272001;
-        input = 32;
-        cache-read = 1.6;
-        cache-write = 40;
-        output = 120;
+        input = 24;
+        cache-read = 1.2;
+        cache-write = 30;
+        output = 90;
       }
     ];
     vendor = "openai";
@@ -203,10 +203,10 @@
   {
     model = "gpt-6.2-sol";
     name = "GPT-6.2 Sol";
-    input = 4;
-    cache-read = 0.2;
-    cache-write = 5;
-    output = 20;
+    input = 3;
+    cache-read = 0.15;
+    cache-write = 3.75;
+    output = 15;
     vendor = "openai";
     intelligence = 57;
     speed = 72;
@@ -233,10 +233,10 @@
   {
     model = "gpt-6.2-astra";
     name = "GPT-6.2 Astra";
-    input = 16;
-    cache-read = 0.8;
-    cache-write = 20;
-    output = 80;
+    input = 12;
+    cache-read = 0.6;
+    cache-write = 15;
+    output = 60;
     vendor = "openai";
     intelligence = 62;
     speed = 48;
@@ -263,10 +263,10 @@
   {
     model = "gpt-6.1-terra";
     name = "GPT-6.1 Terra";
-    input = 2;
-    cache-read = 0.1;
-    cache-write = 2.5;
-    output = 10;
+    input = 1.5;
+    cache-read = 0.075;
+    cache-write = 1.875;
+    output = 7.5;
     vendor = "openai";
     intelligence = 51;
     speed = 62;
@@ -293,10 +293,10 @@
   {
     model = "gpt-6.1-sol";
     name = "GPT-6.1 Sol";
-    input = 4;
-    cache-read = 0.2;
-    cache-write = 5;
-    output = 20;
+    input = 3;
+    cache-read = 0.15;
+    cache-write = 3.75;
+    output = 15;
     vendor = "openai";
     intelligence = 55;
     speed = 46;
@@ -323,17 +323,17 @@
   {
     model = "gpt-6-sol";
     name = "GPT-6 Sol";
-    input = 4;
-    cache-read = 0.4;
-    cache-write = 5;
-    output = 20;
+    input = 3;
+    cache-read = 0.3;
+    cache-write = 3.75;
+    output = 15;
     tiers = [
       {
         min-input-tokens = 272001;
-        input = 8;
-        cache-read = 0.8;
-        cache-write = 10;
-        output = 30;
+        input = 6;
+        cache-read = 0.6;
+        cache-write = 7.5;
+        output = 22.5;
       }
     ];
     vendor = "openai";
@@ -362,10 +362,10 @@
   {
     model = "gpt-6-astra";
     name = "GPT-6 Astra";
-    input = 20;
-    cache-read = 2;
-    cache-write = 25;
-    output = 100;
+    input = 15;
+    cache-read = 1.5;
+    cache-write = 18.75;
+    output = 75;
     vendor = "openai";
     intelligence = 57;
     speed = 41;

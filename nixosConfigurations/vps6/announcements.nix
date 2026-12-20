@@ -1,6 +1,14 @@
 { pkgs, self, ... }:
 let
   announcements = [
+    {
+      id = "2026-12-20-ui-and-pricing";
+      level = "release";
+      startsAt = "2026-12-20T13:37:00+08:00";
+      endsAt = "2026-12-27T13:37:00+08:00";
+      title = "v0.4.1更新";
+      body = "优化了前端界面显示。Gemini 系列模型涨价 50%，GPT 模型降价 25%。";
+    }
     # {
     #   id = "2026-12-office-preview";
     #   level = "release"; # info | release | warning | maintenance
