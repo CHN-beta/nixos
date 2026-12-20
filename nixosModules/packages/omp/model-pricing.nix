@@ -181,7 +181,7 @@
     speed = 58;
     output-tokens-per-task = 44600;
     zh-hint = "星辰";
-    context-window = 272000;
+    context-window = 1050000;
     max-tokens = 128000;
     reasoning = true;
     thinking = {
@@ -207,12 +207,21 @@
     cache-read = 0.15;
     cache-write = 3.75;
     output = 15;
+    tiers = [
+      {
+        min-input-tokens = 272001;
+        input = 6;
+        cache-read = 0.3;
+        cache-write = 7.5;
+        output = 22.5;
+      }
+    ];
     vendor = "openai";
     intelligence = 57;
     speed = 72;
     output-tokens-per-task = 40360;
     zh-hint = "太阳";
-    context-window = 500000;
+    context-window = 1050000;
     max-tokens = 128000;
     reasoning = true;
     thinking = {
@@ -237,12 +246,21 @@
     cache-read = 0.6;
     cache-write = 15;
     output = 60;
+    tiers = [
+      {
+        min-input-tokens = 272001;
+        input = 24;
+        cache-read = 1.2;
+        cache-write = 30;
+        output = 90;
+      }
+    ];
     vendor = "openai";
     intelligence = 62;
     speed = 48;
     output-tokens-per-task = 41029;
     zh-hint = "星辰";
-    context-window = 272000;
+    context-window = 1050000;
     max-tokens = 128000;
     reasoning = true;
     thinking = {
@@ -267,12 +285,21 @@
     cache-read = 0.075;
     cache-write = 1.875;
     output = 7.5;
+    tiers = [
+      {
+        min-input-tokens = 272001;
+        input = 3;
+        cache-read = 0.15;
+        cache-write = 3.75;
+        output = 11.25;
+      }
+    ];
     vendor = "openai";
     intelligence = 51;
     speed = 62;
     output-tokens-per-task = 59883;
     zh-hint = "大地";
-    context-window = 500000;
+    context-window = 1050000;
     max-tokens = 128000;
     reasoning = true;
     thinking = {
@@ -297,12 +324,21 @@
     cache-read = 0.15;
     cache-write = 3.75;
     output = 15;
+    tiers = [
+      {
+        min-input-tokens = 272001;
+        input = 6;
+        cache-read = 0.3;
+        cache-write = 7.5;
+        output = 22.5;
+      }
+    ];
     vendor = "openai";
     intelligence = 55;
     speed = 46;
     output-tokens-per-task = 67824;
     zh-hint = "太阳";
-    context-window = 272000;
+    context-window = 1050000;
     max-tokens = 128000;
     reasoning = true;
     thinking = {
@@ -341,7 +377,7 @@
     speed = 112;
     output-tokens-per-task = 53890;
     zh-hint = "太阳";
-    context-window = 272000;
+    context-window = 1050000;
     max-tokens = 128000;
     reasoning = true;
     thinking = {
@@ -366,12 +402,21 @@
     cache-read = 1.5;
     cache-write = 18.75;
     output = 75;
+    tiers = [
+      {
+        min-input-tokens = 272001;
+        input = 30;
+        cache-read = 3;
+        cache-write = 37.5;
+        output = 112.5;
+      }
+    ];
     vendor = "openai";
     intelligence = 57;
     speed = 41;
     output-tokens-per-task = 51973;
     zh-hint = "星辰";
-    context-window = 272000;
+    context-window = 1050000;
     max-tokens = 128000;
     reasoning = true;
     thinking = {

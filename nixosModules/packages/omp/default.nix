@@ -131,7 +131,7 @@
             after = [ "writeBoundary" ];
             data = ''
               run mkdir -p "$HOME/.omp/agent/agents" "$HOME/.omp/agent/extensions"
-              run rm -f "$HOME/.omp/agent/models.yml" "$HOME/.omp/agent/mcp.json" "$HOME/.omp/agent/keybindings.yml" "$HOME/.omp/agent/APPEND_SYSTEM.md" "$HOME/.omp/agent/extensions/vibe-prompt.ts"
+              run rm -f "$HOME/.omp/agent/models.yml" "$HOME/.omp/agent/mcp.json" "$HOME/.omp/agent/keybindings.yml" "$HOME/.omp/agent/APPEND_SYSTEM.md" "$HOME/.omp/agent/extensions/vibe-prompt.ts" "$HOME/.omp/agent/agents/design.md"
               run rm -rf "$HOME/.omp/agent/skills/matlab" "$HOME/.omp/agent/skills/partner-activity"
               run install -m 600 ${
                 {
@@ -173,6 +173,9 @@
                             // lib.optionalAttrs (pricing ? input-modalities) {
                               input = pricing.input-modalities;
                             }
+                            // lib.optionalAttrs (pricing ? context-window) {
+                              contextWindow = pricing.context-window;
+                            }
                             // lib.optionalAttrs (pricing.vendor == "anthropic") {
                               api = "anthropic-messages";
                             }
@@ -180,9 +183,6 @@
                               {
                                 name = pricing.name or pricing.model;
                                 reasoning = pricing.reasoning or false;
-                              }
-                              // lib.optionalAttrs (pricing ? context-window) {
-                                contextWindow = pricing.context-window;
                               }
                               // lib.optionalAttrs (pricing ? max-tokens) {
                                 maxTokens = pricing.max-tokens;
@@ -362,15 +362,26 @@
                       3. 进行严密的代码边界条件、状态不变量与安全性审查，实施最小化、可验证的精确修复并确认回归测试通过。
                     '';
                   };
-                  design = {
-                    description = "系统架构设计、模块接口契约、代码迁移方案与前端交互设计";
-                    model = "cliproxyapi/gemini-4-neon:high";
+                  arch = {
+                    description = "系统架构设计、模块接口契约、数据结构与跨模块迁移方案";
+                    model = "cliproxyapi/gpt-6.3-astra:high";
                     prompt = ''
-                      你是一个精通系统架构与前端交互的架构及设计专家。
+                      你是一个精通系统架构、接口契约与工程演进的架构设计专家。
                       职责：
                       1. 制定清晰的系统架构方案、模块职责边界、数据结构与 API 接口契约，拒绝过度设计与冗余抽象。
-                      2. 规划跨模块重构、技术栈迁移蓝图与分阶段演进路线，确保接口兼容性与可维护性。
-                      3. 设计直观、美观、响应式的前端 UI/UX 组件结构、状态流转与交互细节。
+                      2. 规划跨模块重构、技术栈迁移蓝图与分阶段演进路线，确保接口兼容性、可测试性与可维护性。
+                      3. 评估关键技术选型与性能/一致性权衡，给出基于证据的明确决策与风险边界。
+                    '';
+                  };
+                  ui = {
+                    description = "前端 UI/UX 视觉设计、组件结构、交互状态流转与响应式布局";
+                    model = "cliproxyapi/gemini-4-neon:medium";
+                    prompt = ''
+                      你是一个精通现代前端 UI/UX 视觉设计与交互体验的设计专家。
+                      职责：
+                      1. 设计直观、美观、层次清晰的前端视觉方案、组件结构、响应式布局与可访问性细节。
+                      2. 规划前端交互状态流转、动效反馈、空态/加载态/错误态等边界体验。
+                      3. 结合界面截图与前端代码进行视觉审校与交互打磨，确保设计稿与实现一致。
                     '';
                   };
                   math = {
