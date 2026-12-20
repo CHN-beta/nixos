@@ -178,6 +178,7 @@ rec {
     frontend = pkgs.callPackage "${self.inputs.aidesk}/frontend" { };
     model-catalog = pkgs.callPackage "${self}/nixosModules/packages/omp/model-catalog.nix" { };
     backend = pkgs.callPackage "${self.inputs.aidesk}/backend" { };
+    constellation-server = pkgs.callPackage "${self.inputs.aidesk}/constellation-server" { };
     mount-wizard = pkgs.callPackage "${self.inputs.aidesk}/mount-wizard" {
       pkgs = pkgs // {
         fetchurl =
