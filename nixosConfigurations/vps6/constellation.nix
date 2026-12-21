@@ -1,6 +1,10 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  self,
+  ...
+}:
 let
-  dataDir = "/var/lib/aidesk-constellation";
   socket = "/run/aidesk-constellation/server.sock";
 in
 {
@@ -15,11 +19,8 @@ in
     };
   };
 
-  # Snapshots are uploaded out of band; only root may replace them.
-  systemd.tmpfiles.rules = [ "d ${dataDir} 0750 root aidesk-constellation -" ];
   systemd.services.aidesk-constellation = {
     description = "AI Desk public read-only constellation API";
-    after = [ "systemd-tmpfiles-setup.service" ];
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {
       User = "aidesk-constellation";
@@ -27,7 +28,7 @@ in
       RuntimeDirectory = "aidesk-constellation";
       RuntimeDirectoryMode = "0750";
       UMask = "0007";
-      ExecStart = "${lib.getExe pkgs.localPkgs.aidesk.constellation-server} --socket ${socket} --db ${dataDir}/constellation.sqlite --points-file ${dataDir}/points-l123.wkcp";
+      ExecStart = "${lib.getExe pkgs.localPkgs.aidesk.constellation-server} --socket ${socket} --db ${self.src.aideskConstellation.sqlite} --points-file ${self.src.aideskConstellation.points}";
       Restart = "on-failure";
       PrivateNetwork = true;
       ProtectSystem = "strict";
@@ -35,7 +36,6 @@ in
       PrivateTmp = true;
       NoNewPrivileges = true;
       MemoryMax = "256M";
-      ReadOnlyPaths = [ "-${dataDir}" ];
     };
   };
 

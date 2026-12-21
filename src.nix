@@ -326,6 +326,19 @@ in
     };
     fileInstallationKey = "63733-59078-50866-02827-32355-07987-57979-17850-05492-24096-05227-42839-55624-20610-22640-51189";
   };
+  # Run nix store add-file for each snapshot in wiki-constellation-data/dist.
+  aideskConstellation = {
+    sqlite = pkgs.requireFile {
+      name = "constellation.sqlite";
+      sha256 = "sha256-obBKWX9VdWa21sPtFoFVWDsd5aJAYReTw1fxhUxQv0A=";
+      message = "Run nix store add-file ./constellation.sqlite";
+    };
+    points = pkgs.requireFile {
+      name = "points-l123.wkcp";
+      sha256 = "sha256-gZz/pz02QX9HgtLmBO7bLgSIZun9r/s294sXpOrX3CI=";
+      message = "Run nix store add-file ./points-l123.wkcp";
+    };
+  };
   grafanaDashboards = {
     node-exporter = pkgs.fetchurl {
       url = "https://grafana.com/api/dashboards/1860/revisions/46/download";
