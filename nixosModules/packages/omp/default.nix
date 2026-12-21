@@ -152,6 +152,7 @@
                             baseUrl = "https://internal.cliproxyapi.chn.moe/v1beta";
                           })
                           [
+                            "gemini-helium"
                             "gemini-4-neon"
                             "gemini-4-hydrogen"
                             "gemini-4-carbon"
@@ -430,11 +431,11 @@
             enable = true;
             settings = {
               modelRoles = {
-                default = "${defaultModel.provider}/${defaultModel.modelId}:medium";
+                default = "${defaultModel.provider}/${defaultModel.modelId}:high";
                 smol = "cliproxyapi/gemini-4-hydrogen:low";
                 judge = "cliproxyapi/gpt-6.1-terra";
               };
-              defaultThinkingLevel = "medium";
+              defaultThinkingLevel = "high";
               hideThinkingBlock = true;
               symbolPreset = "nerd";
               theme = {

@@ -179,6 +179,7 @@
                     }
                   ];
                   models = [
+                    { name = "gemini-helium"; }
                     { name = "gemini-4-hydrogen"; }
                     { name = "gemini-4-carbon"; }
                     { name = "gemini-4-neon"; }
