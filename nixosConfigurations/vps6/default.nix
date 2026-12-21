@@ -43,13 +43,6 @@
           short = { };
         };
         nginx.https."aidesk.chn.moe" = {
-          global.extraConfig = ''
-            # index.html, sw.js and manifest.webmanifest are unhashed entry
-            # points: always revalidate, so the next load after a deploy gets
-            # the new build instead of a stale entry point. The hashed files in
-            # the /assets/ location override this with a long cache.
-            add_header Cache-Control "no-cache";
-          '';
           location = {
             # Public, unauthenticated SPA; the API on api.aidesk.chn.moe is
             # stream-proxied to nas and guarded by Authelia there.
@@ -60,6 +53,11 @@
                 "$uri/"
                 "/index.html"
               ];
+              # Always revalidate unhashed entry points (index.html, sw.js and
+              # manifest.webmanifest) so the next load picks up a new deploy.
+              extraConfig = ''
+                add_header Cache-Control "no-cache";
+              '';
             };
             # vite content-hashes everything in here. A stale page asking for
             # a chunk of the previous build must get a real 404: falling back
@@ -84,6 +82,10 @@
                 "$uri"
                 "=404"
               ];
+              # The download URL stays the same across releases.
+              extraConfig = ''
+                add_header Cache-Control "no-cache";
+              '';
             };
             "= /model-catalog.json".static = {
               root = "${pkgs.localPkgs.aidesk.model-catalog}";
