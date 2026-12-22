@@ -201,11 +201,11 @@
     "cliproxyapi": {
       "flake": false,
       "locked": {
-        "lastModified": 1797490547,
-        "narHash": "sha256-E2g/X0vfww0B6AP/4VDPDd8yGI+jBnCcEyjxTk1vseQ=",
+        "lastModified": 1797900998,
+        "narHash": "sha256-yKuJ7B6ONg/l8zEoB3NYd6i6dKk7EePBdy/UNPnMUe0=",
         "owner": "CHN-beta",
         "repo": "CLIProxyAPI",
-        "rev": "bdb7f4f0fd7e2ca45fa4575cfd860cd0d7e5e90f",
+        "rev": "e92326f017d4cecfb5685a7356d430501d94a1e0",
         "type": "github"
       },
       "original": {
@@ -217,11 +217,11 @@
     "cliproxyapi-management": {
       "flake": false,
       "locked": {
-        "lastModified": 1797489482,
-        "narHash": "sha256-I9gK710vosk9nxMQUf6GO/jFO5RwDi9Jc1OgaKafhks=",
+        "lastModified": 1797846836,
+        "narHash": "sha256-0K2YjDLRJAXhgEyVZXgYSMPTr96544rolb0R4LMf8is=",
         "owner": "CHN-beta",
         "repo": "Cli-Proxy-API-Management-Center",
-        "rev": "8bec886d424d0401abf9161e62d03c4a8dd4350c",
+        "rev": "8d2bc92fa8b4c35f349ce3a50f5b7b5fa586c982",
         "type": "github"
       },
       "original": {
@@ -795,11 +795,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795576432,
-        "narHash": "sha256-rjTISH0+eXrTDEotD0vyIDwXz7Si4pia/0leqrU5Qj4=",
+        "lastModified": 1797631688,
+        "narHash": "sha256-QtpCkYTOhBzrKbVaD0ASQt4BiXqGE39zs378u7PLNzc=",
         "owner": "ryoppippi",
         "repo": "nix-bun",
-        "rev": "fa153e965e21148e26ee60269755727f8ed087ff",
+        "rev": "cf1827d9312116477c446d04153f1ea5d72394ce",
         "type": "github"
       },
       "original": {
@@ -1120,11 +1120,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797759518,
-        "narHash": "sha256-wKvCPpWtglsh9q67yNnz09QZzzhtazRviBOKy06fQxg=",
+        "lastModified": 1797847085,
+        "narHash": "sha256-JxmrTixvmw+oOFhgI6pjNKq+XyaKBZ3lx6lozmG04pY=",
         "owner": "CHN-beta",
         "repo": "oh-my-pi",
-        "rev": "896e5995625968a03ed92056ccb7f274ff883fdd",
+        "rev": "a39e085e0793083f838b7934de001351ed3a4f79",
         "type": "github"
       },
       "original": {
@@ -1357,11 +1357,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794127728,
-        "narHash": "sha256-QhZ104DwHvvMxWxmI13zdppISE27UmdqhRI2VwBg/yU=",
+        "lastModified": 1797267994,
+        "narHash": "sha256-pE17kWMafXLEPPWqnKJI7JBbLxuxdnA8SSkUrhmpEcs=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "51c6dc40d18552701f7c5c62e3f7a5fc899f7132",
+        "rev": "4740c1e9f7ac4f135d7944780e1e891f5605a9cd",
         "type": "github"
       },
       "original": {

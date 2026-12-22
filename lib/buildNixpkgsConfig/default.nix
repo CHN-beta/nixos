@@ -254,11 +254,11 @@ let
         headscale = prev.headscale.overrideAttrs (prev: {
           patches = prev.patches or [ ] ++ [ ./headscale.patch ];
         });
-        cliproxyapi = prev.cliproxyapi.overrideAttrs {
-          version = "8.1.10";
+        cliproxyapi = prev.cliproxyapi.overrideAttrs (old: {
+          version = "8.1.34";
           src = self.inputs.cliproxyapi;
-          vendorHash = "sha256-WUbMD30d1CU1KWFey8dIG0K/lO4TCObiuDJowITRwk8=";
-        };
+          vendorHash = "sha256-0Z+YLc70yYGHhsEqqLoHCsZe5n9lIFLiRQ+yzejqDfg=";
+        });
         btop = prev.btop.overrideAttrs (prev: {
           patches = prev.patches or [ ] ++ [ ./btop.patch ];
         });
