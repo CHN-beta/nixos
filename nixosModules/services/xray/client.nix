@@ -178,6 +178,12 @@ in
                     settings.udp = true;
                     tag = "vps6-socks-in";
                   }
+                  {
+                    port = 10887;
+                    protocol = "socks";
+                    settings.udp = true;
+                    tag = "vps10-socks-in";
+                  }
                 ];
                 outbounds =
                   builtins.map (server: {
@@ -283,6 +289,10 @@ in
                       {
                         inboundTag = [ "vps6-socks-in" ];
                         outboundTag = "vless-vps6";
+                      }
+                      {
+                        inboundTag = [ "vps10-socks-in" ];
+                        outboundTag = "vless-vps10";
                       }
                       {
                         inboundTag = [
