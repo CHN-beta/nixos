@@ -272,7 +272,7 @@
                             providers.openai = {
                               base_url = "https://internal.cliproxyapi.chn.moe/v1";
                               api_key = "\${CLIPROXYAPI_API_KEY}";
-                              default_model = "gemini-4-hydrogen";
+                              default_model = "gemini-helium";
                             };
                             translation = {
                               default_provider = "openai";
@@ -330,7 +330,7 @@
                 {
                   doc = {
                     description = "文档撰写、资料检索、技术报告与文书整理";
-                    model = "cliproxyapi/gemini-4-hydrogen:medium";
+                    model = "cliproxyapi/gemini-helium:medium";
                     prompt = ''
                       你是一个技术文书、资料检索与系统设计说明专家。
                       职责：
@@ -432,7 +432,7 @@
             settings = {
               modelRoles = {
                 default = "${defaultModel.provider}/${defaultModel.modelId}:high";
-                smol = "cliproxyapi/gemini-4-hydrogen:low";
+                smol = "cliproxyapi/gemini-helium:low";
                 judge = "cliproxyapi/gpt-6.1-terra";
               };
               defaultThinkingLevel = "high";
