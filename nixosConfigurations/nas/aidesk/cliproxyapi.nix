@@ -156,46 +156,11 @@
             staging-retention = "1m";
           };
           api-keys = {
-            gemini =
-              let
-                mkOpenoxGemini = name: priority: {
-                  inherit name priority;
-                  base-url = "https://cn.openox.net";
-                  request-scoped-errors = [
-                    {
-                      status = 429;
-                      match = [
-                        "DAILY_LIMIT_EXCEEDED"
-                        "daily usage limit exceeded"
-                      ];
-                      action = "continue-and-cooldown";
-                      cooldown = "1h";
-                      credential-scope = true;
-                    }
-                  ];
-                  keys = [
-                    {
-                      api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/${name}".path;
-                    }
-                  ];
-                  models = [
-                    { name = "gemini-helium"; }
-                    { name = "gemini-4-hydrogen"; }
-                    { name = "gemini-4-carbon"; }
-                    { name = "gemini-4-neon"; }
-                    { name = "gemini-3.8-flash"; }
-                  ];
-                };
-              in
-              [
-                (mkOpenoxGemini "openox-gemini-lq" (-1))
-                (mkOpenoxGemini "openox-gemini" (-2))
-              ];
-            openai-compatibility = [
+            gemini = [
               {
-                name = "openox-gemini-v1";
-                base-url = "https://cn.openox.net/v1";
-                priority = 0;
+                name = "openox-gemini-lq";
+                priority = -1;
+                base-url = "https://cn.openox.net";
                 keys = [
                   {
                     api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-gemini-lq".path;
@@ -208,6 +173,25 @@
                   { name = "gemini-3.8-flash"; }
                 ];
               }
+              {
+                name = "openox-gemini";
+                priority = -2;
+                base-url = "https://cn.openox.net";
+                keys = [
+                  {
+                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-gemini".path;
+                  }
+                ];
+                models = [
+                  { name = "gemini-helium"; }
+                  { name = "gemini-4-hydrogen"; }
+                  { name = "gemini-4-carbon"; }
+                  { name = "gemini-4-neon"; }
+                  { name = "gemini-3.8-flash"; }
+                ];
+              }
+            ];
+            openai-compatibility = [
               {
                 name = "deepseek";
                 base-url = "https://api.deepseek.com";
