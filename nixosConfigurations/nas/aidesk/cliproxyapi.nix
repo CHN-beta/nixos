@@ -188,10 +188,26 @@
                 };
               in
               [
-                (mkOpenoxGemini "openox-gemini-lq" (-2))
-                (mkOpenoxGemini "openox-gemini" (-1))
+                (mkOpenoxGemini "openox-gemini-lq" (-1))
+                (mkOpenoxGemini "openox-gemini" (-2))
               ];
             openai-compatibility = [
+              {
+                name = "openox-gemini-v1";
+                base-url = "https://cn.openox.net/v1";
+                priority = 0;
+                keys = [
+                  {
+                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-gemini-lq".path;
+                  }
+                ];
+                models = [
+                  { name = "gemini-4-hydrogen"; }
+                  { name = "gemini-4-carbon"; }
+                  { name = "gemini-4-neon"; }
+                  { name = "gemini-3.8-flash"; }
+                ];
+              }
               {
                 name = "deepseek";
                 base-url = "https://api.deepseek.com";
