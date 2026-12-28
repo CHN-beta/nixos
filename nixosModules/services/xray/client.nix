@@ -82,7 +82,8 @@ in
                     #   list, then fallback to use the last two dns for query.
                     # here we use DoH GET instead of POST since 223.5.5.5 seems does not support DoH POST.
                     # see patch in buildNixpkgsConfig.
-                    [
+                    # Keep all four serial attempts within CoreDNS's 10s read timeout.
+                    builtins.map (server: server // { timeoutMs = 2000; }) [
                       {
                         address = "https://${config.nixos.system.sops.placeholder."xray-client/dns"}.alidns.com/dns-query";
                         domains = [ "geosite:geolocation-cn" ];
