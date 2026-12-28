@@ -32,6 +32,23 @@
         "type": "github"
       }
     },
+    "bees": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1777846698,
+        "narHash": "sha256-HF7XD8TelCbp/j2opnoyCk2saKoCAww84Pj1U204BqE=",
+        "owner": "Zygo",
+        "repo": "bees",
+        "rev": "2d53565c74d3b1db9e035f55c5d67868147b568f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Zygo",
+        "ref": "master",
+        "repo": "bees",
+        "type": "github"
+      }
+    },
     "blog": {
       "flake": false,
       "locked": {
@@ -1288,6 +1305,7 @@
       "inputs": {
         "aidesk": "aidesk",
         "asmroner": "asmroner",
+        "bees": "bees",
         "blog": "blog",
         "brokenaxes": "brokenaxes",
         "buildproxy": "buildproxy",

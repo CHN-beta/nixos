@@ -269,7 +269,9 @@ let
           ];
         });
         bees = prev.bees.overrideAttrs (prev: {
-          patches = prev.patches or [ ] ++ [ ./bees.patch ];
+          version = "0.11-unstable-${self.inputs.bees.shortRev or "dirty"}";
+          src = self.inputs.bees;
+          patches = [ ./bees.patch ];
         });
         pythonPackagesExtensions = prev.pythonPackagesExtensions or [ ] ++ [
           (pyFinal: pyPrev: {

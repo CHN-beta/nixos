@@ -236,6 +236,10 @@
       url = "github:CHN-beta/nix-build-plus";
       flake = false;
     };
+    bees = {
+      url = "github:Zygo/bees/master";
+      flake = false;
+    };
   };
 
   outputs = inputs: rec {
