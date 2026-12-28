@@ -158,24 +158,8 @@
           api-keys = {
             gemini = [
               {
-                name = "openox-gemini-lq";
-                priority = -1;
-                base-url = "https://cn.openox.net";
-                keys = [
-                  {
-                    api-key._secret = config.nixos.system.sops.secrets."cliproxyapi/openox-gemini-lq".path;
-                  }
-                ];
-                models = [
-                  { name = "gemini-4-hydrogen"; }
-                  { name = "gemini-4-carbon"; }
-                  { name = "gemini-4-neon"; }
-                  { name = "gemini-3.8-flash"; }
-                ];
-              }
-              {
                 name = "openox-gemini";
-                priority = -2;
+                priority = 1;
                 base-url = "https://cn.openox.net";
                 keys = [
                   {
@@ -443,7 +427,6 @@
               "cliproxyapi/management" = { };
               "cliproxyapi/deepseek" = { };
               "cliproxyapi/openox-gemini" = { };
-              "cliproxyapi/openox-gemini-lq" = { };
               "cliproxyapi/openox-openai" = { };
               "cliproxyapi/openox-anthropic" = { };
               "cliproxyapi/tokenplus" = { };
