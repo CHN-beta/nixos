@@ -6,7 +6,7 @@
 }:
 let
   proxyUsingMap = {
-    pc = "vps6";
+    pc = "vps10";
     pe = "vps6";
     srv2-node0 = "vps10";
     srv2-node1 = "vps10";
