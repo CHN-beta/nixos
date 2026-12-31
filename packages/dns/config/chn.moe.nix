@@ -62,6 +62,7 @@ let
       "internal.cliproxyapi"
       "s3"
       "ddml"
+      "ruicon-bf6"
     ];
     vps10 = [
       "initrd.vps10"

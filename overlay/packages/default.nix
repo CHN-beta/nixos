@@ -231,6 +231,10 @@ rec {
     inherit self;
     inherit (pkgs.pkgsUnstable) typst;
   };
+  ruicon-bf6 = pkgs.callPackage self.inputs.ruicon-bf6 {
+    ruiconRev = self.inputs.ruicon-bf6.shortRev;
+    nixosRev = self.shortRev or "dirty";
+  };
   nix-build-plus = pkgs.callPackage ./nix-build-plus.nix { src = self.inputs.nix-build-plus; };
   motd = pkgs.callPackage ./motd { };
 

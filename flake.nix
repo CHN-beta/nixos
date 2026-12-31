@@ -228,6 +228,10 @@
       url = "git+ssh://gitea@ssh.git.chn.moe/chn/ddml.git";
       flake = false;
     };
+    ruicon-bf6 = {
+      url = "git+ssh://gitea@ssh.git.chn.moe/chn/ruicon-bf6.git";
+      flake = false;
+    };
     kakra-linux-patches = {
       url = "github:CHN-beta/linux-patches";
       flake = false;

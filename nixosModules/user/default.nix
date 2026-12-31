@@ -82,6 +82,7 @@
         garage = 2018;
         ddml-service = 2019;
         freshman-followup = 2020;
+        ruicon-bf6 = 2021;
       };
     };
     gid = lib.mkOption {
