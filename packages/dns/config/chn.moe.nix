@@ -10,7 +10,6 @@ let
     office = [ "srv2-node0" ];
     vps4 = [
       "initrd.vps4"
-      "xserver2.vps4"
       "status"
     ];
     vps6 = [
@@ -24,12 +23,9 @@ let
       "synapse-admin"
       "tgapi"
       "ua"
-      "xserver2"
-      "xserver2.vps6"
       "s"
       "headscale"
       "missgram"
-      "xserver3"
       "cliproxyapi"
       "aidesk"
       # to pc
@@ -66,7 +62,7 @@ let
     ];
     vps10 = [
       "initrd.vps10"
-      "xserver2.vps10"
+      "xserver3"
       # to nas
       "send"
       "freshrss"

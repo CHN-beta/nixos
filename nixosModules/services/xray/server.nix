@@ -42,48 +42,6 @@ in
                   );
                 in
                 {
-                  port = 4726;
-                  listen = "127.0.0.1";
-                  protocol = "vless";
-                  settings = {
-                    clients = builtins.map (n: {
-                      id = config.nixos.system.sops.placeholder."xray-server/clients/${n}";
-                      flow = "xtls-rprx-vision";
-                      email = "${n}@xray.chn.moe";
-                    }) userList;
-                    decryption = "none";
-                    fallbacks = [ { dest = "127.0.0.1:${fallbackPort}"; } ];
-                  };
-                  streamSettings = {
-                    network = "raw";
-                    security = "reality";
-                    realitySettings = {
-                      dest = "127.0.0.1:${fallbackPort}";
-                      serverNames = [ "xserver2.chn.moe" ];
-                      privateKey = config.nixos.system.sops.placeholder."xray-server/private-key";
-                      minClientVer = "1.8.0";
-                      shortIds = [ "" ];
-                    };
-                  };
-                  sniffing = {
-                    enabled = true;
-                    destOverride = [
-                      "http"
-                      "tls"
-                      "quic"
-                    ];
-                    routeOnly = true;
-                  };
-                  tag = "in-legacy";
-                }
-              )
-              (
-                let
-                  fallbackPort = builtins.toString (
-                    with config.nixos.services.nginx.global; httpsPort + httpsPortShift.http2
-                  );
-                in
-                {
                   port = 4727;
                   listen = "127.0.0.1";
                   protocol = "vless";
@@ -234,30 +192,15 @@ in
         ];
       };
       services = {
-        acme.cert = {
-          "xserver2.chn.moe".group = config.users.users.nginx.group;
-          "xserver3.chn.moe".group = config.users.users.nginx.group;
-        };
+        acme.cert."xserver3.chn.moe".group = config.users.users.nginx.group;
         nginx = {
-          transparentProxy.map = {
-            "xserver2.chn.moe" = 4726;
-            "xserver3.chn.moe" = 4727;
-          };
-          https = {
-            "xserver2.chn.moe" = {
-              listen.main = {
-                proxyProtocol = false;
-                addToTransparentProxy = false;
-              };
-              location."/".return.return = "400";
+          transparentProxy.map."xserver3.chn.moe" = 4727;
+          https."xserver3.chn.moe" = {
+            listen.main = {
+              proxyProtocol = false;
+              addToTransparentProxy = false;
             };
-            "xserver3.chn.moe" = {
-              listen.main = {
-                proxyProtocol = false;
-                addToTransparentProxy = false;
-              };
-              location."/".return.return = "400";
-            };
+            location."/".return.return = "400";
           };
         };
       };

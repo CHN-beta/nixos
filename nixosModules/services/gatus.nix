@@ -106,7 +106,6 @@
                 "matrix"
                 "vaultwarden"
                 "photo"
-                "xserver2"
               ]
             )
           ];
