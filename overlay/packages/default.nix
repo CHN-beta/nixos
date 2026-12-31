@@ -237,6 +237,7 @@ rec {
   };
   nix-build-plus = pkgs.callPackage ./nix-build-plus.nix { src = self.inputs.nix-build-plus; };
   motd = pkgs.callPackage ./motd { };
+  hrx-loom = pkgs.callPackage ./hrx-loom { };
 
   fromYaml =
     content:
