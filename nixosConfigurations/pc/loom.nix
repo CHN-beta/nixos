@@ -21,7 +21,7 @@
           "render"
           "video"
         ];
-        ExecStart = "${pkgs.localPkgs.hrx-loom}/bin/loom-serve --device=amdgpu --model=${self.src.loom.qwen4-35b-a3b-ud-q4-k-xl} --listen=127.0.0.1:11435";
+        ExecStart = "${pkgs.localPkgs.hrx-loom}/bin/loom-serve --device=amdgpu --model=${self.src.loom.qwen4-35b-a3b-ud-q4-k-xl} --workspace_idle_ms=60000 --parameter_idle_ms=300000 --listen=127.0.0.1:11435";
         Restart = "on-failure";
         RestartSec = "5s";
         PrivateTmp = true;
