@@ -403,10 +403,10 @@ in
                       max_fails 0
                       read_timeout 10s
                     }
-                    cache 600 {
-                      success 16384 600 30
-                      disable denial
-                      prefetch 1 10m 20%
+                    cache 3600 {
+                      success 65536 3600 180
+                      denial 16384 300 30
+                      prefetch 10 10m 10%
                       serve_stale 24h verify 300ms
                       servfail 0
                     }
