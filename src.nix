@@ -497,4 +497,55 @@ in
       };
     }
   ];
+  hrx-loom = rec {
+    rev = "ca2bea57ff07ab64cc8ec3b6ce21e08dd39e349b";
+    version = "0-unstable-2026-12-21";
+    src = pkgs.fetchFromGitHub {
+      owner = "ROCm";
+      repo = "hrx-system";
+      inherit rev;
+      hash = "sha256-L/bn2NALmKVoG99tchJUQSJgDEirRBLuip2oeqWQyZE=";
+    };
+    deps = pkgs.stdenvNoCC.mkDerivation {
+      pname = "hrx-system-deps";
+      inherit version src;
+      nativeBuildInputs = [
+        pkgs.cacert
+        pkgs.curl
+        pkgs.python3
+      ];
+      dontConfigure = true;
+      buildPhase = ''
+        runHook preBuild
+        python3 ${./overlay/packages/hrx-loom/hrx-deps.py} fetch . "$out"
+        runHook postBuild
+      '';
+      dontInstall = true;
+      dontFixup = true;
+      outputHashMode = "recursive";
+      outputHashAlgo = "sha256";
+      outputHash = "sha256-GOUMx81BvlVjpqlqPQgfNC7sEsl3rNmiMJIM2V5NLUE=";
+    };
+    serveWebDeps = pkgs.fetchPnpmDeps {
+      pname = "hrx-loom-serve-web-deps";
+      inherit version;
+      src = "${src}/build_tools/serve_web";
+      pnpm = pkgs.pnpm_10;
+      fetcherVersion = 5;
+      hash = "sha256-gNxP7KLjj3aeVqgi3KnW6JmXgxJWkAH3tMn7uvOP5xg=";
+    };
+  };
+  # 拉取模型并入库：
+  #   HF_HUB_DISABLE_XET=1 uvx --from 'hrx-loom[hf]' loom-fetch --no-input \
+  #     "huggingface:loom-fun/Qwen4-35B-A3B-UD-Q4_K_XL-loom:vision-mtp-128k" --output=/tmp/qwen4-loom
+  #   cp -rL --reflink=auto /tmp/qwen4-loom /tmp/qwen4-loom-stage && rm -f /tmp/qwen4-loom-stage/.loom-fetch.lock && chmod -R a+rX /tmp/qwen4-loom-stage
+  #   nix store add --mode nar --hash-algo sha256 --name Qwen4-35B-A3B-UD-Q4_K_XL-loom /tmp/qwen4-loom-stage
+  loom.qwen4-35b-a3b-ud-q4-k-xl = pkgs.requireFile {
+    name = "Qwen4-35B-A3B-UD-Q4_K_XL-loom";
+    hash = "sha256-wLjBGVksckR7UfshSUEZBit4cZxXjO9jJArF9j5Z5to=";
+    hashMode = "recursive";
+    message = ''
+      Model not found in Nix store. See comments in src.nix for loom-fetch and nix store add instructions.
+    '';
+  };
 }

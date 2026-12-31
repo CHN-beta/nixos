@@ -59,10 +59,10 @@ def mirrors(url):
     if not match:
         return []
     owner, repo, commit, path = match.groups()
-    found = [f"[https://cdn.jsdelivr.net/gh/](https://cdn.jsdelivr.net/gh/){owner}/{repo}@{commit}/{path}"]
+    found = [f"https://cdn.jsdelivr.net/gh/{owner}/{repo}@{commit}/{path}"]
     if (owner, repo) == ("torvalds", "linux"):
         found.append(
-            "[https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/)"
+            "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/"
             f"linux.git/plain/{path}?id={commit}"
         )
     return found

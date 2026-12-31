@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ self, pkgs, ... }:
 {
   config = {
     environment.systemPackages = [ pkgs.localPkgs.hrx-loom ];
@@ -21,7 +21,7 @@
           "render"
           "video"
         ];
-        ExecStart = "${pkgs.localPkgs.hrx-loom}/bin/loom-serve --device=amdgpu --listen=127.0.0.1:11435";
+        ExecStart = "${pkgs.localPkgs.hrx-loom}/bin/loom-serve --device=amdgpu --model=${self.src.loom.qwen4-35b-a3b-ud-q4-k-xl} --listen=127.0.0.1:11435";
         Restart = "on-failure";
         RestartSec = "5s";
         PrivateTmp = true;
@@ -29,6 +29,6 @@
       };
     };
 
-    nixos.services.nginx.https."loom.chn.moe".location."/".proxy.upstream = "[http://127.0.0.1:11435](http://127.0.0.1:11435)";
+    nixos.services.nginx.https."loom.chn.moe".location."/".proxy.upstream = "http://127.0.0.1:11435";
   };
 }

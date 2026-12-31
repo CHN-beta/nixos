@@ -237,7 +237,15 @@ rec {
   };
   nix-build-plus = pkgs.callPackage ./nix-build-plus.nix { src = self.inputs.nix-build-plus; };
   motd = pkgs.callPackage ./motd { };
-  hrx-loom = pkgs.callPackage ./hrx-loom { };
+  hrx-loom = pkgs.callPackage ./hrx-loom {
+    inherit (self.src.hrx-loom)
+      rev
+      version
+      src
+      deps
+      serveWebDeps
+      ;
+  };
 
   fromYaml =
     content:

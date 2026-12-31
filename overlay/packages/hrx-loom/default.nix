@@ -1,61 +1,22 @@
 {
   lib,
-  fetchFromGitHub,
-  stdenvNoCC,
-  cacert,
   cmake,
-  curl,
   git,
   ninja,
   nodejs,
   pnpm_10,
-  fetchPnpmDeps,
   python3,
   zstd,
   rocmPackages,
+  rev,
+  version,
+  src,
+  deps,
+  serveWebDeps,
   amdgpuTargets ? [ "gfx1151" ],
 }:
 
 let
-  rev = "ca2bea57ff07ab64cc8ec3b6ce21e08dd39e349b";
-  version = "0-unstable-2026-12-21";
-
-  src = fetchFromGitHub {
-    owner = "ROCm";
-    repo = "hrx-system";
-    inherit rev;
-    hash = "sha256-L/bn2NALmKVoG99tchJUQSJgDEirRBLuip2oeqWQyZE=";
-  };
-
-  deps = stdenvNoCC.mkDerivation {
-    pname = "hrx-system-deps";
-    inherit version src;
-    nativeBuildInputs = [
-      cacert
-      curl
-      python3
-    ];
-    dontConfigure = true;
-    buildPhase = ''
-      runHook preBuild
-      python3 ${./hrx-deps.py} fetch . "$out"
-      runHook postBuild
-    '';
-    dontInstall = true;
-    dontFixup = true;
-    outputHashMode = "recursive";
-    outputHashAlgo = "sha256";
-    outputHash = "sha256-GOUMx81BvlVjpqlqPQgfNC7sEsl3rNmiMJIM2V5NLUE=";
-  };
-
-  serveWebDeps = fetchPnpmDeps {
-    pname = "hrx-loom-serve-web-deps";
-    inherit version;
-    src = "${src}/build_tools/serve_web";
-    pnpm = pnpm_10;
-    fetcherVersion = 5;
-    hash = "sha256-gNxP7KLjj3aeVqgi3KnW6JmXgxJWkAH3tMn7uvOP5xg=";
-  };
 
   loomTools = [
     "loom-serve"
@@ -65,12 +26,6 @@ let
     "loom-benchmark"
     "loom-test"
   ];
-
-  fetchPython = python3.withPackages (ps: [
-    ps.huggingface-hub
-    ps.pyyaml
-    ps.tqdm
-  ]);
 
   targetList = lib.concatStringsSep ";" amdgpuTargets;
 in
@@ -138,16 +93,6 @@ rocmPackages.llvm.rocmClangStdenv.mkDerivation {
     for tool in ${lib.concatStringsSep " " loomTools}; do
       install -Dm755 "loom/src/loom/tools/$tool/$tool" "$out/bin/$tool"
     done
-    mkdir -p "$out/share/loom"
-    cp -r "$src/loom/py" "$out/share/loom/py"
-    cat > $out/bin/loom-fetch <<EOF
-    #!${fetchPython}/bin/python3
-    import sys
-    sys.path.insert(0, "$out/share/loom/py")
-    from loom.model.fetch_main import main
-    sys.exit(main())
-    EOF
-    chmod +x $out/bin/loom-fetch
     runHook postInstall
   '';
 
@@ -155,7 +100,7 @@ rocmPackages.llvm.rocmClangStdenv.mkDerivation {
 
   meta = {
     description = "AMD HRX Loom compiler, runtime, and serving tools built from source";
-    homepage = "[https://github.com/ROCm/hrx](https://github.com/ROCm/hrx)Cm/hrx-system)";
+    homepage = "https://github.com/ROCm/hrx-system";
     license = with lib.licenses; [
       asl20
       llvm-exception
